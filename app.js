@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ['⑨ 每週巡檢', '本週無動作', 'pill-info', '等待第一道門訊號'],
       ['⑩ 每季體檢', '通過，留意 Q4', 'pill-ok', '毛利率連三季升'],
       ['⑪ 公司摘要', '77.1 萬 TEU', 'pill-info', '99 艘船'],
-      ['⑫ 新聞情緒', '正 3／中 2／負 4', 'pill-info', '近一個月 9 則']
+      ['⑫ 新聞情緒', '正 4／中 4／負 5', 'pill-info', '11/10 起 13 則']
     ];
     const g12El = document.getElementById('grid12-container');
     if (g12El) {
@@ -457,11 +457,15 @@ document.addEventListener('DOMContentLoaded', () => {
     ['12/11', '正面', '法說會：12 月中起運價可望走揚，明年歐美長約價有機會優於今年', '旺得富', 'https://wantrich.chinatimes.com/news/20261211900389-420101'],
     ['12/11', '負面', '法說會：2027 年運力增幅近 9%、需求 6.3%，蘇伊士復航運力回流', '旺得富', 'https://wantrich.chinatimes.com/news/20261211900389-420101'],
     ['12/11', '負面', 'Premier Alliance 地中海線 100% 復航蘇伊士，西北歐 75%', '富果', 'https://blog.fugle.tw/post/earnings-call-2609-2026-12-11'],
+    ['12/11', '中性', '大盤重挫，貨櫃三雄齊跌，SCFI 卻連三漲', 'FTNN／Yahoo', 'https://tw.stock.yahoo.com/news/%E8%88%AA%E6%B5%B7%E7%8E%8B%E9%80%86%E9%A2%A8%E8%BF%8E%E5%88%A9%E5%A4%9A-%E8%B2%A8%E6%AB%83%E4%B8%89%E9%9B%84%E8%82%A1%E5%83%B9%E9%BD%8A%E8%B7%8C%E9%80%BE3-scfi%E5%8D%BB%E9%80%A33%E6%BC%B2-%E6%AD%90%E6%B4%B2%E7%B7%9A%E9%81%8B%E5%83%B9%E9%A3%8615-85-093600198.html'],
+    ['12/11', '中性', '股利政策尚未決定', '中央社', 'https://www.cna.com.tw/news/afe/202612110206.aspx'],
+    ['12/10', '負面', '2027 年全球貨櫃運力恐增約一成、供過於求', '商傳媒／PChome', 'https://news.pchome.com.tw/finance/sunmedia/20261210/index-79689038152228329003.html'],
     ['12/10', '正面', '貨櫃三雄 11 月營收年增 66% 起跳，法人估陽明全年營收挑戰史上第四高', '工商時報', 'https://ctee.com.tw/news/20261210700106-430503'],
     ['12/09', '正面', '11 月營收 211.7 億元，年增 66.51%', '自由財經', 'https://ec.ltn.com.tw/article/breakingnews/5668167'],
     ['12/09', '負面', '美國提出新一波 301 條款關稅', '自由財經', 'https://ec.ltn.com.tw/article/breakingnews/5668167'],
     ['12/09', '中性', '復航船舶集中到港，歐亞港口壅塞', '工商時報', 'https://ctee.com.tw/news/20261209701677-430503'],
-    ['11/23', '負面', 'SCFI 連 3 週走跌至 3,503.78 點', '旺得富', 'https://wantrich.chinatimes.com/news/20261123900093-420101']
+    ['11/23', '負面', 'SCFI 連 3 週走跌至 3,503.78 點', '旺得富', 'https://wantrich.chinatimes.com/news/20261123900093-420101'],
+    ['11/10', '正面', '第三季單季 EPS 5.32 元（僅見搜尋摘要）', '工商時報', 'https://www.ctee.com.tw/news/20261110701558-430503']
   ];
   function drawNews(filter) {
     const el = document.getElementById('news-list');

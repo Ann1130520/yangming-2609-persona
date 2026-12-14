@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=20261215_v8">
+  <link rel="stylesheet" href="style.css?v=20261215_r8">
 </head>
 <body class="min-h-screen font-sans antialiased">
   <!-- Top Header -->
@@ -178,23 +178,23 @@
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">股價只有淨值的 0.58 倍；獲利完全跟著運價走，而陽明自己預估 2027 年運力增幅高於需求。</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 font-mono">
             <div class="hero-kpi"><strong class="text-lg block"><span class="ym-inline-price">57.0</span> 元</strong><span class="text-[11px]">即時 / 收盤價</span></div>
-            <div class="hero-kpi"><strong class="text-lg block">0.58 倍</strong><span class="text-[11px]">股價淨值比 (淨值 99.05 元)</span></div>
-            <div class="hero-kpi"><strong class="text-lg block">7.1 倍</strong><span class="text-[11px]">本益比 (近四季 EPS 8.03 元)</span></div>
-            <div class="hero-kpi"><strong class="text-lg block">27.2%</strong><span class="text-[11px]">負債比 (2026Q3)</span></div>
-            <div class="hero-kpi"><strong class="text-lg block">472%</strong><span class="text-[11px]">流動比率</span></div>
-            <div class="hero-kpi"><strong class="text-lg block">9% &gt; 6.3%</strong><span class="text-[11px]">2027 運力增幅 vs 需求</span></div>
+            <div class="hero-kpi" data-info="pb" tabindex="0"><strong class="text-lg block">0.58 倍</strong><span class="text-[11px]">股價淨值比 (淨值 99.05 元)</span></div>
+            <div class="hero-kpi" data-info="pe" tabindex="0"><strong class="text-lg block">7.1 倍</strong><span class="text-[11px]">本益比 (近四季 EPS 8.03 元)</span></div>
+            <div class="hero-kpi" data-info="debt" tabindex="0"><strong class="text-lg block">27.2%</strong><span class="text-[11px]">負債比 (2026Q3)</span></div>
+            <div class="hero-kpi" data-info="current" tabindex="0"><strong class="text-lg block">472%</strong><span class="text-[11px]">流動比率</span></div>
+            <div class="hero-kpi" data-info="supply" tabindex="0"><strong class="text-lg block">9% &gt; 6.3%</strong><span class="text-[11px]">2027 運力增幅 vs 需求</span></div>
           </div>
         </div>
-        <div class="lg:col-span-5">
-          <svg viewBox="0 0 520 380" class="w-full h-auto rounded-xl" role="img" aria-label="夜間海上航行的陽明貨櫃輪">
+        <div class="lg:col-span-5" id="hero-art">
+          <svg id="hero-ship" viewBox="0 0 520 380" class="w-full h-auto rounded-xl" role="img" aria-label="海上航行的陽明貨櫃輪">
             <defs>
               <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05131c"/><stop offset="1" stop-color="#14506e"/></linearGradient>
               <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3c55"/><stop offset="1" stop-color="#041018"/></linearGradient>
               <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3b47"/><stop offset="1" stop-color="#0e161c"/></linearGradient>
             </defs>
             <rect width="520" height="380" rx="16" fill="url(#sky)"/>
-            <g fill="#cfe2ec" opacity=".6"><circle cx="60" cy="40" r="1.3"/><circle cx="160" cy="70" r="1"/><circle cx="300" cy="30" r="1.3"/><circle cx="470" cy="110" r="1"/><circle cx="30" cy="140" r="1"/></g>
-            <circle cx="430" cy="70" r="26" fill="#f4e3c1" opacity=".9"/><circle cx="440" cy="64" r="24" fill="#0a2738"/>
+            <g id="sky-stars" fill="#cfe2ec" opacity=".8"><circle cx="60" cy="40" r="1.3"/><circle cx="160" cy="70" r="1"/><circle cx="300" cy="30" r="1.3"/><circle cx="470" cy="110" r="1"/><circle cx="30" cy="140" r="1"/></g>
+            <g id="sky-body"></g>
             <path d="M0 240 H520 V380 H0Z" fill="url(#sea)"/>
             <g stroke="#2ec4b6" stroke-opacity=".35" stroke-width="2" fill="none"><path d="M20 290 q20 -8 40 0 t40 0"/><path d="M340 320 q20 -8 40 0 t40 0"/><path d="M160 350 q20 -8 40 0 t40 0"/></g>
             <g stroke="#071a26" stroke-width="1.5">
@@ -208,7 +208,7 @@
             <text x="270" y="240" text-anchor="middle" fill="#e8eef2" font-size="16" font-weight="700">YANG MING</text>
             <path d="M96 258 Q270 272 450 258" stroke="#9cd0e6" stroke-opacity=".5" stroke-width="3" fill="none"/>
             <text x="260" y="322" text-anchor="middle" fill="#b9d0dc" font-size="14">99 艘船・77.1 萬 TEU・每週 107 條航線</text>
-          </svg>
+          <text id="sky-label" x="20" y="362" fill="#e8eef2" font-size="14"></text></svg><div id="hero-info" aria-live="polite"></div>
         </div>
       </div>
 
@@ -407,6 +407,10 @@
             <p>• <b>五年後</b>：全產業一起造船，很難形成個別公司的長期超額定價權。</p>
           </div>
         </div>
+        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2 text-slate-300 leading-relaxed">
+          <p>賣的是艙位，價格由全球運價決定，公司幾乎沒有定價權。2025 年毛利率 14.9%、ROIC 2.9%，落在「低毛利 × 低報酬」象限；2024 年的高數字來自運價而非競爭優勢。五年後多半仍在（現金厚、有政府背景股東、屬航運聯盟成員），但「活得下去」不等於「有護城河」。</p>
+          <p class="text-slate-500">註：客戶集中度未取得；「政府背景股東」與聯盟身分，原報告未另行查證。</p>
+        </div>
         <div id="basis-p5" class="basis-box"></div>
       </div>
 
@@ -442,7 +446,7 @@
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
           <h3 class="text-base font-black text-white flex items-center gap-2">⑦ 用淨值看偏便宜，用本益比會看錯 <span id="badge-p7" class="pill-ok px-2.5 py-0.5 rounded-full text-[11px] font-bold">偏便宜</span></h3>
         </div>
-        <div id="thinkers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div id="valuation-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2">
             <h4 class="font-bold text-blue-400">近四年淨值比區間（47 個月，每股淨值 99.05 元）</h4>
             <ul class="space-y-1 text-slate-300 font-mono">
@@ -547,6 +551,22 @@
         </div>
       </div>
 
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-black text-white border-b border-slate-800 pb-2">步驟三：四種思考者審查「現價該不該買」（完整七項）</h3>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">角度</th><th class="py-2 px-3">質疑</th><th class="py-2 px-3">判定</th></tr></thead><tbody class="divide-y divide-slate-800/80"><tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">批判</td><td class="py-2 px-3">7 倍本益比建立在 Q3 高峰，運價一跌 EPS 可能只剩 1 元多（2023 年 1.37）</td><td class="py-2 px-3"><span class="pill-bad px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">致命</span></td></tr><tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">批判</td><td class="py-2 px-3">2027–28 新船供給遠高於需求成長</td><td class="py-2 px-3"><span class="pill-bad px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">致命</span></td></tr><tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">創意</td><td class="py-2 px-3">淨現金每股約 46 元，市場等於只給本業約 11 元，是否過度悲觀？但新造船會吃掉現金</td><td class="py-2 px-3"><span class="pill-warn px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">需追蹤</span></td></tr><tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">溝通</td><td class="py-2 px-3">若要向家人解釋：「公司很有錢，但賺多賺少自己決定不了」</td><td class="py-2 px-3"><span class="pill-warn px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">理由不足以重壓</span></td></tr><tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">互動</td><td class="py-2 px-3">公司說長約價看升、產業報告說供過於求，誰對？等 2027 年 3–4 月美線長約結果</td><td class="py-2 px-3"><span class="pill-warn px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">需追蹤</span></td></tr><tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">批判</td><td class="py-2 px-3">負債太高會倒閉</td><td class="py-2 px-3"><span class="pill-ok px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">過度擔心</span></td></tr><tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">批判</td><td class="py-2 px-3">股價單日跌 3.66% 代表基本面壞了</td><td class="py-2 px-3"><span class="pill-ok px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">過度擔心</span></td></tr></tbody></table></div>
+        <p class="text-slate-400"><b class="text-white">依據：</b>四類思考者架構；「淨現金」為現金流估值段的推算。</p>
+        <p class="text-slate-400"><b class="text-white">新聞：</b><a class="underline text-cyan-400" target="_blank" href="https://www.cna.com.tw/news/afe/202612110206.aspx">中央社 12/11</a>、<a class="underline text-cyan-400" target="_blank" href="https://news.pchome.com.tw/finance/sunmedia/20261210/index-79689038152228329003.html">商傳媒／PChome 12/10</a></p>
+        <p class="text-slate-400"><b class="text-white">文獻：</b><a class="underline text-cyan-400" target="_blank" href="https://pages.stern.nyu.edu/%7Eadamodar/New%5FHome%5FPage/littlebook/commoditycompanies.htm">Damodaran：景氣循環與原物料公司評價</a></p>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-black text-white border-b border-slate-800 pb-2">步驟四：資深投資人質詢</h3>
+        <dl class="space-y-3 leading-relaxed"><div><dt class="font-bold text-white">問：你說便宜，是跟誰比？</dt><dd class="text-slate-300">答：跟自己近 47 個月的淨值比：目前 0.58 倍，低於中位數 0.64 倍，略高於第 25 百分位 0.565 倍（原報告用近五年版本，第 25 百分位為 0.59 倍）。長榮、萬海報酬率較高，溢價有理由。</dd></div><div><dt class="font-bold text-white">問：如果明年 EPS 掉到 1 元，你還抱嗎？</dt><dd class="text-slate-300">答：要先寫好出場紅線，不能邊跌邊找理由。</dd></div><div><dt class="font-bold text-white">問：現金那麼多，為什麼股利殖利率只有 3.5%？</dt><dd class="text-slate-300">答：正在汰舊換新船隊，現金有去處；2027 股利未定。</dd></div><div><dt class="font-bold text-white">問：你的估值最脆弱的假設是什麼？</dt><dd class="text-slate-300">答：「常態營業利益」取哪幾年。原報告的簡化現金流估值，結果可從 61 元變到 123 元。</dd></div><div><dt class="font-bold text-white">問：什麼證據會讓你改變看法？</dt><dd class="text-slate-300">答：長約價確定高於去年且淡季仍獲利（轉正面）；或連兩季營業虧損（轉負面）。</dd></div></dl>
+        <p class="text-slate-400"><b class="text-white">依據：</b>先定規則，避免「賺的急著賣、賠的捨不得賣」。</p>
+        <p class="text-slate-400"><b class="text-white">新聞：</b><a class="underline text-cyan-400" target="_blank" href="https://www.cna.com.tw/news/afe/202612110206.aspx">中央社 12/11</a></p>
+        <p class="text-slate-400"><b class="text-white">文獻：</b><a class="underline text-cyan-400" target="_blank" href="https://doi.org/10.1111/j.1540-6261.1985.tb05002.x">Shefrin &amp; Statman (1985)</a></p>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div id="gates-rules-box" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
           <h3 class="text-sm font-black text-white border-b border-slate-800 pb-2">進場三道門 & 出場三條紅線</h3>
@@ -557,7 +577,7 @@
             <p class="text-slate-300">一戒「問明牌」（只問明天會不會漲）；二戒「不查證」（未核對財報原始數字）；三戒「讓 AI 決定」（盈虧自負，AI 僅負責整理與壓力測試）。</p>
           </div>
         </div>
-        <div id="gates-rules-box" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <div id="patrol-box" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between border-b border-slate-800 pb-2">
             <h3 class="text-sm font-black text-white">⑨⑩ 本週無動作，本季通過</h3>
             <span class="pill-ok px-2.5 py-0.5 rounded-full text-[10px] font-bold">通過，留意 Q4</span>
@@ -596,8 +616,8 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
-            <h2 class="text-base font-black text-white flex items-center gap-2">⑫ 新聞情緒：短期利多，中期利空 <span class="pill-info px-2.5 py-0.5 rounded-full text-[11px] font-bold">正 3／中 2／負 4</span></h2>
-            <p class="text-slate-400 mt-0.5">2026/11/23–12/14 共 9 則。壞消息來自陽明自己的法說會，新聞標題通常只取好的那一半。</p>
+            <h2 class="text-base font-black text-white flex items-center gap-2">⑫ 新聞情緒：短期利多，中期利空 <span class="pill-info px-2.5 py-0.5 rounded-full text-[11px] font-bold">正 4／中 4／負 5</span></h2>
+            <p class="text-slate-400 mt-0.5">2026/11/10–12/14 共 13 則。壞消息來自陽明自己的法說會，新聞標題通常只取好的那一半。</p>
           </div>
           <div class="flex gap-1.5" id="news-filter">
             <button type="button" class="nf-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold" data-f="全部">全部</button>
@@ -662,6 +682,7 @@
     陽明海運 (2609.TW) AI 投資戰情室｜僅供研究參考，不構成任何投資買賣建議。
   </footer>
 
-  <script src="app.js?v=20261215_fix6"></script>
+  <script src="app.js?v=20261215_r8"></script>
+  <script src="hero.js?v=20261215_r8"></script>
 </body>
 </html>
