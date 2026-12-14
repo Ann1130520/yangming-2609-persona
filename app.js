@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
       position: '單一持股 ≤ 總資金 5%，分三批；停損 −10%',
       summary: '採用 Piotroski 現金流與 CAPM（股權成本 6.4%）均衡標準：陽明負債比僅 27.2%、流動比率高達 472%、營業現金流大於淨利（495.5 億 > 259.7 億），財務極度安全。現價對應 P/B 0.58x 貼近近四年 P25（56 元），ROE（8.4%）亦高於 6.4% 股權成本，具備下檔淨值保護。',
       actions: [
-        '• <b>第一批（1/3）</b>：待股價回測 <b>54 ~ 56 元</b>（P25 支撐）建立基本部位；第二批等 2027 年長約價確認優於今年、且淡季本業不虧損；第三批等淡季本業不虧損確認；每批都在 56 元以下，跌破平均成本 10% 即停損、不往下攤平。'
+        '• <b>分三批（每批 1/3）</b>：三個月內每月投入一批（Vanguard, 2023 的三個月分批法），但只在股價 <b>56 元以下</b>（P25）且沒有觸發出場紅線時買；跌破平均成本 10% 即停損、不往下攤平。'
       ]
     },
     aggressive: {
@@ -228,12 +228,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const gatesMap = {
       conservative: {
         inGate: '🚪 進場三道門（保守型）：體質安全 → 價格 ≤46.6 元（≤0.47x P/B） → 淡季本業不虧損（單一持股 ≤3.3%）',
-        outGate: '🚨 出場三條紅線：跌破進場成本 8%｜連續兩季營業利益為負｜現金少逾 20% 立即退場',
+        outGate: '🚨 出場三條紅線：跌破進場成本 8%｜連續兩季營業利益為負｜全年自由現金流為負且流動比率 < 200%（Graham 防禦型標準）',
         basisStd: '保守型判讀標準：以歷史最低淨值比取安全邊際（≤46.6元），且設 8% 嚴格停損，絕不越跌越攤平。'
       },
       balanced: {
-        inGate: '🚪 進場三道門（穩健型）：體質安全 → 價格落入 54~56 元（P25 支撐） → 長約價與淡季獲利確認（1/3 × 3 分批）',
-        outGate: '🚨 出場三條紅線：連續兩季營業利益為負｜全年扣租賃 FCF 為負且現金少逾 25%｜跌破平均成本 10% 停損、絕不攤平',
+        inGate: '🚪 進場三道門（穩健型）：體質安全 → 價格落入 54~56 元（P25 支撐） → 長約價與淡季獲利確認（三個月分 3 批，每批 1/3）',
+        outGate: '🚨 出場三條紅線：連續兩季營業利益為負｜全年扣租賃 FCF 為負且流動比率 < 150%（Graham 積極型標準）｜跌破平均成本 10% 停損、絕不攤平',
         basisStd: '穩健型判讀標準：觸發價對應近四年 P25（56元），並以 Shefrin & Statman (1985) 克服「賺急賣、賠不賣」的處分效果。'
       },
       aggressive: {
@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="p-3.5 rounded-xl border border-dashed border-teal-600/50 bg-teal-500/5 text-xs space-y-1">
           <h4 class="font-bold text-cyan-400">本題依據（依目前風險屬性顯示）</h4>
           <p class="text-slate-400"><b class="text-white">數據：</b>HiStock 近四年淨值比分位數（P25=56元、中位=63.4元、P75=71.3元、最低=46.6元）與 2026Q3 財報。</p>
-          <p class="text-slate-400"><b class="text-white">方法：</b>Shefrin & Statman (1985) 處分效果防範、Barber & Odean (2000) 先寫規則再看盤，搭配 1/3 × 3 分批紀律。</p>
+          <p class="text-slate-400"><b class="text-white">方法：</b>Shefrin & Statman (1985) 處分效果防範、Barber & Odean (2000) 先寫規則再看盤，分批依 Vanguard (2023) 三個月分批法；該研究也指出一次投入約三分之二的時候報酬較高，分批的好處是降低後悔與短期下跌風險。流動比率紅線依 Graham 第 14、15 章。</p>
           <p class="text-slate-400"><b class="text-white">判讀標準：</b>${gatesMap[type].basisStd}</p>
         </div>
       `;
@@ -494,7 +494,23 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Koller et al. (2020)', 'ROIC 高於資本成本才創造價值；合理淨值比＝ROE ÷ 股權成本。', 'Koller, T., Goedhart, M., & Wessels, D. (2020). Valuation: Measuring and managing the value of companies (7th ed.). Wiley.'],
     ['Damodaran (2012)', '景氣循環股應以多年正常化獲利與淨值比為主，不宜用高峰本益比。', 'Damodaran, A. (2012). Investment valuation: Tools and techniques for determining the value of any asset (3rd ed.). Wiley.'],
     ['Tetlock (2007)', '媒體悲觀情緒會短暫壓低股價，之後回歸基本面。', 'Tetlock, P. C. (2007). Giving content to investor sentiment: The role of media in the stock market. Journal of Finance, 62(3), 1139–1168.'],
-    ['Barber & Odean (2000)', '交易越頻繁報酬越差，需事先寫好進出場規則再看盤。', 'Barber, B. M., & Odean, T. (2000). Trading is hazardous to your wealth. Journal of Finance, 55(2), 773–806.']
+    ['Barber & Odean (2000)', '交易越頻繁報酬越差，需事先寫好進出場規則再看盤。', 'Barber, B. M., & Odean, T. (2000). Trading is hazardous to your wealth. Journal of Finance, 55(2), 773–806.'],
+    ['Graham (1973)', '防禦型與積極型投資人的選股標準：流動比率、盈餘穩定、分散持有 10–30 檔。本頁用於門檻、持股上限與現金紅線。', 'Graham, B. (1973). The intelligent investor (4th rev. ed.). Harper & Row.'],
+    ['Finlay & Zorn (2023)', '三個月分批投入的比較：一次投入約三分之二的時候勝出；很怕虧損的人仍可考慮分批。本頁用於分三批。', 'Finlay, M., & Zorn, J. (2023). Cost averaging: Invest now or temporarily hold your cash? Vanguard.'],
+    ['O\u0027Neil (2009)', '買進後下跌 7–8% 就停損。本頁用於保守型停損。', 'O\u0027Neil, W. J. (2009). How to make money in stocks (4th ed.). McGraw-Hill.'],
+    ['Han, Zhou & Zhu', '10% 停損可降低動能投資組合的重挫幅度。本頁用於穩健型停損。', 'Han, Y., Zhou, G., & Zhu, Y. (n.d.). Taming momentum crashes: A simple stop-loss strategy [Working paper].'],
+    ['Elder (1993)', '單筆虧損不超過總資金 2%。本頁用於積極型停損。', 'Elder, A. (1993). Trading for a living. Wiley.'],
+    ['Kaminski & Lo (2014)', '股價隨機漫步時停損會降低期望報酬；有動能時才可能加分。', 'Kaminski, K. M., & Lo, A. W. (2014). When do stop-loss rules stop losses? Journal of Financial Markets, 18, 234–254.'],
+    ['Grable & Lytton (1999)', '風險承受度的衡量方法。本頁用於區分投資屬性。', 'Grable, J. E., & Lytton, R. H. (1999). Financial risk tolerance revisited: The development of a risk assessment instrument. Financial Services Review, 8(3), 163–181.'],
+    ['Sloan (1996)', '本業與現金支撐的盈餘較能持續。', 'Sloan, R. G. (1996). Do stock prices fully reflect information in accruals and cash flows about future earnings? The Accounting Review, 71(3), 289–315.'],
+    ['Dechow (1994)', '盈餘要和現金流對照。', 'Dechow, P. M. (1994). Accounting earnings and cash flows as measures of firm performance. Journal of Accounting and Economics, 18(1), 3–42.'],
+    ['Novy-Marx (2013)', '毛利是衡量獲利能力的有效指標。', 'Novy-Marx, R. (2013). The other side of value: The gross profitability premium. Journal of Financial Economics, 108(1), 1–28.'],
+    ['Novy-Marx (2011)', '固定成本高時，獲利對營收變動更敏感。', 'Novy-Marx, R. (2011). Operating leverage. Review of Finance, 15(1), 103–134.'],
+    ['Sharpe (1964)', 'CAPM，用來計算股權成本 6.4%。', 'Sharpe, W. F. (1964). Capital asset prices: A theory of market equilibrium under conditions of risk. Journal of Finance, 19(3), 425–442.'],
+    ['Porter (1979)', '五力分析：商品化產業缺乏定價權。', 'Porter, M. E. (1979). How competitive forces shape strategy. Harvard Business Review, 57(2), 137–145.'],
+    ['Dorsey (2008)', '護城河的類型與辨識方法。', 'Dorsey, P. (2008). The little book that builds wealth. Wiley.'],
+    ['Shefrin & Statman (1985)', '投資人容易太早賣賺錢股、抱住賠錢股，所以要先寫好停損。', 'Shefrin, H., & Statman, M. (1985). The disposition to sell winners too early and ride losers too long. Journal of Finance, 40(3), 777–790.'],
+    ['De Bondt & Thaler (1985)', '市場對消息會過度反應。', 'De Bondt, W. F. M., & Thaler, R. (1985). Does the stock market overreact? Journal of Finance, 40(3), 793–805.']
   ];
   const litGrid = document.getElementById('lit-grid');
   if (litGrid) {
