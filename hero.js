@@ -88,7 +88,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const days = (date.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000;
     return (((days / SYNODIC) % 1) + 1) % 1;
   };
-  const moonName = p => ['新月', '眉月', '上弦月', '盈凸月', '滿月', '虧凸月', '下弦月', '殘月'][Math.floor(p * 8 + 0.5) % 8];
+  // 新月、弦月、滿月只在前後約一天內使用，其餘依區間命名
+  const moonName = p => {
+    const near = x => Math.abs(p - x) <= 0.034;
+    if (near(0) || near(1)) return '新月';
+    if (near(0.25)) return '上弦月';
+    if (near(0.5)) return '滿月';
+    if (near(0.75)) return '下弦月';
+    return p < 0.25 ? '眉月' : p < 0.5 ? '盈凸月' : p < 0.75 ? '虧凸月' : '殘月';
+  };
   const moonShape = (p, cx, cy, r) => {
     const rx = (r * Math.abs(Math.cos(2 * Math.PI * p))).toFixed(2);
     const outer = p < 0.5 ? 1 : 0;                       // 盈：右側亮；虧：左側亮
@@ -111,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let html;
     if (body === 'sun') {
       const [x, y, c] = SUN_POS[name];
-      html = `<circle cx="${x}" cy="${y}" r="42" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="24" fill="${c}"/>`;
+      html = `<circle cx="${x}" cy="${y}" r="42" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="24" fill="${c}"/>` + moonShape(p, 492, 354, 13); // 白天在右下角標示今日月相
     } else {
       html = moonShape(p, 430, 70, 26);
     }
