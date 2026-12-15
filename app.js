@@ -71,9 +71,9 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '⚖️ 穩健型投資人（紀律分批配置）',
       verdict: '建議：合理偏低區，採 1/3 × 3 分批布局',
       verdictColor: 'text-blue-400',
-      targetRange: '54 ~ 56 元（近四年 P25 淨值比 0.565x 支撐）',
+      targetRange: '56 元以下（近四年 P25 淨值比 0.565x 支撐）',
       position: '單一持股 ≤ 總資金 5%，分三批；停損 −10%',
-      summary: '採用 Piotroski 現金流與 CAPM（股權成本 6.4%）均衡標準：陽明負債比僅 27.2%、流動比率高達 472%、營業現金流大於淨利（495.5 億 > 259.7 億），財務極度安全。現價對應 P/B 0.58x 貼近近四年 P25（56 元），ROE（8.4%）亦高於 6.4% 股權成本，具備下檔淨值保護。',
+      summary: '採用 Piotroski 現金流與 CAPM（股權成本 6.4%）均衡標準：陽明負債比僅 27.2%、流動比率高達 472%、營業現金流大於淨利（495.5 億 > 259.7 億），財務極度安全。現價對應 P/B {PB}x，與近四年 P25（56 元）的關係見下方判定，ROE（8.4%）亦高於 6.4% 股權成本，具備下檔淨值保護。',
       actions: [
         '• <b>分三批（每批 1/3）</b>：三個月內每月投入一批（Vanguard, 2023 的三個月分批法），但只在股價 <b>56 元以下</b>（P25）且沒有觸發出場紅線時買；跌破平均成本 10% 即停損、不往下攤平。'
       ]
@@ -128,7 +128,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateAllAssessments(type) {
-    const hdr = { conservative: '觀望 / 等 46.6 元以下', balanced: '需觀察 / 可分批布局', aggressive: '可小量波段 / 嚴設停損' };
+    const capNow = { conservative: 46.6, balanced: 56, aggressive: 63 }[type] || 56;
+    const inZone = latestPrice <= capNow;
+    const hdr = {
+      conservative: inZone ? '進入進場區 / 小額分批' : '觀望 / 等 46.6 元以下',
+      balanced: inZone ? '進入進場區 / 分三批' : '先等 / 回到 56 元以下再分批',
+      aggressive: inZone ? '可小量波段 / 嚴設停損' : '先等 / 回到 63 元以下'
+    };
     // 公司體質評等固定，只有操作建議依屬性改變
     const m = { hdr: hdr[type] || hdr.balanced, p1: '不穩定', p2: '安全', p3: '安全', p4: '綜合評級：警戒 (6過4)', p5: '弱', p7: '偏便宜' };
     const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
@@ -208,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
       balanced: [
         ['批判觀點（致命質疑）', 'text-rose-400', 'border-rose-500/30', '7 倍本益比建立在 Q3 高峰，2027 年新船供給增幅（約 9%）高於需求（6.3%），運價一跌 EPS 可能只剩 1 元多。'],
         ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', '淨現金每股約 46 元，市場等於只給本業約 11 元估值，且負債比僅 27.2%，不會倒閉。'],
-        ['溝通觀點（穩健型結論）', 'text-cyan-400', 'border-cyan-500/30', '「公司很有錢，但賺多賺少自己決定不了」— 不適合重壓，只適合按 54~56 元區間紀律分批。'],
+        ['溝通觀點（穩健型結論）', 'text-cyan-400', 'border-cyan-500/30', '「公司很有錢，但賺多賺少自己決定不了」— 不適合重壓，只適合按 56 元以下區間紀律分批。'],
         ['互動觀點（驗證節點）', 'text-purple-400', 'border-purple-500/30', '緊盯 2027 年 3–4 月歐美線長約談判結果，以及蘇伊士運河全面復航後的運價走勢。']
       ],
       aggressive: [
@@ -232,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
         basisStd: '保守型判讀標準：以歷史最低淨值比取安全邊際（≤46.6元），且設 8% 嚴格停損，絕不越跌越攤平。'
       },
       balanced: {
-        inGate: '🚪 進場三道門（穩健型）：體質安全 → 價格落入 54~56 元（P25 支撐） → 長約價與淡季獲利確認（三個月分 3 批，每批 1/3）',
+        inGate: '🚪 進場三道門（穩健型）：體質安全 → 價格 ≤56 元（P25 支撐） → 長約價與淡季獲利確認（三個月分 3 批，每批 1/3）',
         outGate: '🚨 出場三條紅線：連續兩季營業利益為負｜全年扣租賃 FCF 為負且流動比率 < 150%（Graham 積極型標準）｜跌破平均成本 10% 停損、絕不攤平',
         basisStd: '穩健型判讀標準：觸發價對應近四年 P25（56元），並以 Shefrin & Statman (1985) 克服「賺急賣、賠不賣」的處分效果。'
       },
@@ -318,12 +324,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const p = PERSONA_DATA[currentPersona];
     const container = document.getElementById('persona-content');
     if (!container || !p) return;
+    const capP = { conservative: 46.6, balanced: 56, aggressive: 63 }[currentPersona];
+    const okP = latestPrice <= capP, gapP = Math.abs(latestPrice - capP).toFixed(1);
+    const verdictNow = {
+      conservative: okP ? `建議：已進入進場區，可小額試單（低於進場價 ${gapP} 元）` : `建議：觀望等待，不急著進場（高於進場價 ${gapP} 元）`,
+      balanced: okP ? `建議：已進入進場區，三個月分三批（低於進場價 ${gapP} 元）` : `建議：先等，回到 56 元以下再分三批（目前高 ${gapP} 元）`,
+      aggressive: okP ? `建議：低基期，可分批波段（低於進場價 ${gapP} 元）` : `建議：先等，回到 63 元以下再分批（目前高 ${gapP} 元）`
+    }[currentPersona];
+    const colorNow = okP ? 'text-emerald-400' : 'text-amber-300';
 
     container.innerHTML = `
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-5 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2.5">
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 inline-block">${p.badge}</span>
-          <div class="text-base font-black ${p.verdictColor}">${p.verdict}</div>
+          <div class="text-base font-black ${colorNow}">${verdictNow}</div>
           <div class="space-y-1 pt-1 border-t border-slate-800/80 text-[11px]">
             <div><span class="text-slate-400">目前即時現價：</span><strong class="font-mono text-white">${latestPrice.toFixed(1)} 元</strong> (P/B ${(latestPrice / 99.05).toFixed(2)}x)</div>
             <div><span class="text-slate-400">建議操作區間：</span><strong class="font-mono text-amber-300">${p.targetRange}</strong></div>
@@ -332,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="lg:col-span-7 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2.5">
           <h4 class="font-bold text-white text-xs">📊 專屬評估依據（綜合三版財報數據）</h4>
-          <p class="text-slate-300 leading-relaxed">${p.summary}</p>
+          <p class="text-slate-300 leading-relaxed">${p.summary.replace('{PB}', (latestPrice / 99.05).toFixed(2))}</p>
           <div class="pt-2 border-t border-slate-800/80 space-y-1 text-slate-300 leading-relaxed">
             ${p.actions.map(a => `<p>${a}</p>`).join('')}
           </div>
@@ -446,6 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateJudge() {
     renderBuyAnswer();
     document.querySelectorAll('.ym-pb').forEach(el => { el.textContent = (latestPrice / 99.05).toFixed(2); });
+    document.querySelectorAll('.ym-roe').forEach(el => { el.textContent = (latestPrice / 99.05 * 6.4).toFixed(1); });
     document.querySelectorAll('.fit-judge').forEach(el => {
       const cap = parseFloat(el.dataset.cap);
       el.textContent = latestPrice <= cap ? el.dataset.in : `${el.dataset.out}（高於進場價 ${(latestPrice - cap).toFixed(1)} 元）`;
@@ -468,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const oi = rev - cogs - 27.25;
     const pbt = oi + 21.21;
     const ni = pbt > 0 ? pbt * 0.8 : pbt;
-    const q = ni / 35.06, y = q * 4;
+    const q = ni / 34.92, y = q * 4;
     const BV = 99.05;
     document.getElementById('o_rate').textContent = (r >= 0 ? '+' : '') + Math.round(r * 100) + '%';
     document.getElementById('o_vol').textContent = (v >= 0 ? '+' : '') + Math.round(v * 100) + '%';
@@ -481,7 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('r_px').textContent = (pb * BV).toFixed(1) + ' 元';
     document.getElementById('r_pe').textContent = y > 0 ? (pb * BV / y).toFixed(1) + ' 倍' : '虧損';
     const f = (id, t) => { const e = document.getElementById('f_' + id); if (e) e.textContent = t; };
-    f('q', `稅後淨利 ÷ 35.06 億股 = ${ni.toFixed(1)} ÷ 35.06；稅後淨利 = (營業利益 + 業外 21.21) × 0.8（虧損不打稅）`);
+    f('q', `稅後淨利 ÷ 34.92 億股 = ${ni.toFixed(1)} ÷ 34.92；稅後淨利 = (營業利益 + 業外 21.21) × 0.8（虧損不打稅）`);
     f('y', `單季 EPS × 4 = ${q.toFixed(2)} × 4`);
     f('oi', `營收 − 營業成本 − 營業費用 27.25 = ${rev.toFixed(1)} − ${cogs.toFixed(1)} − 27.25；營收 = 641.47 × (1+運價) × (1+貨量)；成本 = 403.15 × [0.17×(1+油價)×(1+貨量) + 0.27×(1+貨量) + 0.56]`);
     f('roe', `年化 EPS ÷ 每股淨值 99.05 = ${y.toFixed(1)} ÷ 99.05`);
@@ -577,11 +592,11 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Damodaran (2012)', '景氣循環股應以多年正常化獲利與淨值比為主，不宜用高峰本益比。', 'Damodaran, A. (2012). Investment valuation: Tools and techniques for determining the value of any asset (3rd ed.). Wiley.'],
     ['Tetlock (2007)', '媒體悲觀情緒會短暫壓低股價，之後回歸基本面。', 'Tetlock, P. C. (2007). Giving content to investor sentiment: The role of media in the stock market. Journal of Finance, 62(3), 1139–1168.'],
     ['Barber & Odean (2000)', '交易越頻繁報酬越差，需事先寫好進出場規則再看盤。', 'Barber, B. M., & Odean, T. (2000). Trading is hazardous to your wealth. Journal of Finance, 55(2), 773–806.'],
-    ['Graham (1973)', '防禦型與積極型投資人的選股標準：流動比率、盈餘穩定、分散持有 10–30 檔。本頁用於門檻、持股上限與現金紅線。', 'Graham, B. (1973). The intelligent investor (4th rev. ed.). Harper & Row.'],
+    ['Graham (1973)', '【核對狀態：只核對過二手摘要，未讀原書／原頁全文】防禦型與積極型投資人的選股標準：流動比率、盈餘穩定、分散持有 10–30 檔。本頁用於門檻、持股上限與現金紅線。', 'Graham, B. (1973). The intelligent investor (4th rev. ed.). Harper & Row.'],
     ['Finlay & Zorn (2023)', '三個月分批投入的比較：一次投入約三分之二的時候勝出；很怕虧損的人仍可考慮分批。本頁用於分三批。', 'Finlay, M., & Zorn, J. (2023). Cost averaging: Invest now or temporarily hold your cash? Vanguard.'],
-    ['O\u0027Neil (2009)', '買進後下跌 7–8% 就停損。本頁用於保守型停損。', 'O\u0027Neil, W. J. (2009). How to make money in stocks (4th ed.). McGraw-Hill.'],
+    ['O\u0027Neil (2009)', '【核對狀態：只核對過二手摘要，未讀原書／原頁全文】買進後下跌 7–8% 就停損。本頁用於保守型停損。', 'O\u0027Neil, W. J. (2009). How to make money in stocks (4th ed.). McGraw-Hill.'],
     ['Han, Zhou & Zhu', '10% 停損可降低動能投資組合的重挫幅度。本頁用於穩健型停損。', 'Han, Y., Zhou, G., & Zhu, Y. (n.d.). Taming momentum crashes: A simple stop-loss strategy [Working paper].'],
-    ['Elder (1993)', '單筆虧損不超過總資金 2%。本頁用於積極型停損。', 'Elder, A. (1993). Trading for a living. Wiley.'],
+    ['Elder (1993)', '【核對狀態：只核對過二手摘要，未讀原書／原頁全文】單筆虧損不超過總資金 2%。本頁用於積極型停損。', 'Elder, A. (1993). Trading for a living. Wiley.'],
     ['Kaminski & Lo (2014)', '股價隨機漫步時停損會降低期望報酬；有動能時才可能加分。', 'Kaminski, K. M., & Lo, A. W. (2014). When do stop-loss rules stop losses? Journal of Financial Markets, 18, 234–254.'],
     ['Grable & Lytton (1999)', '風險承受度的衡量方法。本頁用於區分投資屬性。', 'Grable, J. E., & Lytton, R. H. (1999). Financial risk tolerance revisited: The development of a risk assessment instrument. Financial Services Review, 8(3), 163–181.'],
     ['Sloan (1996)', '本業與現金支撐的盈餘較能持續。', 'Sloan, R. G. (1996). Do stock prices fully reflect information in accruals and cash flows about future earnings? The Accounting Review, 71(3), 289–315.'],
@@ -592,7 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Porter (1979)', '五力分析：商品化產業缺乏定價權。', 'Porter, M. E. (1979). How competitive forces shape strategy. Harvard Business Review, 57(2), 137–145.'],
     ['Dorsey (2008)', '護城河的類型與辨識方法。', 'Dorsey, P. (2008). The little book that builds wealth. Wiley.'],
     ['Shefrin & Statman (1985)', '投資人容易太早賣賺錢股、抱住賠錢股，所以要先寫好停損。', 'Shefrin, H., & Statman, M. (1985). The disposition to sell winners too early and ride losers too long. Journal of Finance, 40(3), 777–790.'],
-    ['防禦區間比率 (Defensive Interval Ratio)', '流動性資產 ÷ 每日營運現金支出，算出不靠營收還能撐幾天。本頁用簡化版算「現金能撐多久」。', 'Corporate Finance Institute. (n.d.). Defensive interval ratio. https://corporatefinanceinstitute.com/resources/commercial-lending/defensive-interval-ratio/；AccountingTools. (n.d.). Defensive interval ratio definition and usage. https://www.accountingtools.com/articles/defensive-interval-ratio-definition-and-usage.html'],
+    ['防禦區間比率 (Defensive Interval Ratio)', '【核對狀態：只核對過二手摘要，未讀原書／原頁全文】流動性資產 ÷ 每日營運現金支出，算出不靠營收還能撐幾天。本頁用簡化版算「現金能撐多久」。', 'Corporate Finance Institute. (n.d.). Defensive interval ratio. https://corporatefinanceinstitute.com/resources/commercial-lending/defensive-interval-ratio/；AccountingTools. (n.d.). Defensive interval ratio definition and usage. https://www.accountingtools.com/articles/defensive-interval-ratio-definition-and-usage.html'],
     ['De Bondt & Thaler (1985)', '市場對消息會過度反應。', 'De Bondt, W. F. M., & Thaler, R. (1985). Does the stock market overreact? Journal of Finance, 40(3), 793–805.']
   ];
   const litGrid = document.getElementById('lit-grid');

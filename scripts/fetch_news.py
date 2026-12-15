@@ -9,7 +9,7 @@ QUERIES = ['陽明海運 when:14d', '陽明 2609 when:14d']
 NEED_ONE = ['陽明海運', '陽明 ', '陽明(', '陽明（', '陽明2609', '2609']
 SHIP_HINT = ['海運', '貨櫃', '航運', '運價', '2609', '航商', '長榮', '萬海', '船', '運力', '蘇伊士', '紅海', 'SCFI', '法說']
 EXCLUDE = ['股市爆料同學會', '討論牆', '豐雲學堂', '主力進出分點', '今日股價與討論', '陽明山', '陽明交', '陽明醫', '陽明大學', '陽明教']
-POS = ['月增', '雙增', '年增', '增率', '喊漲', '看好', '調升', '上調', '走揚', '優於', '創高', '大漲', '漲停', '轉盈', '新高', '強勁', '回升', '利多', '上漲', '買超', '獲利成長', '營收成長', '成長']
+POS = ['看旺', '拉貨', '增溫', '月增', '雙增', '年增', '增率', '喊漲', '看好', '調升', '上調', '走揚', '優於', '創高', '大漲', '漲停', '轉盈', '新高', '強勁', '回升', '利多', '上漲', '買超', '獲利成長', '營收成長', '成長']
 NEG = ['年減', '衰退', '虧損', '看淡', '下修', '下調', '下跌', '走跌', '重挫', '大跌', '跌停', '供過於求', '復航', '壅塞', '關稅', '賣超', '利空', '疲弱', '轉虧', '走弱', '下滑', '崩', '減少', '縮水']
 TW = timezone(timedelta(hours=8))
 MAX_ITEMS = 40
@@ -35,7 +35,8 @@ def main():
             raw = (it.findtext('title') or '').strip()
             src = (it.findtext('source') or '').strip()
             title = re.sub(r'\s*-\s*' + re.escape(src) + r'\s*$', '', raw) if src else raw
-            if not title or title in seen:
+            key = re.sub(r'[\s\W_]+', '', title)[:14]
+            if not title or title in seen or key in seen:
                 continue
             if any(x in title for x in EXCLUDE):
                 continue
@@ -45,7 +46,7 @@ def main():
                 dt = parsedate_to_datetime(it.findtext('pubDate')).astimezone(TW)
             except Exception:
                 continue
-            seen.add(title)
+            seen.add(title); seen.add(key)
             items.append({'iso': dt.strftime('%Y-%m-%d'), 'date': dt.strftime('%m/%d'), 'title': title,
                           'source': src, 'url': (it.findtext('link') or '').strip(), 'sent': sentiment(title)})
     if not items:
