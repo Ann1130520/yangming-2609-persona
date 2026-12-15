@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
         p2: 'Piotroski (2000)：營業現金流 > 0 且 > 淨利 (495.5 億 > 259.7 億)，判定「安全」。',
         p4: 'CAPM 門檻：ROIC/ROE 對比股權成本 6.4%，ROE 8.4% 通過、ROIC 5.0% 未過，判定「警戒 (6過4)」。',
         p5: 'Koller et al. (2020)：2023 年以來僅 2024 年 ROIC 超過 6.4%，判定「弱」。',
-        p7: '歷史分位數：57 元 = 0.58x P/B，貼近近四年 P25 (56 元)，判定「偏便宜」。'
+        p7: '歷史分位數：' + latestPrice.toFixed(1) + ' 元 = ' + (latestPrice / 99.05).toFixed(2) + 'x P/B，貼近近四年 P25 (56 元)，判定「偏便宜」。'
       };
     const boxes = {
       'basis-co': ['富果法說會備忘錄（2026/12/11）、公司公告、自由財經', '依摘要項目（規模、營收與成本結構、聯盟、客戶、重大事件）整理', '只陳述事實，不評分'],
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ['④ 六指標', '警戒', 'pill-warn', '4 通過 2 警戒'],
         ['⑤ 護城河', '弱', 'pill-bad', '毛利率 4%–35%'],
         ['⑥ 同業比較', '萬海、長榮勝', 'pill-warn', '上半年毛利率最低'],
-        ['⑦ 估值', '偏便宜', 'pill-ok', '淨值比 0.58 倍，近 P25'],
+        ['⑦ 估值', '偏便宜', 'pill-ok', '淨值比 ' + (latestPrice / 99.05).toFixed(2) + ' 倍，近 P25'],
         ['⑧ 壓力測試', '−27% 到轉虧', 'pill-bad', '營收 −20% 時']
       ];
     const static4 = [
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
       conservative: [
         ['批判觀點（致命質疑）', 'text-rose-400', 'border-rose-500/30', '7 倍本益比建立在 Q3 高峰，2027 年新船供給增幅（約 9%）高於需求（6.3%），運價一跌 EPS 可能只剩 1 元多。'],
         ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', '淨現金每股約 46 元，不會因負債倒閉；但新造船資本支出仍會消耗部分現金。'],
-        ['溝通觀點（保守型結論）', 'text-cyan-400', 'border-cyan-500/30', '「寧可錯過，絕不套牢」— 現價 57 元安全邊際不足，耐心等 46.6 元以下的極端價位再看。'],
+        ['溝通觀點（保守型結論）', 'text-cyan-400', 'border-cyan-500/30', '「寧可錯過，絕不套牢」— 現價 ' + latestPrice.toFixed(1) + ' 元安全邊際不足，耐心等 46.6 元以下的極端價位再看。'],
         ['互動觀點（驗證節點）', 'text-purple-400', 'border-purple-500/30', '必須看到 2027 淡季本業仍能獲利，且 ROIC 站穩 6.4% 以上才考慮進場。']
       ],
       balanced: [
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       aggressive: [
         ['批判觀點（致命質疑）', 'text-rose-400', 'border-rose-500/30', '2027 年供給大於需求與蘇伊士復航是最大風險，一旦運價連跌需嚴格執行波段停損。'],
-        ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', 'P/B 0.58x 可能過度悲觀：2026Q3 單季 EPS 5.32 元，但能否延續要看運價。'],
+        ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', 'P/B ' + (latestPrice / 99.05).toFixed(2) + 'x 可能過度悲觀：2026Q3 單季 EPS 5.32 元，但能否延續要看運價。'],
         ['溝通觀點（積極型結論）', 'text-cyan-400', 'border-cyan-500/30', '「淨現金 46 元護體、估值修復空間大」— 63 元以下切入，71 元以上分批停利。'],
         ['互動觀點（驗證節點）', 'text-purple-400', 'border-purple-500/30', '觀察農曆年前備貨潮與 SCFI 歐洲線止跌反彈訊號，作為短線波段加減碼依據。']
       ]
@@ -403,10 +403,20 @@ document.addEventListener('DOMContentLoaded', () => {
         el.textContent = price.toFixed(1);
       });
       renderPersona(currentPersona);
+      updateJudge();
     } catch (e) {
       console.warn('Live quote fetch failed:', e);
     }
   }
+  // 決策一覽表：依即時現價與各型進場價重新判定
+  function updateJudge() {
+    document.querySelectorAll('.ym-pb').forEach(el => { el.textContent = (latestPrice / 99.05).toFixed(2); });
+    document.querySelectorAll('.fit-judge').forEach(el => {
+      const cap = parseFloat(el.dataset.cap);
+      el.textContent = latestPrice <= cap ? el.dataset.in : `${el.dataset.out}（高於進場價 ${(latestPrice - cap).toFixed(1)} 元）`;
+    });
+  }
+  updateJudge();
   fetchLiveYangMingQuote();
   setInterval(fetchLiveYangMingQuote, 30000);
 

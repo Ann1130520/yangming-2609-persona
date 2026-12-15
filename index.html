@@ -127,7 +127,7 @@
       <!-- 三種屬性總覽對照表 -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
         <h3 class="text-sm font-black text-white flex items-center gap-2">
-          <i class="fa-solid fa-table-columns text-cyan-400"></i> 三種投資屬性決策一覽表（基準：現價 <span class="ym-inline-price font-mono">57.0</span> 元 / 淨值 99.05 元 / P/B 0.58x）
+          <i class="fa-solid fa-table-columns text-cyan-400"></i> 三種投資屬性決策一覽表（基準：現價 <span class="ym-inline-price font-mono">57.0</span> 元 / 淨值 99.05 元 / P/B <span class="ym-pb">0.58</span>x）
         </h3>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -135,7 +135,7 @@
               <tr class="bg-slate-950 text-slate-400 border-b border-slate-800">
                 <th class="py-2.5 px-3">投資屬性</th>
                 <th class="py-2.5 px-3">最在意的事</th>
-                <th class="py-2.5 px-3">對現價 57 元判定</th>
+                <th class="py-2.5 px-3">對現價 <span class="ym-inline-price">57.0</span> 元判定</th>
                 <th class="py-2.5 px-3">建議進場區間</th>
                 <th class="py-2.5 px-3">倉位與停損紀律</th>
               </tr>
@@ -144,21 +144,21 @@
               <tr>
                 <td class="py-2.5 px-3 font-bold text-emerald-400">🛡️ 保守型</td>
                 <td class="py-2.5 px-3">下檔風險（本業曾虧損、ROIC 低於股權成本）</td>
-                <td class="py-2.5 px-3"><span class="font-bold text-amber-300">觀望 / 不追高</span></td>
+                <td class="py-2.5 px-3"><span class="font-bold text-amber-300 fit-judge" data-cap="46.6" data-in="進入進場區間 / 可開始分批" data-out="觀望 / 不追高">觀望 / 不追高</span></td>
                 <td class="py-2.5 px-3 font-mono font-bold">≤ 46.6 元 (≤ 0.47x PB)</td>
                 <td class="py-2.5 px-3">單一持股 ≤ 3.3%；跌破成本 8% 停損</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold text-blue-400">⚖️ 穩健型</td>
                 <td class="py-2.5 px-3">Piotroski 現金流 ＋ CAPM 股權成本 6.4%</td>
-                <td class="py-2.5 px-3"><span class="font-bold text-blue-400">合理偏低 / 可分批</span></td>
+                <td class="py-2.5 px-3"><span class="font-bold text-blue-400 fit-judge" data-cap="56" data-in="合理偏低 / 可分批" data-out="略高於進場價 / 先等">合理偏低 / 可分批</span></td>
                 <td class="py-2.5 px-3 font-mono font-bold">≤ 56 元 (三個月分三批)</td>
                 <td class="py-2.5 px-3">單一持股 ≤ 5%；跌破成本 10% 停損</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-bold text-rose-400">🚀 積極型</td>
                 <td class="py-2.5 px-3">淨現金每股約 46 元 ＋ 旺季獲利彈性</td>
-                <td class="py-2.5 px-3"><span class="font-bold text-emerald-400">低基期 / 波段切入</span></td>
+                <td class="py-2.5 px-3"><span data-cap="63" data-in="低基期 / 波段切入" data-out="高於進場價 / 先等" class="fit-judge font-bold text-emerald-400">低基期 / 波段切入</span></td>
                 <td class="py-2.5 px-3 font-mono font-bold">≤ 63 元 (看 71 元以上)</td>
                 <td class="py-2.5 px-3">單一持股 ≤ 10%；跌破成本 20% 停損；蘇伊士全面復航即減碼</td>
               </tr>
@@ -178,7 +178,7 @@
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">股價只有淨值的 0.58 倍；獲利完全跟著運價走，而陽明自己預估 2027 年運力增幅高於需求。</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 font-mono">
             <div class="hero-kpi"><strong class="text-lg block"><span class="ym-inline-price">57.0</span> 元</strong><span class="text-[11px]">即時 / 收盤價</span></div>
-            <div class="hero-kpi" data-info="pb" tabindex="0"><strong class="text-lg block">0.58 倍</strong><span class="text-[11px]">股價淨值比 (淨值 99.05 元)</span></div>
+            <div class="hero-kpi" data-info="pb" tabindex="0"><strong class="text-lg block"><span class="ym-pb">0.58</span> 倍</strong><span class="text-[11px]">股價淨值比 (淨值 99.05 元)</span></div>
             <div class="hero-kpi" data-info="pe" tabindex="0"><strong class="text-lg block">7.1 倍</strong><span class="text-[11px]">本益比 (近四季 EPS 8.03 元)</span></div>
             <div class="hero-kpi" data-info="debt" tabindex="0"><strong class="text-lg block">27.2%</strong><span class="text-[11px]">負債比 (2026Q3)</span></div>
             <div class="hero-kpi" data-info="current" tabindex="0"><strong class="text-lg block">472%</strong><span class="text-[11px]">流動比率</span></div>
@@ -216,7 +216,7 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <div>
           <h3 class="text-base font-black text-white">決策儀表板：價格區間與出場警訊</h3>
-          <p class="text-xs text-slate-400 mt-0.5">價格區間＝陽明 2023–2026 年 47 個月股價淨值比的分位數 × 每股淨值 99.05 元；收盤 57 元在合理區下緣。</p>
+          <p class="text-xs text-slate-400 mt-0.5">價格區間＝陽明 2023–2026 年 47 個月股價淨值比的分位數 × 每股淨值 99.05 元；收盤 <span class="ym-inline-price">57.0</span> 元在合理區下緣。</p>
         </div>
         <div class="ruler font-mono" id="price-ruler"><div class="r"></div></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
@@ -711,7 +711,7 @@
     陽明海運 (2609.TW) AI 投資戰情室｜僅供研究參考，不構成任何投資買賣建議。
   </footer>
 
-  <script src="app.js?v=20261215_r12"></script>
+  <script src="app.js?v=20261215_r13"></script>
   <script src="hero.js?v=20261215_r11"></script>
 </body>
 </html>
