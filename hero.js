@@ -68,26 +68,54 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.addEventListener('mouseenter', () => clearTimeout(timer));
   panel.addEventListener('mouseleave', hide);
 
-  // ── 天空：依瀏覽者的當地時間 ──
-  const PHASES = [
-    // 起始小時, 名稱, 天頂, 地平線, 海面, 深海, 星星, 太陽/月亮
-    [0, '深夜', '#02080f', '#0b2c45', '#0a3248', '#030c13', 1, 'moon'],
-    [5, '清晨', '#2b3a67', '#f2a37b', '#2a5a75', '#0a2536', 0.3, 'sun'],
-    [7, '白天', '#4aa3df', '#bfe4f7', '#1f7ea8', '#0a4462', 0, 'sun'],
-    [11, '中午', '#1e86d6', '#9fd8fb', '#1b86b5', '#094a6b', 0, 'sun'],
-    [14, '下午', '#3f8fc9', '#f6dca6', '#1c739a', '#093e59', 0, 'sun'],
-    [17, '傍晚', '#3b2f63', '#ff8a5b', '#3c5070', '#141f36', 0.2, 'sun'],
-    [19, '晚上', '#05131c', '#14506e', '#0c3c55', '#041018', 0.8, 'moon'],
-    [23, '深夜', '#02080f', '#0b2c45', '#0a3248', '#030c13', 1, 'moon']
-  ];
-  const SUN_POS = { '清晨': [70, 190, '#ffd2a1'], '白天': [130, 90, '#fff1a8'], '中午': [260, 58, '#fffbe0'], '下午': [420, 90, '#ffe08a'], '傍晚': [455, 190, '#ff7a4d'] };
-
-  // 月相：以 2000-01-06 18:14 UTC 新月起算的朔望月近似，誤差約一天
-  const SYNODIC = 29.530588853;
-  const moonPhase = date => {
-    const days = (date.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000;
-    return (((days / SYNODIC) % 1) + 1) % 1;
+  // ── 天空：依基隆港的實際日月位置（時間一律用台灣時間） ──
+  // 天文算式參考 SunCalc（V. Agafonkin, BSD 授權）的低精度公式
+  const LAT = 25.13, LON = 121.74;
+  const RAD = Math.PI / 180, E = RAD * 23.4397;
+  const days = t => t / 86400000 - 0.5 + 2440588 - 2451545;
+  const ra = (l, b) => Math.atan2(Math.sin(l) * Math.cos(E) - Math.tan(b) * Math.sin(E), Math.cos(l));
+  const dec = (l, b) => Math.asin(Math.sin(b) * Math.cos(E) + Math.cos(b) * Math.sin(E) * Math.sin(l));
+  const sunEq = d => {
+    const M = RAD * (357.5291 + 0.98560028 * d);
+    const L = M + RAD * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + RAD * 102.9372 + Math.PI;
+    return { ra: ra(L, 0), dec: dec(L, 0) };
   };
+  const moonEq = d => {
+    const L = RAD * (218.316 + 13.176396 * d), M = RAD * (134.963 + 13.064993 * d), F = RAD * (93.272 + 13.22935 * d);
+    const l = L + RAD * 6.289 * Math.sin(M), b = RAD * 5.128 * Math.sin(F);
+    return { ra: ra(l, b), dec: dec(l, b), dist: 385001 - 20905 * Math.cos(M) };
+  };
+  // 回傳高度角與方位角（方位以正南為 0、向西為正），單位：度
+  const position = (t, eq) => {
+    const d = days(t), c = eq(d), phi = RAD * LAT;
+    const H = RAD * (280.16 + 360.9856235 * d) + RAD * LON - c.ra;
+    return {
+      alt: Math.asin(Math.sin(phi) * Math.sin(c.dec) + Math.cos(phi) * Math.cos(c.dec) * Math.cos(H)) / RAD,
+      az: Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(phi) - Math.tan(c.dec) * Math.cos(phi)) / RAD
+    };
+  };
+  const moonPhase = t => {
+    const d = days(t), s = sunEq(d), m = moonEq(d), sdist = 149598000;
+    const phi = Math.acos(Math.sin(s.dec) * Math.sin(m.dec) + Math.cos(s.dec) * Math.cos(m.dec) * Math.cos(s.ra - m.ra));
+    const inc = Math.atan2(sdist * Math.sin(phi), m.dist - sdist * Math.cos(phi));
+    const angle = Math.atan2(Math.cos(s.dec) * Math.sin(s.ra - m.ra), Math.sin(s.dec) * Math.cos(m.dec) - Math.cos(s.dec) * Math.sin(m.dec) * Math.cos(s.ra - m.ra));
+    return 0.5 + 0.5 * inc * (angle < 0 ? -1 : 1) / Math.PI;
+  };
+  const TW = 8 * 3600000;
+  const hhmm = t => new Date(t + TW).toISOString().slice(11, 16);
+  // 台灣當天 00:00–24:00 的升起與落下時間；有些日子沒有月出或月落
+  const riseSet = (now, eq, h0) => {
+    const start = Math.floor((now + TW) / 86400000) * 86400000 - TW, step = 600000;
+    let rise = null, set = null, prev = position(start, eq).alt - h0;
+    for (let t = start + step; t <= start + 86400000; t += step) {
+      const cur = position(t, eq).alt - h0;
+      if (prev < 0 && cur >= 0) rise = t - step + step * (-prev / (cur - prev));
+      if (prev >= 0 && cur < 0) set = t - step + step * (prev / (prev - cur));
+      prev = cur;
+    }
+    return { rise: rise === null ? '無' : hhmm(rise), set: set === null ? '無' : hhmm(set) };
+  };
+
   // 新月、弦月、滿月只在前後約一天內使用，其餘依區間命名
   const moonName = p => {
     const near = x => Math.abs(p - x) <= 0.034;
@@ -97,36 +125,64 @@ document.addEventListener('DOMContentLoaded', () => {
     if (near(0.75)) return '下弦月';
     return p < 0.25 ? '眉月' : p < 0.5 ? '盈凸月' : p < 0.75 ? '虧凸月' : '殘月';
   };
-  const moonShape = (p, cx, cy, r) => {
+  const moonShape = (p, cx, cy, r, opacity = 1) => {
     const rx = (r * Math.abs(Math.cos(2 * Math.PI * p))).toFixed(2);
     const outer = p < 0.5 ? 1 : 0;                       // 盈：右側亮；虧：左側亮
     const inner = p < 0.5 ? (p < 0.25 ? 0 : 1) : (p < 0.75 ? 0 : 1);
-    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#24455a" opacity=".55"/>` +
-      `<path d="M${cx} ${cy - r} A${r} ${r} 0 0 ${outer} ${cx} ${cy + r} A${rx} ${r} 0 0 ${inner} ${cx} ${cy - r}Z" fill="#f4e3c1"/>`;
+    return `<g opacity="${opacity}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#24455a" opacity=".45"/>` +
+      `<path d="M${cx} ${cy - r} A${r} ${r} 0 0 ${outer} ${cx} ${cy + r} A${rx} ${r} 0 0 ${inner} ${cx} ${cy - r}Z" fill="#f4e3c1"/></g>`;
   };
 
+  const SKY = {
+    深夜: ['#02080f', '#0b2c45', '#0a3248', '#030c13', 1],
+    清晨: ['#2b3a67', '#f2a37b', '#2a5a75', '#0a2536', 0.2],
+    白天: ['#4aa3df', '#bfe4f7', '#1f7ea8', '#0a4462', 0],
+    中午: ['#1e86d6', '#9fd8fb', '#1b86b5', '#094a6b', 0],
+    下午: ['#3f8fc9', '#f6dca6', '#1c739a', '#093e59', 0],
+    傍晚: ['#3b2f63', '#ff8a5b', '#3c5070', '#141f36', 0.2],
+    晚上: ['#05131c', '#14506e', '#0c3c55', '#041018', 0.8]
+  };
+  const phaseName = (alt, h) => {
+    if (alt < -12) return h >= 17 ? '晚上' : '深夜';
+    if (alt < 10) return h < 12 ? '清晨' : '傍晚';
+    return h < 11 ? '白天' : h < 14 ? '中午' : '下午';
+  };
+  // 面向南方看：左東、右西；地平線在 y=240
+  const place = q => ({ x: 260 + 220 * Math.sin(q.az * RAD), y: 240 - Math.max(0, q.alt) / 90 * 205 });
+  const compass = az => ['南', '西南', '西', '西北', '北', '東北', '東', '東南'][Math.round((az + 360) / 45) % 8];
+
   const paint = (now = new Date()) => {
-    const h = now.getHours();
-    const [, name, top, horizon, sea, deep, stars, body] = [...PHASES].reverse().find(p => h >= p[0]);
-    const stop = (id, a, b) => {
+    const t = now.getTime(), tw = new Date(t + TW);
+    const sun = position(t, sunEq), moon = position(t, moonEq), p = moonPhase(t);
+    const name = phaseName(sun.alt, tw.getUTCHours());
+    const [top, horizon, sea, deep, stars] = SKY[name];
+    const stop = (id, x, y) => {
       const s = svg.querySelectorAll(`#${id} stop`);
-      s[0].setAttribute('stop-color', a); s[1].setAttribute('stop-color', b);
+      s[0].setAttribute('stop-color', x); s[1].setAttribute('stop-color', y);
     };
     stop('sky', top, horizon);
     stop('sea', sea, deep);
     svg.querySelector('#sky-stars').setAttribute('opacity', stars);
-    const p = moonPhase(now);
-    let html;
-    if (body === 'sun') {
-      const [x, y, c] = SUN_POS[name];
-      html = `<circle cx="${x}" cy="${y}" r="42" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="24" fill="${c}"/>` + moonShape(p, 492, 354, 13); // 白天在右下角標示今日月相
-    } else {
-      html = moonShape(p, 430, 70, 26);
+    let html = '';
+    if (sun.alt > -0.833) {
+      const s = place(sun), c = sun.alt < 10 ? '#ff8a50' : '#fff1a8';
+      html += `<circle cx="${s.x}" cy="${s.y}" r="38" fill="${c}" opacity=".25"/><circle cx="${s.x}" cy="${s.y}" r="22" fill="${c}"/>`;
     }
+    const moonUp = moon.alt > 0.133;
+    if (moonUp) {
+      const m = place(moon);
+      html += moonShape(p, m.x, m.y, 24, sun.alt > 0 ? 0.6 : 1);
+    }
+    html += moonShape(p, 492, 354, 13); // 右下角固定標示今日月相
     svg.querySelector('#sky-body').innerHTML = html;
-    const label = `${now.getMonth() + 1}/${now.getDate()} ${name}｜月相：${moonName(p)}`;
-    svg.querySelector('#sky-label').textContent = label;
-    svg.setAttribute('aria-label', `海上航行的陽明貨櫃輪，${label}`);
+    const date = `${tw.getUTCMonth() + 1}/${tw.getUTCDate()}`;
+    const mr = riseSet(t, moonEq, 0.133);
+    const where = moonUp ? `${compass(moon.az)}方、高度 ${Math.round(moon.alt)}°` : '在地平線下';
+    const line1 = `月亮${where}｜月出 ${mr.rise}　月落 ${mr.set}`;
+    const line2 = `基隆 ${date} ${hhmm(t)} ${name}｜月相：${moonName(p)}`;
+    svg.querySelector('#sky-moon').textContent = line1;
+    svg.querySelector('#sky-label').textContent = line2;
+    svg.setAttribute('aria-label', `海上航行的陽明貨櫃輪，${line2}，${line1}`);
   };
   paint();
   setInterval(paint, 60000);
