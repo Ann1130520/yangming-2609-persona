@@ -424,11 +424,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const body = ok
       ? `現價 ${P.toFixed(1)} 元，低於${T.n}進場價 ${T.cap} 元 ${diff} 元（${pct}%）。${T.why}。做法：${T.pos}。`
       : `現價 ${P.toFixed(1)} 元，高於${T.n}進場價 ${T.cap} 元 ${diff} 元（${pct}%）。${T.why}。等跌到 ${T.cap} 元以下（${T.pbx}）再開始；${T.pos}。`;
-    el.innerHTML = `<div class="rounded-xl border-2 ${ok ? 'border-emerald-500/60' : 'border-amber-500/60'} bg-slate-950/80 p-4 space-y-1.5">
+    const box = (extra) => `<div class="rounded-xl border-2 ${ok ? 'border-emerald-500/60' : 'border-amber-500/60'} bg-slate-950/80 p-4 space-y-1.5">
       <span class="text-[11px] text-slate-400">直接回答（隨上方所選屬性與即時現價改變）</span>
       <strong class="block text-base ${ok ? 'text-emerald-400' : 'text-amber-300'}">${head}</strong>
       <p class="text-slate-200 leading-relaxed">${body}</p>
-      <p class="text-[11px] text-slate-400">這是依本頁各型門檻（見頁籤 0 第二層）算出的判定，課程作業用途，不是個人化投資建議；每股淨值以 99.05 元計。</p></div>`;
+      ${extra}<p class="text-[11px] text-slate-400">這是依本頁各型門檻（見頁籤 0 第二層）算出的判定，課程作業用途，不是個人化投資建議；每股淨值以 99.05 元計。</p></div>`;
+    el.innerHTML = box('');
+    // 步驟三：把七項審查的判定加總，說明它們怎麼支持上面的結論
+    const el2 = document.getElementById('buy-answer2');
+    if (el2) {
+      const tally = {};
+      el2.closest('div.bg-slate-900\\/90').querySelectorAll('table tbody tr').forEach(tr => {
+        const k = tr.lastElementChild.textContent.trim(); tally[k] = (tally[k] || 0) + 1;
+      });
+      const parts = Object.entries(tally).map(([k, n]) => `${k} ${n} 項`).join('、');
+      el2.innerHTML = box(`<p class="text-slate-200 leading-relaxed"><b>七項審查的加總：</b>${parts}。標「致命」的是風險確實存在，所以不重壓；標「過度擔心」的是數字撐得住，不必因單日下跌就恐慌；標「需追蹤」的要等 2027 年 3–4 月歐美線長約結果再確認。</p>`);
+    }
   }
 
   // 決策一覽表：依即時現價與各型進場價重新判定
