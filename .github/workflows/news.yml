@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/fetch_news.py'
       - 'scripts/fetch_news_eg.py'
+      - 'scripts/fetch_news_wh.py'
       - '.github/workflows/news.yml'
   schedule:
     - cron: '*/30 * * * *'
@@ -20,12 +21,13 @@ jobs:
           python-version: '3.12'
       - run: python scripts/fetch_news.py
       - run: python scripts/fetch_news_eg.py
+      - run: python scripts/fetch_news_wh.py
       - name: commit if changed
         run: |
-          if [ -n "$(git status --porcelain news.json evergreen-2603/news.json)" ]; then
+          if [ -n "$(git status --porcelain news.json evergreen-2603/news.json wanhai-2615/news.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add news.json evergreen-2603/news.json
+            git add news.json evergreen-2603/news.json wanhai-2615/news.json
             git commit -m "chore: update news.json"
             git push
           fi
