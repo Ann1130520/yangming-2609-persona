@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 00:50",
+ "updated": "2026-12-16 00:54",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -53,18 +53,18 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "萬海航運深耕印度物流市場 海鐵聯運再添新動能",
-   "source": "中華新聞雲／中華日報",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBReGVydFNDQ3NNZTB4eUVZdmhYSTNMY0sxWGgwbWxqUmFDRFhKU05rMFRiUFU3Z3YzbTN6bzhwZjlWZGdwdGdpbkd2Yldvakl1cFE?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
    "title": "萬海11月營收年增113.09%、月減1.32%　市場需求維持熱絡",
    "source": "ETtoday財經雲",
    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBlLXducFItY29NMS10cjkySnJ5QTI4cFgtZlFOak45Qko2X3NfN1ozdXR3N1lRcndYTkdrSEFZdVdBT2RkeVJWNWtMQmw5YS0wNnfSAVBBVV95cUxPVDh5QVJGZTItRmtmcExlclRRay1uUzNyYzdDZVg3SFBQcjFSd3pkU2otZ2IwQXJpTUNxSmk1aEZZN3g3YTYxR0NEdGtZeEVqMQ?oc=5",
    "sent": "正面"
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "12/09",
+   "title": "萬海航運深耕印度物流市場 海鐵聯運再添新動能",
+   "source": "中華新聞雲／中華日報",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBReGVydFNDQ3NNZTB4eUVZdmhYSTNMY0sxWGgwbWxqUmFDRFhKU05rMFRiUFU3Z3YzbTN6bzhwZjlWZGdwdGdpbkd2Yldvakl1cFE?oc=5",
+   "sent": "中性"
   },
   {
    "iso": "2026-12-09",
