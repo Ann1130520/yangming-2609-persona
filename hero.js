@@ -188,3 +188,28 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(paint, 60000);
   window.paintSky = paint; // 方便測試其他時間
 });
+
+// 手機版面：頁首只固定分頁列；寬表格改成上下排列
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('header'), nav = header?.querySelector('nav');
+  const stick = () => { if (nav) header.style.top = window.innerWidth < 640 ? `-${nav.offsetTop}px` : ''; };
+  stick();
+  addEventListener('resize', stick);
+  addEventListener('load', stick);
+
+  const label = table => {
+    const heads = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    table.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { td.dataset.l = heads[i] || ''; }));
+    table.classList.add('stack');
+  };
+  document.querySelectorAll('#tab-persona table, #tab-action table').forEach(table => {
+    if (table.closest('#patrol-box, #gates-rules-box')) return;
+    label(table);
+    new MutationObserver(() => label(table)).observe(table, { childList: true });
+  });
+
+  // 手機點指標卡後，把說明捲進畫面
+  document.querySelectorAll('.hero-kpi[data-info]').forEach(card => card.addEventListener('click', () => {
+    if (window.innerWidth < 1024) document.getElementById('hero-info').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
+});
