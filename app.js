@@ -314,6 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentPersona = type || currentPersona;
     updateAllAssessments(currentPersona);
     renderFit(currentPersona);
+    renderBuyAnswer();
     const p = PERSONA_DATA[currentPersona];
     const container = document.getElementById('persona-content');
     if (!container || !p) return;
@@ -408,8 +409,31 @@ document.addEventListener('DOMContentLoaded', () => {
       console.warn('Live quote fetch failed:', e);
     }
   }
+  // 頁籤 5：直接回答「現價該不該買」，依所選屬性與即時現價判定
+  function renderBuyAnswer() {
+    const el = document.getElementById('buy-answer');
+    if (!el) return;
+    const P = latestPrice, T = {
+      conservative: { n: '保守型', cap: 46.6, pass: '1/6', pos: '單一持股 ≤ 總資金 3.3%，停損 −8%', why: '本業曾虧損、ROIC 低於股權成本，六項檢查只通過 1 項', pbx: '0.47 倍淨值比（近四年最低）' },
+      balanced: { n: '穩健型', cap: 56, pass: '4/6', pos: '單一持股 ≤ 總資金 5%，分三個月買完三批，停損 −10%', why: '六項檢查通過 4 項，價格要落在近四年 P25（56 元）以內', pbx: '0.565 倍淨值比（P25）' },
+      aggressive: { n: '積極型', cap: 63, pass: '5/6', pos: '單一持股 ≤ 總資金 10%，分批，停損 −20%；71 元以上分批停利', why: '六項檢查通過 5 項，價格在近四年中位數（63 元）以內就可進場', pbx: '0.64 倍淨值比（中位數）' }
+    }[currentPersona] || null;
+    if (!T) return;
+    const ok = P <= T.cap, diff = Math.abs(P - T.cap).toFixed(1), pct = (Math.abs(P - T.cap) / T.cap * 100).toFixed(1);
+    const head = ok ? `可以買（${T.n}）` : `先不要買（${T.n}）`;
+    const body = ok
+      ? `現價 ${P.toFixed(1)} 元，低於${T.n}進場價 ${T.cap} 元 ${diff} 元（${pct}%）。${T.why}。做法：${T.pos}。`
+      : `現價 ${P.toFixed(1)} 元，高於${T.n}進場價 ${T.cap} 元 ${diff} 元（${pct}%）。${T.why}。等跌到 ${T.cap} 元以下（${T.pbx}）再開始；${T.pos}。`;
+    el.innerHTML = `<div class="rounded-xl border-2 ${ok ? 'border-emerald-500/60' : 'border-amber-500/60'} bg-slate-950/80 p-4 space-y-1.5">
+      <span class="text-[11px] text-slate-400">直接回答（隨上方所選屬性與即時現價改變）</span>
+      <strong class="block text-base ${ok ? 'text-emerald-400' : 'text-amber-300'}">${head}</strong>
+      <p class="text-slate-200 leading-relaxed">${body}</p>
+      <p class="text-[11px] text-slate-400">這是依本頁各型門檻（見頁籤 0 第二層）算出的判定，課程作業用途，不是個人化投資建議；每股淨值以 99.05 元計。</p></div>`;
+  }
+
   // 決策一覽表：依即時現價與各型進場價重新判定
   function updateJudge() {
+    renderBuyAnswer();
     document.querySelectorAll('.ym-pb').forEach(el => { el.textContent = (latestPrice / 99.05).toFixed(2); });
     document.querySelectorAll('.fit-judge').forEach(el => {
       const cap = parseFloat(el.dataset.cap);
