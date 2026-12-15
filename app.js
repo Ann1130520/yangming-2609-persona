@@ -519,20 +519,44 @@ document.addEventListener('DOMContentLoaded', () => {
     ['11/23', '負面', 'SCFI 連 3 週走跌至 3,503.78 點', '旺得富', 'https://wantrich.chinatimes.com/news/20261123900093-420101'],
     ['11/10', '正面', '第三季單季 EPS 5.32 元（僅見搜尋摘要）', '工商時報', 'https://www.ctee.com.tw/news/20261110701558-430503']
   ];
+  let AUTO = [];
+  const ALLNEWS = () => NEWS.map(([d, s, t, src, u]) => ({ iso: '2026-' + d.replace('/', '-'), date: d, sent: s, title: t, source: src, url: u, tag: '人工' }))
+    .concat(AUTO.map(n => ({ ...n, tag: '自動' })))
+    .sort((x, y) => y.iso.localeCompare(x.iso));
+  let newsFilter = '全部';
   function drawNews(filter) {
+    newsFilter = filter || newsFilter;
     const el = document.getElementById('news-list');
     if (!el) return;
     const pill = { '正面': 'pill-ok', '中性': 'pill-info', '負面': 'pill-bad' };
-    el.innerHTML = NEWS.filter(n => filter === '全部' || n[1] === filter).map(([d, s, t, src, u]) => `
+    const all = ALLNEWS();
+    const cnt = k => all.filter(n => n.sent === k).length;
+    const c1 = document.getElementById('news-count'), c2 = document.getElementById('news-sub');
+    if (c1) c1.textContent = `正 ${cnt('正面')}／中 ${cnt('中性')}／負 ${cnt('負面')}`;
+    if (c2 && all.length) c2.textContent = `${all[all.length - 1].iso.slice(0, 4)}/${all[all.length - 1].date} – ${all[0].date} 共 ${all.length} 則（人工 ${NEWS.length}、自動 ${AUTO.length}）。壞消息多半來自陽明自己的法說會，新聞標題通常只取好的那一半。`;
+    el.innerHTML = all.filter(n => newsFilter === '全部' || n.sent === newsFilter).map(n => `
       <div class="py-2.5 flex items-start gap-3">
-        <span class="font-mono text-slate-400 shrink-0">${d}</span>
-        <span class="${pill[s]} px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0">${s}</span>
+        <span class="font-mono text-slate-400 shrink-0">${n.date}</span>
+        <span class="${pill[n.sent]} px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0">${n.sent}</span>
         <div>
-          <a href="${u}" target="_blank" class="font-medium text-cyan-400 hover:underline">${t}</a>
-          <span class="text-slate-500 text-[11px] ml-1.5">(${src})</span>
+          <a href="${n.url}" target="_blank" rel="noopener" class="font-medium text-cyan-400 hover:underline">${n.title}</a>
+          <span class="text-slate-500 text-[11px] ml-1.5">(${n.source}・${n.tag}${n.tag === '自動' ? '判斷' : '判讀'})</span>
         </div>
       </div>
     `).join('');
+  }
+  async function loadAutoNews() {
+    const live = document.getElementById('news-live');
+    try {
+      const r = await fetch('news.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      AUTO = Array.isArray(j.items) ? j.items : [];
+      if (live) live.textContent = `自動新聞最後更新：${j.updated}（台灣時間，約每 30 分鐘檢查一次；情緒為關鍵字自動判斷）`;
+    } catch (e) {
+      if (live) live.textContent = '自動新聞暫時讀不到，目前只顯示人工整理的新聞。';
+    }
+    drawNews();
   }
   document.querySelectorAll('.nf-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -542,6 +566,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   drawNews('全部');
+  loadAutoNews();
+  setInterval(loadAutoNews, 10 * 60 * 1000);
 
   // 7. Academic Literature (Tab 7)
   const LITS = [
