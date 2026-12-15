@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=20261215_r11">
+  <link rel="stylesheet" href="style.css?v=20261215_r12">
 </head>
 <body class="min-h-screen font-sans antialiased">
   <!-- Top Header -->
@@ -351,6 +351,35 @@
         <div id="basis-p2" class="basis-box"></div>
       </div>
 
+      <!-- 現金能撐多久 -->
+      <div id="runway-box" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white flex items-center gap-2">現金能撐多久 <span class="pill-ok px-2.5 py-0.5 rounded-full text-[11px] font-bold">三種情境都超過一年</span></h3>
+          <p class="text-slate-400 mt-0.5">算法：帳上現金與金融資產 ÷ 每月（或每年）會流出的現金。這個數字回答「如果賺不到錢，還能撐多久」。</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-slate-400 block text-[11px]">① 最嚴格：營收歸零，成本照付</span>
+            <strong class="text-2xl font-mono text-amber-300 block">約 17 個月</strong>
+            <p class="text-slate-300 leading-relaxed">近四季營收 1,860.2 億、營業利益 268.2 億，所以營業成本＋費用 ≈ 1,592 億／年 ≈ 132.7 億／月。<br>2,260 ÷ 132.7 ≈ <b>17.0 個月</b>。<br>成本含折舊（不是現金支出）也全算，所以數字偏保守；也沒把應收帳款算進去。</p>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-slate-400 block text-[11px]">② 營業現金流歸零，仍要付造船與租賃</span>
+            <strong class="text-2xl font-mono text-emerald-400 block">約 4.6 年</strong>
+            <p class="text-slate-300 leading-relaxed">每年仍支出約 490 億（購置＋租賃＋還債）。<br>2,260 ÷ 490 ≈ <b>4.6 年（約 55 個月）</b>。<br>用本頁報告原文的「4–5 年」；490 億是自行試算，【不確定】。</p>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-slate-400 block text-[11px]">③ 營業現金流 −30%</span>
+            <strong class="text-2xl font-mono text-emerald-400 block">約 20 年</strong>
+            <p class="text-slate-300 leading-relaxed">近四季營業現金流 509 億 → 356 億，扣購置 374 億與租賃 97 億，每年缺口約 115 億。<br>2,260 ÷ 115 ≈ <b>19.7 年</b>。<br>未計股利與新造船追加款，所以實際會比這短。</p>
+          </div>
+        </div>
+        <div class="basis-box">
+          <b>依據：</b>情境 ① 是「防禦區間比率（Defensive Interval Ratio）」的簡化版：流動性資產 ÷ 每日營運現金支出，結果是「不靠營收能撐幾天」（<a href="https://corporatefinanceinstitute.com/resources/commercial-lending/defensive-interval-ratio/" target="_blank" class="underline text-cyan-400">Corporate Finance Institute</a>、<a href="https://www.accountingtools.com/articles/defensive-interval-ratio-definition-and-usage.html" target="_blank" class="underline text-cyan-400">AccountingTools</a>）。標準版分子還有應收帳款、分母扣掉折舊等非現金項目，本頁都沒做，所以更保守。情境 ②③ 是用現金流量表自行試算。<br>
+          <b>限制：</b>2,260 億包含金融資產，不一定能馬上變現；未扣新造船承諾款與股利；② 的 490 億依欄位名稱推定，不確定。
+        </div>
+      </div>
+
       <!-- ③ 負債比低、流動性極高 -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -491,8 +520,8 @@
             </div>
             <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
               <span class="text-slate-400 block text-[10px]">現金續航力</span>
-              <strong class="text-sm text-emerald-400 font-mono block mt-1">&gt; 36 個月</strong>
-              <span class="text-[10px] text-slate-400">帳上現金與金融資產逾 2,260 億</span>
+              <strong class="text-sm text-emerald-400 font-mono block mt-1">約 17 個月～4.6 年</strong>
+              <span class="text-[10px] text-slate-400">營收歸零約 17 個月；現金流歸零約 4.6 年（算法見頁籤 2）</span>
             </div>
             <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
               <span class="text-slate-400 block text-[10px]">流動比率變化</span>
@@ -682,7 +711,7 @@
     陽明海運 (2609.TW) AI 投資戰情室｜僅供研究參考，不構成任何投資買賣建議。
   </footer>
 
-  <script src="app.js?v=20261215_r8"></script>
+  <script src="app.js?v=20261215_r12"></script>
   <script src="hero.js?v=20261215_r11"></script>
 </body>
 </html>

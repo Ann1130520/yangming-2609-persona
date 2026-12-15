@@ -514,6 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Porter (1979)', '五力分析：商品化產業缺乏定價權。', 'Porter, M. E. (1979). How competitive forces shape strategy. Harvard Business Review, 57(2), 137–145.'],
     ['Dorsey (2008)', '護城河的類型與辨識方法。', 'Dorsey, P. (2008). The little book that builds wealth. Wiley.'],
     ['Shefrin & Statman (1985)', '投資人容易太早賣賺錢股、抱住賠錢股，所以要先寫好停損。', 'Shefrin, H., & Statman, M. (1985). The disposition to sell winners too early and ride losers too long. Journal of Finance, 40(3), 777–790.'],
+    ['防禦區間比率 (Defensive Interval Ratio)', '流動性資產 ÷ 每日營運現金支出，算出不靠營收還能撐幾天。本頁用簡化版算「現金能撐多久」。', 'Corporate Finance Institute. (n.d.). Defensive interval ratio. https://corporatefinanceinstitute.com/resources/commercial-lending/defensive-interval-ratio/；AccountingTools. (n.d.). Defensive interval ratio definition and usage. https://www.accountingtools.com/articles/defensive-interval-ratio-definition-and-usage.html'],
     ['De Bondt & Thaler (1985)', '市場對消息會過度反應。', 'De Bondt, W. F. M., & Thaler, R. (1985). Does the stock market overreact? Journal of Finance, 40(3), 793–805.']
   ];
   const litGrid = document.getElementById('lit-grid');
