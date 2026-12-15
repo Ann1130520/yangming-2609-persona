@@ -203,6 +203,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ['2026 單季營業利益率', '10.3% → 18.4% → 35.3%', okp],
         ['2026 單季自由現金流（自算）', '140.9 → 108.4 → 620.1 億', okp]
       ].map(([a, b, c]) => `<tr><td class="py-1.5 px-2 font-sans font-bold">${a}</td><td class="py-1.5 px-2">${b}</td><td class="py-1.5 px-2 font-sans">${c}</td></tr>`).join('');
+      const ptl = document.getElementById('patrol-title');
+      if (ptl) ptl.textContent = `⑨⑩ ${latestPrice >= P75 ? '已觸及減碼線' : '本週無動作'}，本季通過`;
       const pb2 = document.getElementById('patrol-badge');
       if (pb2) { pb2.textContent = latestPrice >= P75 ? '已觸及減碼線；本季體檢通過' : '本週無動作；本季體檢通過'; pb2.className = `${latestPrice >= P75 ? 'pill-warn' : 'pill-ok'} px-2.5 py-0.5 rounded-full text-[10px] font-bold`; }
     }
