@@ -27,12 +27,21 @@ document.addEventListener('DOMContentLoaded', () => {
   drawBars('bar-gm-ym', [['2023', 4.4], ['2024', 34.9], ['2025', 14.9], ['2026 前三季', 23.3]], 40, '%', '#4e6e81');
   drawBars('bar-stress', [['現況（近四季）', 885, '#4e6e81'], ['營收 −20%，毛利率不變', 667, '#a86b00'], ['… 毛利率回 2025', 623, '#a86b00'], ['… 毛利率回 2023', 407, '#d64933'], ['2023 年實績', 348, '#c0392b']], 900, ' 億', '#4e6e81');
 
+  drawBars('bar-cost', [['港埠費用', 38, '#d64933'], ['燃油', 22], ['內陸運輸及轉船', 10], ['艙租', 2], ['其他', 28]], 40, '%', '#4e6e81');
+  drawBars('bar-peers', [['萬海 (2615)', 27.0], ['長榮 (2603)', 19.5, '#1f9d55'], ['陽明 (2609)', 12.9, '#d64933']], 30, '%', '#4e6e81');
+  const revCtx = document.getElementById('egRevenueChart');
+  if (revCtx && window.Chart) {
+    new Chart(revCtx, { type: 'doughnut',
+      data: { labels: ['美洲線 39%', '歐洲線 28%', '亞洲線 18%', '其他 15%'], datasets: [{ data: [39, 28, 18, 15], backgroundColor: ['#3b82f6', '#10b981', '#a855f7', '#f59e0b'], borderColor: '#ffffff', borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#334155', font: { size: 10 } } } } } });
+  }
+
   // ── 常數：每股淨值與 47 個月淨值比分位數（HiStock，2023/01–2026/12）──
   const BVPS = 281.15, KE = 6.4;
   const Q = { min: 0.36, p25: 0.695, med: 0.78, p75: 0.865, max: 1.05 };
   const CAP = { conservative: 101, balanced: 195, aggressive: 219 };
   const P75 = 243;
-  const EPS_TTM = 36.71;
+  const EPS_TTM = 36.72;
   let latestPrice = 247.0;
   let currentPersona = 'balanced';
   const NAMES = { conservative: '🛡️ 保守型', balanced: '⚖️ 穩健型', aggressive: '🚀 積極型' };
@@ -108,7 +117,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── 本題依據方塊 ──
   function renderBasisBoxes() {
     const boxes = {
-      'basis-co': ['長榮官網公司簡介（頁面未標日期）、HiStock、富邦、Google 新聞', '只陳述查得到的事實，不評分；查不到的明確標示', '只陳述事實，不評分'],
+      'basis-co': ['長榮 2025 年報（航線貨運收入、運力需求預估、競爭對手運能）、長榮 2026/10/08 法說簡報（船隊、成本、聯盟、新能源船隊）、HiStock 股利', '依摘要項目（規模、營收與成本結構、聯盟、新船、股利）整理；新船艙位 +16% 為本站依簡報兩年總艙位自算', '只陳述事實，不評分；簡報成本占比與船隊數字為圖表文字辨讀，欄位依版面順序對應'],
+      'basis-p6': ['富邦長榮、萬海、陽明季損益表；運能取自長榮年報引用的 Alphaliner 2026/03', '同一段期間（2026 上半年）比較毛利率，不設門檻', '相對排名：萬海毛利率最高、長榮居中、陽明最低；EPS 因股數不同不可直接比'],
+      'basis-p9': ['⑨ 用⑦的歷史淨值比分位數；⑩ 用 2026 年各季損益與現金流量表', 'Barber & Odean (2000)：交易越頻繁報酬越差；⑩ 沿用 Piotroski (2000) 訊號', '觸發價對應 P25／P75；單季自由現金流＝營業現金流 − 設備支出（本站自算）'],
       'basis-p1': ['富邦年度與季損益表（原始來源為公開資訊觀測站）', 'Sloan (1996)：本業與現金支撐的盈餘較能持續；Novy-Marx (2013)：毛利衡量獲利能力', '營益率 12.6%–59.8% 間擺盪、2023 年業外占稅前淨利 45.8%，判定「不穩定」'],
       'basis-p2': ['富邦年度與季現金流量表', 'Dechow (1994)：盈餘要和現金流對照；自由現金流＝營業現金流 − 資本支出（本站自算）', '2023 年營業現金流為負，其餘年份為正且大於淨利，判定「大致安全」'],
       'basis-p3': ['HiStock 負債比、流速動比率、每股淨值；富邦資產負債表', 'Altman (1968)：負債與流動性比率預警財務困境；Piotroski (2000)：看負債比變化方向', '負債比 34.1% → 34.5% → 37.9% 上升、流動比率 195%，判定「留意」'],
@@ -182,6 +193,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const X = v => Math.max(0, Math.min(100, (v - 80) / (320 - 80) * 100));
       ruler.innerHTML = `<div class="r"></div><div class="m" style="left:${X(latestPrice)}%">現價 ${latestPrice.toFixed(1)}</div>` + [101, 195, 243, 295].map(t => `<span class="t" style="left:${X(t)}%">${t}</span>`).join('');
     }
+    const pt = document.getElementById('patrol-tbody');
+    if (pt) {
+      const okp = '<span class="pill-ok px-2 py-0.5 rounded-full text-[10px]">通過</span>';
+      pt.innerHTML = [
+        ['進場第一批', `≤ P25 0.695 倍 (約 ${CAP.balanced} 元)`, latestPrice <= CAP.balanced ? '是' : `否 (高 ${(latestPrice - CAP.balanced).toFixed(0)} 元)`],
+        ['減碼', `≥ ${P75} 元減碼 (P75)`, latestPrice >= P75 ? '是（已觸及）' : '否'],
+        ['2026 單季毛利率', '15.5% → 22.8% → 38.5%', okp],
+        ['2026 單季營業利益率', '10.3% → 18.4% → 35.3%', okp],
+        ['2026 單季自由現金流（自算）', '140.9 → 108.4 → 620.1 億', okp]
+      ].map(([a, b, c]) => `<tr><td class="py-1.5 px-2 font-sans font-bold">${a}</td><td class="py-1.5 px-2">${b}</td><td class="py-1.5 px-2 font-sans">${c}</td></tr>`).join('');
+      const pb2 = document.getElementById('patrol-badge');
+      if (pb2) { pb2.textContent = latestPrice >= P75 ? '已觸及減碼線；本季體檢通過' : '本週無動作；本季體檢通過'; pb2.className = `${latestPrice >= P75 ? 'pill-warn' : 'pill-ok'} px-2.5 py-0.5 rounded-full text-[10px] font-bold`; }
+    }
     renderBasisBoxes();
 
     const p = latestPrice.toFixed(1);
@@ -193,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ['互動觀點（驗證節點）', 'text-purple-400', 'border-purple-500/30', '要看到負債比回頭下降、淡季本業仍能獲利，且內線交易案不影響公司經營，才考慮進場。']
       ],
       balanced: [
-        ['批判觀點（致命質疑）', 'text-rose-400', 'border-rose-500/30', `現價已高於歷史 P75（${P75} 元）；近四季 EPS 36.71 元中 59% 來自 2026Q3，旺季過後獲利可能快速縮水。`],
+        ['批判觀點（致命質疑）', 'text-rose-400', 'border-rose-500/30', `現價已高於歷史 P75（${P75} 元）；近四季 EPS 36.72 元中 59% 來自 2026Q3，旺季過後獲利可能快速縮水。`],
         ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', '近四季 ROE 約 13.1% 高於股權成本 6.4%，壓力測試回到 2023 年低點本業仍賺錢；淨值比隱含的 ROE 只有約 5.6%。'],
         ['溝通觀點（穩健型結論）', 'text-cyan-400', 'border-cyan-500/30', `「公司很穩，但價格已不便宜」— 只適合在 ${CAP.balanced} 元以下紀律分批，現價不是進場區。`],
         ['互動觀點（驗證節點）', 'text-purple-400', 'border-purple-500/30', '留意 12 月營收與 2027 年首季運價、新船交付進度，以及董座涉內線案的後續。']
@@ -303,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.ym-roe').forEach(el => { el.textContent = (latestPrice / BVPS * KE).toFixed(1); });
     document.querySelectorAll('.pe-now').forEach(el => { el.textContent = (latestPrice / EPS_TTM).toFixed(1); });
     const pt = document.getElementById('pe-table');
-    if (pt) pt.innerHTML = [['現況（近四季）', 36.71], ['回到 2025 年', 31.68], ['回到 2023 年', 16.70], ['2024 年（高峰年）', 64.87]]
+    if (pt) pt.innerHTML = [['現況（近四季）', 36.72], ['回到 2025 年', 31.68], ['回到 2023 年', 16.70], ['2024 年（高峰年）', 64.87]]
       .map(([n, e]) => `<tr><td class="py-2 px-3 font-sans">${n}</td><td class="py-2 px-3">${e.toFixed(2)}</td><td class="py-2 px-3">${(latestPrice / e).toFixed(1)} 倍</td></tr>`).join('');
   }
 
@@ -364,6 +388,39 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.className = 'nf-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold';
     drawNews(btn.dataset.f);
   }));
+
+  // ── 互動情境模擬器 ──
+  const SIM = { rev: 1467.76, cogs: 903.06, opex: 45.87, nonop: 18.51, k: 466.15 / 537.34, sh: 21.65, eq: 6086.94 };
+  const sl = id => document.getElementById(id);
+  function calcSim() {
+    if (!sl('sim-rate')) return;
+    const r = +sl('sim-rate').value / 100, v = +sl('sim-vol').value / 100, o = +sl('sim-oil').value / 100, pbx = +sl('sim-pbx').value;
+    sl('o_rate').textContent = `${r * 100 > 0 ? '+' : ''}${(r * 100).toFixed(0)}%`;
+    sl('o_vol').textContent = `${v * 100 > 0 ? '+' : ''}${(v * 100).toFixed(0)}%`;
+    sl('o_oil').textContent = `${o * 100 > 0 ? '+' : ''}${(o * 100).toFixed(0)}%`;
+    sl('o_pbx').textContent = `${pbx.toFixed(2)} 倍`;
+    const rev = SIM.rev * (1 + r) * (1 + v);
+    const cogs = SIM.cogs * (0.22 * (1 + o) * (1 + v) + 0.48 * (1 + v) + 0.30);
+    const oi = rev - cogs - SIM.opex, pbt = oi + SIM.nonop, ni = pbt > 0 ? pbt * SIM.k : pbt;
+    const q = ni / SIM.sh, y = q * 4, roe = ni * 4 / SIM.eq * 100, px = pbx * BVPS, pe = y > 0 ? px / y : null;
+    const set = (id, t) => { sl(id).textContent = t; };
+    set('r_q', `${q.toFixed(2)} 元`); set('r_y', `${y.toFixed(1)} 元`); set('r_oi', `${oi.toFixed(1)} 億`); set('r_roe', `${roe.toFixed(1)}%`);
+    set('r_px', `${px.toFixed(0)} 元`); set('r_pe', pe ? `${pe.toFixed(1)} 倍` : '虧損');
+    set('f_q', `稅後淨利 ÷ 21.65 億股 = ${ni.toFixed(1)} ÷ 21.65；稅後淨利 = (營業利益 ${oi.toFixed(1)} + 業外 18.51) × 86.8%（虧損時不乘）`);
+    set('f_y', `單季 EPS × 4 = ${q.toFixed(2)} × 4`);
+    set('f_oi', `營收 − 營業成本 − 營業費用 = ${rev.toFixed(1)} − ${cogs.toFixed(1)} − 45.87`);
+    set('f_roe', `單季稅後淨利 × 4 ÷ 權益 6,086.94 億 = ${ni.toFixed(1)} × 4 ÷ 6,086.94`);
+    set('f_px', `假設淨值比 × 每股淨值 = ${pbx.toFixed(2)} × 281.15`);
+    set('f_pe', pe ? `假設股價 ÷ 年化 EPS = ${px.toFixed(0)} ÷ ${y.toFixed(1)}` : '年化 EPS ≤ 0，本益比無意義');
+  }
+  ['sim-rate', 'sim-vol', 'sim-oil', 'sim-pbx'].forEach(id => sl(id) && sl(id).addEventListener('input', calcSim));
+  document.querySelectorAll('.sim-preset').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.sim-preset').forEach(b => { b.className = 'sim-preset px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold'; });
+    btn.className = 'sim-preset px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold';
+    sl('sim-rate').value = btn.dataset.r; sl('sim-vol').value = btn.dataset.v; sl('sim-oil').value = btn.dataset.o;
+    calcSim();
+  }));
+  calcSim();
 
   renderPersona('balanced');
   updateJudge();

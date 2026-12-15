@@ -19,8 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
     pe: () => ({
       title: '本益比 (P/E)',
       formula: '股價 ÷ 近四季 EPS',
-      calc: `${price().toFixed(1)} ÷ 36.71 ＝ ${(price() / 36.71).toFixed(1)} 倍`,
-      notes: ['四季 EPS：25Q4 3.93＋26Q1 3.84＋26Q2 7.41＋26Q3 21.53＝36.71 元。', '其中第三季旺季就占約 59%；EPS 回到 2023 年的 16.70 元時，本益比會是 14.8 倍。'],
+      calc: `${price().toFixed(1)} ÷ 36.72 ＝ ${(price() / 36.72).toFixed(1)} 倍`,
+      notes: ['四季 EPS：25Q4 3.94＋26Q1 3.84＋26Q2 7.41＋26Q3 21.53＝36.72 元。', '其中第三季旺季就占約 59%；EPS 回到 2023 年的 16.70 元時，本益比會是 14.8 倍。'],
       src: '<a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zcq/zcq_2603.djhtm" target="_blank">富邦：季損益表</a>'
     }),
     debt: () => ({
@@ -37,12 +37,12 @@ document.addEventListener('DOMContentLoaded', () => {
       notes: ['Graham 的標準：防禦型 ≥ 200%、積極型 ≥ 150%；長榮介於兩者之間。', '2025 年底曾降到 159.7%。'],
       src: bs
     }),
-    cash: () => ({
-      title: '現金能撐多久',
-      formula: '現金 ÷ 每月營業成本與費用',
-      calc: '2,238.42 億 ÷ 279.7 億 ≈ 8.0 個月',
-      notes: ['每月成本＝（近四季營收 4,241.42 億 − 營業利益 885.17 億）÷ 12。', '假設營收歸零、成本照付，不含借款本息與新船款，是極端情境的下限估計。'],
-      src: bs
+    supply: () => ({
+      title: '2026 運力增幅 vs 需求',
+      formula: '供給（運力）成長率 − 需求（貨量）成長率',
+      calc: '3.8% − 2.5% ＝ 1.3 個百分點的缺口',
+      notes: ['這是長榮 2025 年報引用 IMF 與 Alphaliner 的 2026 年預估，不是已發生的數字。', '年報同時指出碼頭延誤、紅海繞航與好望角改道使有效運力受壓縮。', '長榮自己的雙能源新船到 2027 年累積 33 艘，總艙位預計比 2026 年底多約 16%（簡報，本站自算）。'],
+      src: '<a href="https://www.evergreen-marine.com/doc/financial/pdf/zh-tw/annualReports/2025AR.pdf" target="_blank">長榮 2025 年報</a>'
     })
   };
 

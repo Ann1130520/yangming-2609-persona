@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>長榮海運 (2603) 投資屬性分析站｜課程作業</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css?v=eg1">
 </head>
@@ -139,10 +140,10 @@
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 font-mono">
             <div class="hero-kpi"><strong class="text-lg block"><span class="ym-inline-price">247.0</span> 元</strong><span class="text-[11px]">即時 / 收盤價</span></div>
             <div class="hero-kpi" data-info="pb" tabindex="0"><strong class="text-lg block"><span class="ym-pb">0.88</span> 倍</strong><span class="text-[11px]">股價淨值比 (淨值 281.15 元)</span></div>
-            <div class="hero-kpi" data-info="pe" tabindex="0"><strong class="text-lg block"><span class="pe-now">6.7</span> 倍</strong><span class="text-[11px]">本益比 (近四季 EPS 36.71 元)</span></div>
+            <div class="hero-kpi" data-info="pe" tabindex="0"><strong class="text-lg block"><span class="pe-now">6.7</span> 倍</strong><span class="text-[11px]">本益比 (近四季 EPS 36.72 元)</span></div>
             <div class="hero-kpi" data-info="debt" tabindex="0"><strong class="text-lg block">37.9%</strong><span class="text-[11px]">負債比 (2026Q3)</span></div>
             <div class="hero-kpi" data-info="current" tabindex="0"><strong class="text-lg block">195%</strong><span class="text-[11px]">流動比率</span></div>
-            <div class="hero-kpi" data-info="cash" tabindex="0"><strong class="text-lg block">約 8 個月</strong><span class="text-[11px]">現金能撐多久（零營收）</span></div>
+            <div class="hero-kpi" data-info="supply" tabindex="0"><strong class="text-lg block">3.8% &gt; 2.5%</strong><span class="text-[11px]">2026 運力增幅 vs 需求</span></div>
           </div>
         </div>
         <div class="lg:col-span-5" id="hero-art"><svg id="hero-ship" viewBox="0 0 520 380" class="w-full h-auto rounded-xl" role="img" aria-label="海上航行的長榮貨櫃輪">
@@ -187,73 +188,149 @@
           </div></div>
       </div>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
-        <h3 class="text-base font-black text-white">公司摘要與本站查得到的事實</h3>
-        <ul class="list-disc pl-5 space-y-1.5 text-slate-300 leading-relaxed">
-          <li><b>規模：</b>官網簡介寫「經營超過 200 艘全貨櫃輪」「150+ 條週航線」（<a href="https://www.evergreen-marine.com/emc/aboutevergreen/jsp/EMC_CorporateProfile.jsp?lang=zh-tw" target="_blank" class="underline text-cyan-400">長榮官網公司簡介</a>，頁面未標日期）。</li>
-          <li><b>股本：</b>已發行普通股 21.65 億股（HiStock）；富邦資料顯示 2024Q4 至 2026Q3 股本皆為 216.5 億元。</li>
-          <li><b>新船：</b>多則 2026/12/9 報導寫「明年進入新船交付高峰」「雙燃料新船」（見頁籤 6）；具體艘數與總運能 TEU，本站<b>沒有查到可引用的數字</b>，不寫。</li>
-          <li><b>股利：</b>現金股利 2022 年度 70 元、2023 年度 9.97 元、2024 年度 32.5 元、2025 年度 16 元；以 247 元計，2025 年度股利殖利率約 6.5%、配息率約 50.5%（16 ÷ 31.68）。</li>
-          <li><b>本站沒查到：</b>航線別營收占比、營業成本結構、最新法說會的 2027 運力與需求預估（法說簡報 PDF 無法讀出文字）。這些在陽明站有的內容，這裡不補，也不推測。</li>
-        </ul>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-base font-black text-white flex items-center gap-2">⑪ 台灣最大貨櫃航商 <span class="pill-info px-2.5 py-0.5 rounded-full text-[11px] font-bold">公司摘要</span></h3>
+            <p class="text-slate-400 mt-0.5">貨運收入占 2026 上半年營收 92.96%，獲利高低幾乎由全球運價決定。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2">
+            <h4 class="font-bold text-white">長榮航線貨運收入結構（2025 年度）</h4>
+            <div class="h-44 relative"><canvas id="egRevenueChart"></canvas></div>
+            <p class="text-[11px] text-slate-400">貨量占比：美洲 29%、歐洲 22%、亞洲 36%、其他 13%。來源：<a href="https://www.evergreen-marine.com/doc/financial/pdf/zh-tw/annualReports/2025AR.pdf" target="_blank" class="underline text-cyan-400">長榮 2025 年報</a>致股東報告書。</p>
+          </div>
+          <div class="lg:col-span-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-3">
+            <h4 class="font-bold text-white">2026 上半年營業成本結構（1,543 億元）</h4>
+            <div id="bar-cost" class="space-y-2.5"></div>
+            <p class="text-[11px] text-slate-400">港埠費用加燃油占六成。來源：<a href="https://www.evergreen-marine.com/doc/financial/pdf/zh-tw/presentation/Presentation-tw-115-10.pdf" target="_blank" class="underline text-cyan-400">長榮 2026/10/08 法說簡報</a>（成本占比為簡報圖表文字，欄位依版面順序辨讀）。</p>
+          </div>
+          <div class="lg:col-span-4 space-y-2 text-slate-300 leading-relaxed">
+            <p>• <b>船隊規模</b>：集團總運能 204 萬 TEU、242 艘、全球第 7、市占 5.9%；自有碼頭 14 座、航線擴及 101 個國家（簡報 2026/10）。</p>
+            <p>• <b>聯盟</b>：Ocean Alliance（2017–2037）。2026/04–2027/03 共 38 條航線、373 艘、508 萬 TEU。</p>
+            <p>• <b>新船</b>：雙能源新船累積 2026 年 9 艘、2027 年 33 艘（約 49.8 萬 TEU）、2030 年 55 艘；總艙位 2026 年 207.1 萬 → 2027 年 240.9 萬 TEU（約 +16%，本站依簡報自算）。</p>
+            <p>• <b>2026 供需預估</b>：年報引用 IMF 與 Alphaliner：全球經濟成長 3.1%、貨櫃需求 2.5%、運力 3.8%。</p>
+            <p>• <b>股利</b>：現金股利 2022 年度 70 元、2023 年度 9.97 元、2024 年度 32.5 元、2025 年度 16 元；以 247 元計殖利率約 6.5%。</p>
+          </div>
+        </div>
         <div id="basis-co" class="basis-box"></div>
       </div>
     </section>
 
     <!-- TAB 2 -->
-    <section id="tab-health" class="tab-panel hidden space-y-6 text-xs">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <h3 class="text-base font-black text-white flex items-center gap-2">① 獲利大起大落，但最差的一年仍賺錢 <span id="badge-p1" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold">不穩定</span></h3>
-        <p class="text-slate-400">營業利益率 2022 年 59.8% → 2023 年 12.6% → 2024 年 34.5% → 2025 年 19.6% → 2026 前三季 23.7%。2023 年稅前淨利有 45.8% 來自業外收入（294 億）。</p>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
-          <thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">期間（億元）</th><th class="py-2 px-3">營收</th><th class="py-2 px-3">毛利</th><th class="py-2 px-3">營業利益</th><th class="py-2 px-3">業外收支</th><th class="py-2 px-3">稅前淨利</th><th class="py-2 px-3">歸母淨利</th><th class="py-2 px-3">EPS (元)</th></tr></thead>
-          <tbody class="divide-y divide-slate-800/80 font-mono">
-            <tr><td class="py-2 px-3 font-sans font-bold text-white">2022</td><td class="py-2 px-3">6,267.43</td><td class="py-2 px-3">3,984.42</td><td class="py-2 px-3">3,748.08</td><td class="py-2 px-3">246.16</td><td class="py-2 px-3">3,994.24</td><td class="py-2 px-3">3,342.01</td><td class="py-2 px-3">87.07</td></tr>
-            <tr><td class="py-2 px-3 font-sans font-bold text-white">2023</td><td class="py-2 px-3">2,759.89</td><td class="py-2 px-3">499.09</td><td class="py-2 px-3">347.50</td><td class="py-2 px-3">294.22</td><td class="py-2 px-3">641.72</td><td class="py-2 px-3">353.37</td><td class="py-2 px-3">16.70</td></tr>
-            <tr><td class="py-2 px-3 font-sans font-bold text-white">2024</td><td class="py-2 px-3">4,634.26</td><td class="py-2 px-3">1,761.05</td><td class="py-2 px-3">1,599.45</td><td class="py-2 px-3">204.05</td><td class="py-2 px-3">1,803.50</td><td class="py-2 px-3">1,394.53</td><td class="py-2 px-3">64.87</td></tr>
-            <tr><td class="py-2 px-3 font-sans font-bold text-white">2025</td><td class="py-2 px-3">3,790.69</td><td class="py-2 px-3">926.79</td><td class="py-2 px-3">741.23</td><td class="py-2 px-3">87.37</td><td class="py-2 px-3">828.60</td><td class="py-2 px-3">685.81</td><td class="py-2 px-3">31.68</td></tr>
-            <tr><td class="py-2 px-3 font-sans font-bold text-white">2026 前三季（加總）</td><td class="py-2 px-3">3,384.48</td><td class="py-2 px-3">938.35</td><td class="py-2 px-3">801.89</td><td class="py-2 px-3">50.49</td><td class="py-2 px-3">852.37</td><td class="py-2 px-3">709.53</td><td class="py-2 px-3">32.78</td></tr>
-          </tbody></table></div>
-        <p class="text-slate-400">單季營業利益（億元）：2025Q4 83.3、2026Q1 89.5、2026Q2 193.6、<b>2026Q3 518.8</b>。2026Q3 單季 EPS 21.53 元，占近四季 EPS 36.71 元的 59%：旺季貢獻很集中。前三季為本站把三個單季相加。</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div><h4 class="font-bold text-white mb-2">營業利益率</h4><div id="bar-opm" class="space-y-2.5"></div></div>
-          <div><h4 class="font-bold text-white mb-2">營業活動現金流量（億元）</h4><div id="bar-ocf" class="space-y-2.5"></div></div>
+    <section id="tab-health" class="tab-panel hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white flex items-center gap-2">① 獲利跟著運價大起大落，但最差的一年仍賺錢 <span id="badge-p1" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold">不穩定</span></h3>
+          <p class="text-slate-400 mt-0.5">營益率 2022 年 59.8%、2023 年 12.6%、2024 年 34.5%、2025 年 19.6%；2023 年稅前淨利有 45.8% 來自業外（約 294 億元）。</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-3">
+            <h4 class="font-bold text-white">營業利益率走勢 (%)</h4>
+            <div id="bar-opm" class="space-y-2.5"></div>
+          </div>
+          <div class="lg:col-span-6 overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="bg-slate-950 text-slate-400 border-b border-slate-800"><th class="py-2 px-3">期間</th><th class="py-2 px-3">營收（億元）</th><th class="py-2 px-3">業外占稅前淨利</th><th class="py-2 px-3">EPS（元）</th></tr></thead>
+              <tbody class="divide-y divide-slate-800/80 font-mono">
+                <tr><td class="py-2 px-3 font-sans font-bold">2026 前三季</td><td class="py-2 px-3">3,384.5</td><td class="py-2 px-3">6%</td><td class="py-2 px-3 font-bold">32.78</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-bold">2025</td><td class="py-2 px-3">3,790.7</td><td class="py-2 px-3">11%</td><td class="py-2 px-3 font-bold">31.68</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-bold">2024</td><td class="py-2 px-3">4,634.3</td><td class="py-2 px-3">11%</td><td class="py-2 px-3 font-bold">64.87</td></tr>
+                <tr><td class="py-2 px-3 font-sans font-bold">2023</td><td class="py-2 px-3">2,759.9</td><td class="py-2 px-3 text-rose-400 font-bold">46%</td><td class="py-2 px-3 font-bold">16.70</td></tr>
+              </tbody>
+            </table>
+            <p class="text-[11px] text-slate-400 mt-2">2026 年單季營益率 Q1 10.3% → Q2 18.4% → Q3 35.3%；單季營業利益 Q1 89.5 億、Q3 518.8 億。</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <h4 class="font-bold text-white mb-2">損益明細（億元）</h4>
+          <table class="w-full text-left border-collapse">
+            <thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">期間</th><th class="py-2 px-3">營收</th><th class="py-2 px-3">毛利</th><th class="py-2 px-3">營業利益</th><th class="py-2 px-3">業外收支</th><th class="py-2 px-3">稅前淨利</th><th class="py-2 px-3">歸母淨利</th><th class="py-2 px-3">EPS (元)</th></tr></thead>
+            <tbody class="divide-y divide-slate-800/80 font-mono">
+              <tr><td class="py-2 px-3 font-sans font-bold text-white">2022</td><td class="py-2 px-3">6,267.43</td><td class="py-2 px-3">3,984.42</td><td class="py-2 px-3">3,748.08</td><td class="py-2 px-3">246.16</td><td class="py-2 px-3">3,994.24</td><td class="py-2 px-3">3,342.01</td><td class="py-2 px-3">87.07</td></tr>
+              <tr><td class="py-2 px-3 font-sans font-bold text-white">2023</td><td class="py-2 px-3">2,759.89</td><td class="py-2 px-3">499.09</td><td class="py-2 px-3">347.50</td><td class="py-2 px-3">294.22</td><td class="py-2 px-3">641.72</td><td class="py-2 px-3">353.37</td><td class="py-2 px-3">16.70</td></tr>
+              <tr><td class="py-2 px-3 font-sans font-bold text-white">2024</td><td class="py-2 px-3">4,634.26</td><td class="py-2 px-3">1,761.05</td><td class="py-2 px-3">1,599.45</td><td class="py-2 px-3">204.05</td><td class="py-2 px-3">1,803.50</td><td class="py-2 px-3">1,394.53</td><td class="py-2 px-3">64.87</td></tr>
+              <tr><td class="py-2 px-3 font-sans font-bold text-white">2025</td><td class="py-2 px-3">3,790.69</td><td class="py-2 px-3">926.79</td><td class="py-2 px-3">741.23</td><td class="py-2 px-3">87.37</td><td class="py-2 px-3">828.60</td><td class="py-2 px-3">685.81</td><td class="py-2 px-3">31.68</td></tr>
+              <tr><td class="py-2 px-3 font-sans font-bold text-white">2026 前三季（三季加總）</td><td class="py-2 px-3">3,384.48</td><td class="py-2 px-3">938.35</td><td class="py-2 px-3">801.89</td><td class="py-2 px-3">50.49</td><td class="py-2 px-3">852.37</td><td class="py-2 px-3">709.53</td><td class="py-2 px-3">32.78</td></tr>
+            </tbody></table>
+          <p class="text-slate-400 mt-2">2026Q3 單季 EPS 21.53 元，占近四季 EPS 36.72 元的 59%：旺季貢獻很集中。</p>
         </div>
         <div id="basis-p1" class="basis-box"></div>
       </div>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
-        <h3 class="text-base font-black text-white flex items-center gap-2">② 營業現金流 2023 年轉負，其餘年份為正 <span id="badge-p2" class="pill-ok px-2.5 py-0.5 rounded-full text-[11px] font-bold">大致安全</span></h3>
-        <p class="text-slate-400">營業現金流量（億元）：2022 年 4,224、<b>2023 年 −138</b>、2024 年 1,923、2025 年 1,012；2026 前三季 1,053。自由現金流以「營業現金流量 − 購置不動產廠房設備」估算（富邦頁面未直接列示，是本站計算）：2023 年 −262、2024 年 1,700、2025 年 793、近四季 1,027。</p>
-        <p class="text-slate-400">注意：投資活動現金流量 2025 年為 −1,090 億，遠大於設備支出 219 億，差額的組成（例如金融資產買賣）本站沒有逐項查證，所以自由現金流只是粗估。</p>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white flex items-center gap-2">② 營業現金流只有 2023 年為負 <span id="badge-p2" class="pill-ok px-2.5 py-0.5 rounded-full text-[11px] font-bold">大致安全</span></h3>
+          <p class="text-slate-400 mt-0.5">2023 年谷底為 −138 億元，2024 年 1,923 億元；2026 前三季 1,053 億元、扣掉設備支出約 184 億元後約 869 億元。</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-3">
+            <h4 class="font-bold text-white">營業現金流（億元）</h4>
+            <div id="bar-ocf" class="space-y-2.5"></div>
+          </div>
+          <div class="lg:col-span-6 space-y-2 text-slate-300 leading-relaxed">
+            <p>• <b>自由現金流（本站自算）</b>＝營業現金流量 − 購置不動產廠房設備：2023 年 −262、2024 年 1,700、2025 年 793、近四季 1,027 億元。</p>
+            <p>• <b>投資現金流遠大於設備支出</b>：2025 年投資活動現金流量 −1,090 億元，而設備支出只有 219 億元；差額的組成（例如金融資產買賣）本站沒有逐項查證，所以自由現金流只是粗估。</p>
+            <p>• <b>資本支出會跳升</b>：2026Q2 單季設備支出 91.7 億元，為近八季最高；新船交付高峰（見頁籤 1）會再墊高。</p>
+          </div>
+        </div>
         <div id="basis-p2" class="basis-box"></div>
       </div>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3" id="runway-box">
-        <h3 class="text-base font-black text-white flex items-center gap-2">現金能撐多久 <span class="pill-info px-2.5 py-0.5 rounded-full text-[11px] font-bold">估算</span></h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800"><span class="text-slate-400 block">最保守：營收歸零、成本照付</span><strong class="text-xl font-black block font-mono">約 8.0 個月</strong><span class="text-slate-400">現金 2,238.42 億 ÷ 每月成本 279.7 億</span></div>
-          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800"><span class="text-slate-400 block">含流動金融資產</span><strong class="text-xl font-black block font-mono">約 8.6 個月</strong><span class="text-slate-400">現金加攤銷後成本金融資產與其他金融資產，共 2,399.7 億 ÷ 279.7 億</span></div>
-          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800"><span class="text-slate-400 block">以 2023 年營業現金流 −138 億計</span><strong class="text-xl font-black block font-mono">約 16 年</strong><span class="text-slate-400">2,238 億 ÷ 138 億／年</span></div>
+      <div id="runway-box" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white flex items-center gap-2">現金能撐多久 <span class="pill-ok px-2.5 py-0.5 rounded-full text-[11px] font-bold">三種情境都超過半年</span></h3>
+          <p class="text-slate-400 mt-0.5">算法：帳上現金 ÷ 每月（或每年）會流出的現金。這個數字回答「如果賺不到錢，還能撐多久」。</p>
         </div>
-        <p class="text-slate-400"><b class="text-white">算法：</b>每月成本＝（近四季營收 4,241.42 − 近四季營業利益 885.17）÷ 12 ≈ 279.7 億，即營業成本與費用合計，不含借款本息與新船款，所以比較像「極端情境的下限」。每股帳上現金約 103 元（2,238 ÷ 21.65 億股），<b>尚未扣借款</b>。<br><b>依據：</b>防禦區間比率（Defensive Interval Ratio）的概念：可快速變現資產 ÷ 每日現金支出。<br><b>限制：</b>非流動借款 2024 年底約 381 億 → 2026Q3 約 1,120 億（富邦表格欄位為推定），新船資本支出也會消耗現金，實際撐得比上面短。</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-slate-400 block text-[11px]">① 最嚴格：營收歸零，成本照付</span>
+            <strong class="text-2xl font-mono text-amber-300 block">約 8.0 個月</strong>
+            <p class="text-slate-300 leading-relaxed">近四季營收 4,241.4 億、營業利益 885.2 億，所以營業成本＋費用 ≈ 3,356 億／年 ≈ 279.7 億／月。<br>現金 2,238.4 ÷ 279.7 ≈ <b>8.0 個月</b>（含流動金融資產 2,399.7 億則約 8.6 個月）。<br>成本含折舊（不是現金支出）也全算，所以偏保守；也沒把應收帳款算進去。</p>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-slate-400 block text-[11px]">② 營業現金流歸零，仍要付設備支出</span>
+            <strong class="text-2xl font-mono text-emerald-400 block">約 9.9 年</strong>
+            <p class="text-slate-300 leading-relaxed">近四季設備支出 226.5 億／年。<br>2,238.4 ÷ 226.5 ≈ <b>9.9 年</b>。<br>只計設備支出，未含租賃負債本金、借款還本與股利，所以實際會比這短。</p>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <span class="text-slate-400 block text-[11px]">③ 營業現金流 −30%</span>
+            <strong class="text-2xl font-mono text-emerald-400 block">仍是淨流入</strong>
+            <p class="text-slate-300 leading-relaxed">近四季營業現金流 1,253 億 → 877 億，扣設備支出 226 億，仍剩約 651 億。<br>未計股利（2025 年度每股 16 元，約 346 億）、租賃本金與還款，所以這個數字比自由現金流寬鬆。</p>
+          </div>
+        </div>
+        <div class="basis-box">
+          <b>依據：</b>情境 ① 是「防禦區間比率（Defensive Interval Ratio）」的簡化版：流動性資產 ÷ 每日營運現金支出，結果是「不靠營收能撐幾天」（<a href="https://corporatefinanceinstitute.com/resources/commercial-lending/defensive-interval-ratio/" target="_blank" class="underline text-cyan-400">Corporate Finance Institute</a>、<a href="https://www.accountingtools.com/articles/defensive-interval-ratio-definition-and-usage.html" target="_blank" class="underline text-cyan-400">AccountingTools</a>）。標準版分子還有應收帳款、分母扣掉折舊等非現金項目，本頁都沒做，所以更保守。②③ 是用現金流量表自行試算。<br>
+          <b>限制：</b>長期負債從 2024 年底 1,614 億升到 2026Q3 的 2,275 億（HiStock，細項查不到，租賃與借款的拆分未知），還本付息會消耗現金；每股帳上現金約 103 元（2,238 ÷ 21.65 億股）未扣借款。
+        </div>
       </div>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
-        <h3 class="text-base font-black text-white flex items-center gap-2">③ 負債比不高但在上升、流動比率低於 200% <span id="badge-p3" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold">留意</span></h3>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white flex items-center gap-2">③ 負債比不高但在上升、流動比率低於 200% <span id="badge-p3" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold">留意</span></h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono">
+          <div class="hero-kpi p-4"><strong class="text-2xl block">37.85%</strong><span class="text-[11px]">負債比（2026Q3），2024 年底 34.1% → 上升</span></div>
+          <div class="hero-kpi p-4"><strong class="text-2xl block">195%</strong><span class="text-[11px]">流動比率，近年 160%–213%</span></div>
+          <div class="hero-kpi p-4"><strong class="text-2xl block" style="color:#1f9d55 !important;">281.15 元</strong><span class="text-[11px]">每股淨值（2026Q3）</span></div>
+        </div>
         <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">時點</th><th class="py-2 px-3">負債比率</th><th class="py-2 px-3">流動比率</th><th class="py-2 px-3">總資產（億）</th><th class="py-2 px-3">每股淨值（元）</th></tr></thead>
         <tbody class="divide-y divide-slate-800/80 font-mono">
           <tr><td class="py-2 px-3 font-sans">2023 年底</td><td class="py-2 px-3">35.67%</td><td class="py-2 px-3">213.10%</td><td class="py-2 px-3">7,318</td><td class="py-2 px-3">207.85</td></tr>
           <tr><td class="py-2 px-3 font-sans">2024 年底</td><td class="py-2 px-3">34.10%</td><td class="py-2 px-3">208.10%</td><td class="py-2 px-3">9,142</td><td class="py-2 px-3">268.04</td></tr>
           <tr><td class="py-2 px-3 font-sans">2025 年底</td><td class="py-2 px-3">34.45%</td><td class="py-2 px-3">159.70%</td><td class="py-2 px-3">8,943</td><td class="py-2 px-3">260.42</td></tr>
           <tr><td class="py-2 px-3 font-sans">2026Q3</td><td class="py-2 px-3">37.85%</td><td class="py-2 px-3">195.47%</td><td class="py-2 px-3">10,159</td><td class="py-2 px-3">281.15</td></tr></tbody></table></div>
-        <p class="text-slate-400">負債比 2024 年底 34.1% → 2026Q3 37.9%，在上升；Piotroski (2000) 把「負債比下降」當正面訊號，所以這項不過關。2026Q3 總負債 3,845 億、流動負債 1,570 億、流動資產 3,069 億。</p>
+        <p class="text-slate-300">• 2026Q3 總負債 3,845 億（流動負債 1,570 億、長期負債 2,275 億）。要注意的是新船交付高峰帶來的資金需求與還款，而不是短期周轉。Piotroski (2000) 把「負債比下降」當正面訊號，所以這項不過關。</p>
         <div id="basis-p3" class="basis-box"></div>
       </div>
 
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
-        <h3 class="text-base font-black text-white">④ 五指標體質總檢核表（三型共用；ROIC 查不到，未列入） <span id="badge-p4" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold ml-1"></span></h3>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2.5 px-3">指標</th><th class="py-2.5 px-3">長榮數字</th><th class="py-2.5 px-3">門檻</th><th class="py-2.5 px-3">結果</th><th class="py-2.5 px-3">備註</th></tr></thead><tbody class="divide-y divide-slate-800/80" id="six-metrics-tbody"></tbody></table></div>
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white">④ 五指標體質總檢核表（三型共用；ROIC 查不到，未列入）</h3>
+          <span id="badge-p4" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+        </div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="bg-slate-950 text-slate-400 border-b border-slate-800"><th class="py-2.5 px-3">硬指標項目</th><th class="py-2.5 px-3">長榮 (2603) 原始數值</th><th class="py-2.5 px-3">合格門檻 / 基準</th><th class="py-2.5 px-3">體檢狀態</th><th class="py-2.5 px-3">備註與不確定性標註</th></tr></thead><tbody class="divide-y divide-slate-800/80" id="six-metrics-tbody"></tbody></table></div>
         <div id="basis-p4" class="basis-box"></div>
       </div>
     </section>
@@ -261,68 +338,203 @@
     <!-- TAB 3 -->
     <section id="tab-moat" class="tab-panel hidden space-y-6 text-xs">
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <h3 class="text-base font-black text-white flex items-center gap-2">⑤ 毛利率比陽明高，但一樣隨運價大幅波動 <span id="badge-p5" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold">中偏弱</span></h3>
-        <p class="text-slate-400">長榮毛利率：2023 年 18.1%、2024 年 38.0%、2025 年 24.4%、2026 前三季 27.7%，區間 18%–38%。運價由市場決定，單一航商幾乎沒有定價權（Porter, 1979 的五力觀點）；「中偏弱」是本頁的判斷。</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div><h4 class="font-bold text-white mb-2">毛利率：長榮</h4><div id="bar-gm-eg" class="space-y-2.5"></div></div>
-          <div><h4 class="font-bold text-white mb-2">毛利率：陽明（取自陽明站）</h4><div id="bar-gm-ym" class="space-y-2.5"></div></div>
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white flex items-center gap-2">⑤ 規模最大，但運價仍由市場決定 <span id="badge-p5" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold">中偏弱</span></h3>
         </div>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">項目</th><th class="py-2 px-3">長榮</th><th class="py-2 px-3">陽明</th></tr></thead><tbody class="divide-y divide-slate-800/80 font-mono">
-          <tr><td class="py-2 px-3 font-sans">負債比（2026Q3）</td><td class="py-2 px-3">37.85%</td><td class="py-2 px-3">27.2%</td></tr>
-          <tr><td class="py-2 px-3 font-sans">流動比率</td><td class="py-2 px-3">195%</td><td class="py-2 px-3">472%</td></tr>
-          <tr><td class="py-2 px-3 font-sans">股價淨值比</td><td class="py-2 px-3"><span class="ym-pb">0.88</span></td><td class="py-2 px-3">約 0.57（2026/12/15）</td></tr>
-          <tr><td class="py-2 px-3 font-sans">2026 前三季營業利益率</td><td class="py-2 px-3">23.7%</td><td class="py-2 px-3">18.5%</td></tr></tbody></table></div>
-        <p class="text-slate-400">限制：只比長榮與陽明；萬海的數字本站這次沒有重新蒐集。陽明數字取自 <a href="https://ann1130520.github.io/yangming-2609-persona/" target="_blank" class="underline text-cyan-400">陽明站</a>。</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-3">
+            <h4 class="font-bold text-white">長榮毛利率歷史波動 (%)</h4>
+            <div id="bar-gm-eg" class="space-y-2.5"></div>
+          </div>
+          <div class="lg:col-span-6 space-y-2 text-slate-300 leading-relaxed">
+            <p>• <b>規模</b>：長榮集團總運能 204 萬 TEU、242 艘、全球第 7、市占 5.9%（公司 2026/10 簡報）；陽明約 72.6 萬 TEU、萬海約 59.5 萬 TEU（Alphaliner 2026/03，引自長榮年報）。</p>
+            <p>• <b>成本彈性低</b>：營業成本中港埠費用 38%、燃油 22%、內陸運輸及轉船 10%（2026 上半年，公司簡報），景氣反轉時難以快速壓低。</p>
+            <p>• <b>聯盟</b>：Ocean Alliance 合作期間 2017–2037，2026/04–2027/03 共 38 條航線、373 艘、508 萬 TEU；聯盟提供航線覆蓋，但不改變運價由市場決定。</p>
+          </div>
+        </div>
+        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2 text-slate-300 leading-relaxed">
+          <p>賣的是艙位，價格由全球運價決定。毛利率 2023 年 18.1%、2024 年 38.0%、2025 年 24.4%，每一年都比陽明高，但區間 18%–38% 仍大幅波動；高數字多來自運價而非競爭優勢。規模與聯盟讓長榮「活得更穩」，但「活得穩」不等於「有定價權」。「中偏弱」是本頁判斷。</p>
+          <p class="text-slate-500">註：客戶集中度未取得；陽明數字取自陽明站。</p>
+        </div>
         <div id="basis-p5" class="basis-box"></div>
+      </div>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white flex items-center gap-2">⑥ 萬海毛利率最高，長榮居中，陽明最低 <span class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold">長榮居中</span></h3>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-3">
+            <h4 class="font-bold text-white">2026 上半年毛利率對比 (%)</h4>
+            <div id="bar-peers" class="space-y-2.5"></div>
+          </div>
+          <div class="lg:col-span-7 overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="bg-slate-950 text-slate-400 border-b border-slate-800"><th class="py-2 px-3">公司</th><th class="py-2 px-3">2026 前三季 EPS</th><th class="py-2 px-3">運能（Alphaliner 2026/03）</th><th class="py-2 px-3">特性</th></tr></thead>
+              <tbody class="divide-y divide-slate-800/80">
+                <tr><td class="py-2 px-3 font-bold text-purple-400">萬海 (2615)</td><td class="py-2 px-3 font-mono font-bold">14.61 元</td><td class="py-2 px-3">59.5 萬 TEU（市占 1.8%）</td><td class="py-2 px-3">亞洲近洋為主，上半年毛利率最高</td></tr>
+                <tr><td class="py-2 px-3 font-bold text-emerald-400">長榮 (2603)</td><td class="py-2 px-3 font-mono font-bold">32.78 元</td><td class="py-2 px-3">197.3 萬 TEU（市占 5.8%）；公司簡報 2026/10 為 204 萬</td><td class="py-2 px-3">規模最大，P/B <span class="ym-pb">0.88</span>x，EPS 三家最高</td></tr>
+                <tr><td class="py-2 px-3 font-bold text-blue-400">陽明 (2609)</td><td class="py-2 px-3 font-mono font-bold">7.37 元</td><td class="py-2 px-3">72.6 萬 TEU（市占 2.1%）</td><td class="py-2 px-3">P/B 約 0.57x 最低，毛利率三家最低</td></tr>
+              </tbody></table>
+            <p class="text-[11px] text-slate-400 mt-2">EPS 為每股盈餘，三家股數不同，不能直接比誰賺得多；毛利率才是同口徑。萬海 2026 前三季毛利率 36.1%（490.8 ÷ 1,361.4 億）、長榮 27.7%、陽明 23.3%。</p>
+          </div>
+        </div>
+        <div id="basis-p6" class="basis-box"></div>
       </div>
     </section>
 
     <!-- TAB 4 -->
     <section id="tab-valuation" class="tab-panel hidden space-y-6 text-xs">
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <h3 class="text-base font-black text-white flex items-center gap-2">⑦ 用淨值看已不便宜，用本益比會看錯 <span id="badge-p7" class="pill-bad px-2.5 py-0.5 rounded-full text-[11px] font-bold">偏高</span></h3>
-        <p class="text-slate-300">現價 <span class="ym-inline-price">247.0</span> 元 ＝ <span class="ym-pb">0.88</span> 倍淨值；近 47 個月最低 0.36、P25 0.695、中位數 0.78、P75 0.865、最高 1.05。目前位置：<b id="pos-text"></b>。</p>
-        <p class="text-slate-300"><b>淨值比隱含的 ROE：</b>用股權成本 6.4% 反推（合理淨值比 ＝ ROE ÷ 股權成本，Koller et al., 2020），目前淨值比只隱含約 <span class="ym-roe">5.6</span>% 的長期 ROE。長榮近四季 ROE 約 13.1%（本站以近四季淨利 794.71 億 ÷ 2026Q3 權益 6,086.94 億計算），2023 年最差的一年是 7.6%（HiStock）。也就是市場沒有把近期的高獲利當成常態。</p>
-        <p class="text-slate-300"><b>股權成本 6.4%：</b>2.0% ＋ 0.87 × 5.01%（CAPM），沿用陽明站同一組輸入（同為台灣上市貨櫃航運）；這次沒有重新查證，標為沿用。</p>
-        <p class="text-slate-300"><b>本益比的陷阱：</b>近四季 EPS 36.71 元（25Q4 3.93＋26Q1 3.84＋26Q2 7.41＋26Q3 21.53）；現價本益比 <span class="pe-now">6.7</span> 倍，但 EPS 若回到過去水準，數字會跳高：</p>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">若 EPS 為…</th><th class="py-2 px-3">EPS（元）</th><th class="py-2 px-3">現價對應本益比</th></tr></thead><tbody class="divide-y divide-slate-800/80 font-mono" id="pe-table"></tbody></table></div>
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white flex items-center gap-2">⑦ 用淨值看已不便宜，用本益比會看錯 <span id="badge-p7" class="pill-bad px-2.5 py-0.5 rounded-full text-[11px] font-bold">偏高</span></h3>
+          <p class="text-slate-300 mt-1">現價 <span class="ym-inline-price">247.0</span> 元 ＝ <span class="ym-pb">0.88</span> 倍淨值。目前位置：<b id="pos-text"></b>。</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2">
+            <h4 class="font-bold text-blue-400">近四年淨值比區間（47 個月，每股淨值 281.15 元）</h4>
+            <ul class="space-y-1 text-slate-300 font-mono">
+              <li>• 最低：0.36x → <b>約 101 元</b></li>
+              <li>• P25 偏低門檻：0.695x → <b>約 195 元</b></li>
+              <li>• 中位數合理價：0.78x → <b>約 219 元</b></li>
+              <li>• P75 偏高警戒：0.865x → <b>約 243 元</b></li>
+              <li>• 最高：1.05x → <b>約 295 元</b></li>
+            </ul>
+          </div>
+          <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2.5">
+            <h4 class="font-bold text-emerald-400">股權成本 6.4%（CAPM，沿用陽明站輸入）</h4>
+            <div class="text-xl font-black font-mono text-white">2.0% ＋ 0.87 × 5.01% ≈ 6.4%</div>
+            <ul class="space-y-1 text-slate-300 leading-relaxed">
+              <li>• <b>無風險利率 2.0%</b>：10 年期公債最高得標利率 2.001%（<a href="https://money.udn.com/money/story/5613/9827252" target="_blank" class="underline text-cyan-400">經濟日報</a>）。</li>
+              <li>• <b>beta 0.87</b>：Damodaran 全球 Shipbuilding &amp; Marine 產業 beta（<a href="https://pages.stern.nyu.edu/adamodar/New_Home_Page/datafile/BetasGlobal.html" target="_blank" class="underline text-cyan-400">2026 年 1 月</a>）；個股 beta 找不到公開來源，改用產業值。</li>
+              <li>• <b>股權風險溢酬 5.01%</b>：Damodaran 台灣資料，含國家風險溢酬 0.78%（<a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html" target="_blank" class="underline text-cyan-400">2026 年 1 月</a>）。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2 text-slate-300 leading-relaxed">
+          <h4 class="font-bold text-white">淨值比隱含的 ROE</h4>
+          <p>用股權成本 6.4% 反推（合理淨值比 ＝ ROE ÷ 股權成本，Koller et al., 2020），目前淨值比只隱含約 <span class="ym-roe">5.6</span>% 的長期 ROE。長榮近四季 ROE 約 13.1%（本站以近四季淨利 794.7 億 ÷ 2026Q3 權益 6,086.9 億計算），2023 年最差的一年是 7.6%（HiStock）。也就是市場沒有把近期的高獲利當成常態。</p>
+          <h4 class="font-bold text-white pt-1">為什麼不用本益比</h4>
+          <p>EPS 2022 年 87.07 元、2023 年 16.70 元、2024 年 64.87 元、2025 年 31.68 元，起伏很大。現價本益比 <span class="pe-now">6.7</span> 倍（近四季 EPS 36.72 元）看起來低，但近四季中 59% 來自 2026Q3；EPS 回到過去水準時，本益比會跳高：</p>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">若 EPS 為…</th><th class="py-2 px-3">EPS（元）</th><th class="py-2 px-3">現價對應本益比</th></tr></thead><tbody class="divide-y divide-slate-800/80 font-mono" id="pe-table"></tbody></table></div>
+        </div>
         <div id="basis-p7" class="basis-box"></div>
       </div>
 
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <h3 class="text-base font-black text-white flex items-center gap-2">⑧ 壓力測試：營收少兩成，本業仍賺錢 <span class="pill-ok px-2.5 py-0.5 rounded-full text-[11px] font-bold">與陽明不同</span></h3>
-        <p class="text-slate-400">以近四季為基準：營收 4,241.42 億、毛利 1,091.88 億（毛利率 25.7%）、營業利益 885.17 億。毛利與營業利益的差 206.7 億視為費用（假設不隨營收變動）。這是簡化的算術，不是預測。</p>
-        <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">情境</th><th class="py-2 px-3">營收（億）</th><th class="py-2 px-3">毛利率</th><th class="py-2 px-3">營業利益（億）</th></tr></thead><tbody class="divide-y divide-slate-800/80 font-mono">
-          <tr><td class="py-2 px-3 font-sans">現況（近四季）</td><td class="py-2 px-3">4,241</td><td class="py-2 px-3">25.7%</td><td class="py-2 px-3">885</td></tr>
-          <tr><td class="py-2 px-3 font-sans">營收 −20%，毛利率不變</td><td class="py-2 px-3">3,393</td><td class="py-2 px-3">25.7%</td><td class="py-2 px-3">667</td></tr>
-          <tr><td class="py-2 px-3 font-sans">營收 −20%，毛利率回到 2025 年 24.4%</td><td class="py-2 px-3">3,393</td><td class="py-2 px-3">24.4%</td><td class="py-2 px-3">623</td></tr>
-          <tr><td class="py-2 px-3 font-sans">營收 −20%，毛利率回到 2023 年 18.1%</td><td class="py-2 px-3">3,393</td><td class="py-2 px-3">18.1%</td><td class="py-2 px-3">407</td></tr>
-          <tr><td class="py-2 px-3 font-sans">2023 年實績（營收 2,760）</td><td class="py-2 px-3">2,760</td><td class="py-2 px-3">18.1%</td><td class="py-2 px-3">348（實際）</td></tr></tbody></table></div>
-        <div id="bar-stress" class="space-y-2.5"></div>
-        <p class="text-slate-400">結論：即使回到 2023 年的低點，長榮本業仍為正；陽明站同樣的測試會轉虧。但 2023 年的 EPS 只有 16.70 元，所以「不虧」不等於「現價便宜」。<b>限制：</b>固定費用假設與實際可能不同；實際運價崩跌時租金、油價也會下降。</p>
+        <div class="border-b border-slate-800 pb-3">
+          <h3 class="text-base font-black text-white flex items-center gap-2">⑧ 營收少兩成，本業仍賺錢 <span class="pill-ok px-2.5 py-0.5 rounded-full text-[11px] font-bold">壓力較小</span></h3>
+          <p class="text-slate-400 mt-0.5">以近四季為基準（營收 4,241.4 億元、營業利益 885.2 億元），毛利與營業利益的差 206.7 億元視為固定費用。</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-3">
+            <h4 class="font-bold text-white">營業利益情境（億元）</h4>
+            <div id="bar-stress" class="space-y-2.5"></div>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+            <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800"><span class="text-slate-400 block text-[10px]">重算營業利益 (營收 -20%)</span><strong class="text-sm text-amber-300 font-mono block mt-1">縮水約 25%~54%</strong><span class="text-[10px] text-slate-400">視毛利率是否同時回落（667 → 407 億）</span></div>
+            <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800"><span class="text-slate-400 block text-[10px]">現金續航力</span><strong class="text-sm text-emerald-400 font-mono block mt-1">約 8 個月～9.9 年</strong><span class="text-[10px] text-slate-400">營收歸零約 8 個月；營業現金流歸零約 9.9 年（算法見頁籤 2）</span></div>
+            <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800"><span class="text-slate-400 block text-[10px]">2023 年實績</span><strong class="text-sm text-cyan-400 font-mono block mt-1">營業利益仍 348 億</strong><span class="text-[10px] text-slate-400">營收 2,760 億、毛利率 18.1%</span></div>
+            <div class="bg-slate-950/80 p-3.5 rounded-xl border border-rose-500/40"><span class="text-rose-400 block text-[10px] font-bold">最大單一雷點</span><strong class="text-sm text-rose-400 block mt-1">新船運力集中到貨</strong><span class="text-[10px] text-slate-400">2027 年底總艙位預計比 2026 年底多約 16%（簡報雙能源時程，本站自算）</span></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-b border-slate-800 py-3">
+          <div>
+            <h4 class="text-sm font-black text-white">互動情境模擬器：運價、貨量、油價對長榮 EPS 的影響</h4>
+            <p class="text-slate-400 text-[11px]">以 2026Q3 財報為基準（營收 1,467.76 億、營業成本 903.06 億），基準單季 EPS 21.53 元</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="sim-preset px-2.5 py-1 rounded-lg bg-slate-900 text-white font-bold" data-r="0" data-v="0" data-o="0">持續繞道(基準)</button>
+            <button type="button" class="sim-preset px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold" data-r="20" data-v="0" data-o="30">中東升級</button>
+            <button type="button" class="sim-preset px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold" data-r="-25" data-v="0" data-o="-5">蘇伊士復航</button>
+            <button type="button" class="sim-preset px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold" data-r="-55" data-v="-5" data-o="0">運價崩跌 −55%（極端）</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 space-y-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800">
+            <label class="block"><span class="flex justify-between"><span>運價變動</span><b id="o_rate" class="font-mono text-cyan-400">0%</b></span><input type="range" id="sim-rate" min="-60" max="40" step="5" value="0" class="w-full accent-teal-600"></label>
+            <label class="block"><span class="flex justify-between"><span>貨量變動</span><b id="o_vol" class="font-mono text-cyan-400">0%</b></span><input type="range" id="sim-vol" min="-20" max="20" step="5" value="0" class="w-full accent-teal-600"></label>
+            <label class="block"><span class="flex justify-between"><span>油價變動</span><b id="o_oil" class="font-mono text-cyan-400">0%</b></span><input type="range" id="sim-oil" min="-30" max="50" step="5" value="0" class="w-full accent-teal-600"></label>
+            <label class="block"><span class="flex justify-between"><span>假設股價淨值比</span><b id="o_pbx" class="font-mono text-amber-300">0.78 倍</b></span><input type="range" id="sim-pbx" min="0.3" max="1.2" step="0.05" value="0.8" class="w-full accent-amber-600"></label>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">單季 EPS</span><strong id="r_q" class="text-lg font-black font-mono text-emerald-400">21.53 元</strong><span id="f_q" class="block text-[10px] text-slate-400 font-mono leading-snug mt-1.5 break-words"></span></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">年化 EPS</span><strong id="r_y" class="text-lg font-black font-mono text-blue-400">86.1 元</strong><span id="f_y" class="block text-[10px] text-slate-400 font-mono leading-snug mt-1.5 break-words"></span></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">單季營業利益</span><strong id="r_oi" class="text-lg font-black font-mono text-cyan-300">518.8 億</strong><span id="f_oi" class="block text-[10px] text-slate-400 font-mono leading-snug mt-1.5 break-words"></span></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">年化 ROE</span><strong id="r_roe" class="text-lg font-black font-mono text-purple-400">30.6%</strong><span id="f_roe" class="block text-[10px] text-slate-400 font-mono leading-snug mt-1.5 break-words"></span></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">假設淨值比股價</span><strong id="r_px" class="text-lg font-black font-mono text-amber-300">225 元</strong><span id="f_px" class="block text-[10px] text-slate-400 font-mono leading-snug mt-1.5 break-words"></span></div>
+            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">對應本益比</span><strong id="r_pe" class="text-lg font-black font-mono text-white">2.6 倍</strong><span id="f_pe" class="block text-[10px] text-slate-400 font-mono leading-snug mt-1.5 break-words"></span></div>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">模型假設（本頁自訂，非公司公布）：營業成本依公司簡報（2026 上半年）分為燃油 22%（隨油價與貨量變動）、港埠與內陸運輸 48%（隨貨量變動）、其餘 30%（固定）；營業費用 45.87 億與業外收益 18.51 億（2026Q3 實際數）維持不變；歸屬母公司淨利占稅前淨利 86.8%（2026Q3 實際：466.15 ÷ 537.34，已含稅與少數股權）；股數 21.65 億股；每股淨值 281.15 元。成本分類是本頁的簡化假設，簡報並未說明各項是否隨貨量變動。<b>最大限制：</b>模型只讓運價影響營收、成本幾乎不跟著降，所以「運價 −55%」會算出虧損；但 2023 年實際營收只有 2026Q3 的一半左右，毛利仍為正（營業利益 348 億、EPS 16.70 元），因為當年租金、油價與港埠費用都跟著降。請把這個模擬器當成「成本不降」的壓力上限，不是預測。</p>
         <div id="basis-p8" class="basis-box"></div>
       </div>
     </section>
 
     <!-- TAB 5 -->
     <section id="tab-action" class="tab-panel hidden space-y-6 text-xs">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <h3 class="text-base font-black text-white border-b border-slate-800 pb-2">多維度投資審查 —「長榮現價 <span class="ym-inline-price font-mono">247.0</span> 元該不該買？」</h3>
         <div id="buy-answer"></div>
+        <p class="text-slate-400">下面四個觀點是審查時的四種角度，結論在上面的「直接回答」。</p>
+        <div id="thinkers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
+
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
-        <h3 class="text-base font-black text-white border-b border-slate-800 pb-2">步驟三：四種思考者審查「現價該不該買」（依目前屬性）</h3>
+        <h3 class="text-base font-black text-white border-b border-slate-800 pb-2">步驟三：四種思考者審查「現價該不該買」（完整七項）</h3>
         <div id="buy-answer2"></div>
-        <div id="thinkers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="text-slate-400 border-b border-slate-800"><th class="py-2 px-3">角度</th><th class="py-2 px-3">質疑</th><th class="py-2 px-3">判定</th></tr></thead><tbody class="divide-y divide-slate-800/80">
+          <tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">批判</td><td class="py-2 px-3">6.7 倍本益比建立在 2026Q3 旺季（單季 EPS 21.53 元占近四季 59%），EPS 回到 2023 年的 16.70 元就是 14.8 倍</td><td class="py-2 px-3"><span class="pill-bad px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">致命</span></td></tr>
+          <tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">批判</td><td class="py-2 px-3">年報預估 2026 年全球運力成長約 3.8%、需求約 2.5%；簡報顯示長榮自己的雙能源新船 2027 年累積 33 艘</td><td class="py-2 px-3"><span class="pill-bad px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">致命</span></td></tr>
+          <tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">創意</td><td class="py-2 px-3">帳上現金每股約 103 元、近四季 ROE 13.1% 高於 6.4%，是否低估？但淨值比已高於歷史 P75</td><td class="py-2 px-3"><span class="pill-warn px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">需追蹤</span></td></tr>
+          <tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">溝通</td><td class="py-2 px-3">若要向家人解釋：「公司很穩，但價格已不便宜」</td><td class="py-2 px-3"><span class="pill-warn px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">理由不足以追價</span></td></tr>
+          <tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">互動</td><td class="py-2 px-3">公司說供需逐步平衡、報導說 12 月迎春節前旺季可期，誰對？等 12 月營收與 2027 年首季運價</td><td class="py-2 px-3"><span class="pill-warn px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">需追蹤</span></td></tr>
+          <tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">批判</td><td class="py-2 px-3">負債太高會倒閉（負債比 37.85%、近四季營業現金流 1,253 億）</td><td class="py-2 px-3"><span class="pill-ok px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">過度擔心</span></td></tr>
+          <tr><td class="py-2 px-3 font-bold text-white whitespace-nowrap">批判</td><td class="py-2 px-3">董座涉內線交易調查代表公司營運出問題</td><td class="py-2 px-3"><span class="pill-warn px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap">需追蹤（營運影響未知）</span></td></tr>
+        </tbody></table></div>
+        <p class="text-slate-400"><b class="text-white">依據：</b>四類思考者架構；運力與需求成長取自長榮 2025 年報致股東報告書，雙能源新船取自 2026/10 法說簡報。</p>
+        <p class="text-slate-400"><b class="text-white">新聞：</b>見頁籤 6。</p>
+        <p class="text-slate-400"><b class="text-white">文獻：</b><a class="underline text-cyan-400" target="_blank" href="https://pages.stern.nyu.edu/%7Eadamodar/New%5FHome%5FPage/littlebook/commoditycompanies.htm">Damodaran：景氣循環與原物料公司評價</a></p>
       </div>
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3" id="gates-rules-box"></div>
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-2">
-        <h3 class="text-base font-black text-white" style="color:#ffffff !important;">三個判讀重點</h3>
-        <ul class="list-disc pl-5 space-y-1.5 text-slate-300 leading-relaxed">
-          <li>長榮的體質比陽明厚（毛利率較高、壓力測試不轉虧），但現價已高於自己歷史的 P75，三型現在都不在進場區。</li>
-          <li>本益比 6.7 倍看起來低，是因為近四季 EPS 中 59% 來自 2026Q3 旺季；用 2023 年 EPS 算是 14.8 倍。</li>
-          <li>報導指 2027 年新船交付進入高峰，以及董座涉內線的調查（見頁籤 6），是本站標示的兩個風險；它們的影響本站無法量化。</li>
-        </ul>
+
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-black text-white border-b border-slate-800 pb-2">步驟四：資深投資人質詢</h3>
+        <dl class="space-y-3 leading-relaxed">
+          <div><dt class="font-bold text-white">問：你說不便宜，是跟誰比？</dt><dd class="text-slate-300">答：跟自己近 47 個月的淨值比：目前 <span class="ym-pb">0.88</span> 倍（中位數 0.78 倍，第 75 百分位 0.865 倍）。限制是這段不含 2021–2022 年的超高獲利期，若納入，分位數會更高。</dd></div>
+          <div><dt class="font-bold text-white">問：如果明年 EPS 掉到 16.7 元，你還抱嗎？</dt><dd class="text-slate-300">答：要先寫好出場紅線，不能邊跌邊找理由。2023 年就是這個水準，當年營業利益仍有 348 億元。</dd></div>
+          <div><dt class="font-bold text-white">問：現金那麼多，殖利率為什麼只有 6.5%？</dt><dd class="text-slate-300">答：2025 年度配息 16 元、配息率約 50.5%；公司同時在投資雙能源新船與設備，現金有去處。2026 年度股利尚未公布。</dd></div>
+          <div><dt class="font-bold text-white">問：你的估值最脆弱的假設是什麼？</dt><dd class="text-slate-300">答：用哪一段歷史當「常態」。47 個月的窗口若換成含 2021–2022 年，結論會改變。</dd></div>
+          <div><dt class="font-bold text-white">問：什麼證據會讓你改變看法？</dt><dd class="text-slate-300">答：股價回到 P25（195 元）以下且淡季仍獲利（轉正面）；或連兩季營業虧損、單季營益掉回百億以下（轉負面）。</dd></div>
+        </dl>
+        <p class="text-slate-400"><b class="text-white">依據：</b>先定規則，避免「賺的急著賣、賠的捨不得賣」。</p>
+        <p class="text-slate-400"><b class="text-white">文獻：</b><a class="underline text-cyan-400" target="_blank" href="https://doi.org/10.1111/j.1540-6261.1985.tb05002.x">Shefrin &amp; Statman (1985)</a></p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div id="gates-rules-box" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3"></div>
+        <div id="patrol-box" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <h3 class="text-sm font-black text-white">⑨⑩ 每週巡檢與每季體檢</h3>
+            <span id="patrol-badge" class="pill-info px-2.5 py-0.5 rounded-full text-[10px] font-bold"></span>
+          </div>
+          <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+            <thead><tr class="bg-slate-950 text-slate-400 border-b border-slate-800"><th class="py-1.5 px-2">規則 / 項目</th><th class="py-1.5 px-2">觸發價 / Q1→Q3</th><th class="py-1.5 px-2">判定</th></tr></thead>
+            <tbody class="divide-y divide-slate-800/80 font-mono text-[11px]" id="patrol-tbody"></tbody>
+          </table></div>
+          <div id="basis-p9" class="basis-box"></div>
+        </div>
+      </div>
+
+      <div class="hero-ocean p-6 space-y-3 shadow-xl">
+        <h3 class="text-xl font-black text-white" style="color:#ffffff !important;">五個判讀重點</h3>
+        <ol class="space-y-2 text-sm text-slate-200 list-decimal pl-5">
+          <li><b>循環股要倒過來看本益比：</b>EPS 87.07 → 16.70 → 64.87 → 31.68 元，本益比會跟著劇烈變動。改看股價淨值比與完整循環的平均 ROE。</li>
+          <li><b>財務安全不等於值得買：</b>體質比陽明厚、壓力測試不轉虧，但現價淨值比 <span class="ym-pb">0.88</span> 倍已高於自己歷史的 P75。</li>
+          <li><b>看懂業外：</b>2023 年稅前淨利 46% 來自業外；2025 年年報顯示利息收支淨額為正（約 35 億元，占稅前淨利 4.19%）。</li>
+          <li><b>不便宜要問為什麼：</b>淨值比只隱含約 <span class="ym-roe">5.6</span>% 的長期 ROE，近四季實際約 13%，代表市場把這波高獲利當成暫時的。</li>
+          <li><b>公司自己的展望最值得讀：</b>年報預估 2026 年運力成長 3.8%、需求 2.5%，並說有效運力仍受繞航與壅塞壓縮，「有助於供需失衡緩解」。</li>
+        </ol>
       </div>
     </section>
 
@@ -331,7 +543,7 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
-            <h2 class="text-base font-black text-white flex items-center gap-2">⑫ 新聞情緒（自動抓取） <span id="news-count" class="pill-info px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span></h2>
+            <h2 class="text-base font-black text-white flex items-center gap-2">⑫ 新聞情緒：營收利多，治理疑雲 <span id="news-count" class="pill-info px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span></h2>
             <p id="news-sub" class="text-slate-400 mt-0.5"></p>
             <p id="news-live" class="text-slate-400 mt-1 text-[11px]">自動新聞載入中…</p>
           </div>
@@ -342,8 +554,19 @@
             <button type="button" class="nf-btn px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 font-bold" data-f="負面">負面</button>
           </div>
         </div>
-        <div class="divide-y divide-slate-800" id="news-list"></div>
-        <p class="text-slate-400">情緒是標題關鍵字計分，會判錯；例如「內線交易」類標題被標為負面，但它是公司治理事件，對營運獲利的影響不確定。</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 divide-y divide-slate-800" id="news-list"></div>
+          <div class="lg:col-span-5 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2">
+            <h4 class="font-bold text-white text-sm">新聞情緒與財報數字的矛盾</h4>
+            <ol class="list-decimal pl-4 space-y-1.5 text-slate-300 leading-relaxed">
+              <li>新聞強調 11 月營收年增 83%；這是和 2025 年低基期比。2026 前三季營收 3,384 億，仍低於 2024 年同期 3,476 億。</li>
+              <li>新聞談 12 月迎春節前旺季可期；年報預估 2026 年運力成長（3.8%）仍高於需求（2.5%）。</li>
+              <li>本益比 <span class="pe-now">6.7</span> 倍看似低，但近四季 EPS 有 59% 來自 2026Q3。</li>
+              <li>多則「內線交易疑雲」標題被判為負面，但它是治理事件，對營運獲利的影響本站無法判斷。</li>
+            </ol>
+          </div>
+        </div>
+        <p class="text-slate-400">情緒是標題關鍵字計分，會判錯。</p>
         <div id="basis-p12" class="basis-box"></div>
       </div>
     </section>
@@ -362,10 +585,12 @@
           <li>• <a class="underline text-cyan-400" target="_blank" href="https://histock.tw/stock/2603">HiStock 個股頁</a>、<a class="underline text-cyan-400" target="_blank" href="https://histock.tw/stock/2603/%E8%82%A1%E5%83%B9%E6%B7%A8%E5%80%BC%E6%AF%94">歷年股價淨值比</a>、<a class="underline text-cyan-400" target="_blank" href="https://histock.tw/stock/2603/%E6%AF%8F%E8%82%A1%E6%B7%A8%E5%80%BC">每股淨值</a>、<a class="underline text-cyan-400" target="_blank" href="https://histock.tw/stock/financial.aspx?no=2603&amp;t=4">負債比</a>、<a class="underline text-cyan-400" target="_blank" href="https://histock.tw/stock/2603/%E6%B5%81%E9%80%9F%E5%8B%95%E6%AF%94%E7%8E%87">流速動比率</a>、<a class="underline text-cyan-400" target="_blank" href="https://histock.tw/stock/financial.aspx?no=2603&amp;t=2">股利</a>、<a class="underline text-cyan-400" target="_blank" href="https://histock.tw/stock/financial.aspx?no=2603&amp;t=3&amp;st=2&amp;q=3">ROE</a></li>
           <li>• <a class="underline text-cyan-400" target="_blank" href="https://www.cnyes.com/twstock/2603">鉅亨網 2603</a>（收盤價 247.00，2026/12/15；即時報價也取自鉅亨網）</li>
           <li>• <a class="underline text-cyan-400" target="_blank" href="https://www.evergreen-marine.com/emc/aboutevergreen/jsp/EMC_CorporateProfile.jsp?lang=zh-tw">長榮官網：公司簡介</a>、<a class="underline text-cyan-400" target="_blank" href="https://www.evergreen-marine.com/emc/financial/jsp/EMC_InvestorConference.jsp?lang=zh-tw">法說會列表</a>（最近一場 2026/10/08；簡報 PDF 無法讀出，未引用內容）</li>
+          <li>• <a class="underline text-cyan-400" target="_blank" href="https://www.evergreen-marine.com/doc/financial/pdf/zh-tw/annualReports/2025AR.pdf">長榮 2025 年報（PDF）</a>：航線貨運收入、2026 運力與需求預估、競爭對手運能；<a class="underline text-cyan-400" target="_blank" href="https://www.evergreen-marine.com/doc/financial/pdf/zh-tw/presentation/Presentation-tw-115-10.pdf">2026/10/08 法說簡報（PDF）</a>：船隊規模、成本結構、聯盟、新能源船隊時程</li>
+          <li>• <a class="underline text-cyan-400" target="_blank" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zcq/zcq_2615.djhtm">富邦：萬海季損益表</a>（萬海毛利率與 EPS）</li>
           <li>• 新聞：Google 新聞 RSS 自動抓取，見頁籤 6 各則連結。</li>
           <li>• <a class="underline text-cyan-400" target="_blank" href="https://ann1130520.github.io/yangming-2609-persona/">陽明投資屬性分析站</a>（做法、股權成本輸入與陽明對照數字的出處）</li>
         </ul>
-        <p class="text-slate-400">本站<b>沒有</b>的資料：ROIC、有息負債合計、船隊 TEU 與新船明細、航線與成本結構、最新法說會展望、股權成本輸入（beta、公債殖利率）的重新查證。需要時請以公開資訊觀測站為準。</p>
+        <p class="text-slate-400">本站<b>沒有</b>的資料：ROIC、有息負債合計與租賃借款拆分、股權成本輸入（beta、公債殖利率）的重新查證；法說簡報的運費與貨量圖表只有圖，未逐點讀取。需要時請以公開資訊觀測站為準。</p>
       </div>
     </section>
   </main>
