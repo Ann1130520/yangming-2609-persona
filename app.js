@@ -445,6 +445,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('r_roe').textContent = (y / BV * 100).toFixed(1) + '%';
     document.getElementById('r_px').textContent = (pb * BV).toFixed(1) + ' 元';
     document.getElementById('r_pe').textContent = y > 0 ? (pb * BV / y).toFixed(1) + ' 倍' : '虧損';
+    const f = (id, t) => { const e = document.getElementById('f_' + id); if (e) e.textContent = t; };
+    f('q', `稅後淨利 ÷ 35.06 億股 = ${ni.toFixed(1)} ÷ 35.06；稅後淨利 = (營業利益 + 業外 21.21) × 0.8（虧損不打稅）`);
+    f('y', `單季 EPS × 4 = ${q.toFixed(2)} × 4`);
+    f('oi', `營收 − 營業成本 − 營業費用 27.25 = ${rev.toFixed(1)} − ${cogs.toFixed(1)} − 27.25；營收 = 641.47 × (1+運價) × (1+貨量)；成本 = 403.15 × [0.17×(1+油價)×(1+貨量) + 0.27×(1+貨量) + 0.56]`);
+    f('roe', `年化 EPS ÷ 每股淨值 99.05 = ${y.toFixed(1)} ÷ 99.05`);
+    f('px', `假設淨值比 × 每股淨值 99.05 = ${pb.toFixed(2)} × 99.05`);
+    f('pe', y > 0 ? `假設股價 ÷ 年化 EPS = ${(pb * BV).toFixed(1)} ÷ ${y.toFixed(1)}` : '年化 EPS ≤ 0，不計算本益比');
   }
   [sRate, sVol, sOil, sPbx].forEach(el => { if (el) el.addEventListener('input', calcSim); });
   document.querySelectorAll('.sim-preset').forEach(btn => {
