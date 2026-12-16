@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : `<b>${NAMES[type]}：現價 ${latestPrice.toFixed(1)} 元高於進場價 ${cap} 元（高 ${gap.toFixed(1)} 元、${pct.toFixed(1)}%），先不買。</b>${fit.total} 項門檻通過 ${fit.ok} 項${fit.fails.length ? '，未通過：' + fit.fails.join('、') : ''}。現價淨值比 ${pb.toFixed(2)} 倍，${posText(pb)}；等股價回到 ${cap} 元以下再看。`;
     ['buy-answer', 'buy-answer2'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.innerHTML = `<div class="p-4 rounded-xl border ${ok ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-amber-500/50 bg-amber-500/10'} text-slate-300 leading-relaxed text-sm">${txt}<br><span class="text-[11px] text-slate-400">這是依本站門檻機械算出的結果，是課程作業，不是個人化投資建議。</span></div>`;
+      if (el) el.innerHTML = `<div class="p-4 rounded-xl border ${ok ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-amber-500/50 bg-amber-500/10'} text-slate-300 leading-relaxed text-sm">${txt}<br><span class="text-[11px] text-slate-400">這是依本站門檻機械算出的結果，不是個人化投資建議。</span></div>`;
     });
   }
 

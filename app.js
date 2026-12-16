@@ -442,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <span class="text-[11px] text-slate-400">直接回答（隨上方所選屬性與即時現價改變）</span>
       <strong class="block text-base ${ok ? 'text-emerald-400' : 'text-amber-300'}">${head}</strong>
       <p class="text-slate-300 leading-relaxed">${body}</p>
-      ${extra}<p class="text-[11px] text-slate-400">這是依本頁各型門檻（見頁籤 0 第二層）算出的判定，課程作業用途，不是個人化投資建議；每股淨值以 99.05 元計。</p></div>`;
+      ${extra}<p class="text-[11px] text-slate-400">這是依本頁各型門檻（見頁籤 0 第二層）算出的判定，不是個人化投資建議；每股淨值以 99.05 元計。</p></div>`;
     el.innerHTML = box('');
     // 步驟三：把七項審查的判定加總，說明它們怎麼支持上面的結論
     const el2 = document.getElementById('buy-answer2');
