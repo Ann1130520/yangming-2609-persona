@@ -67,7 +67,7 @@
       <div class="text-center space-y-1 pt-2"><p class="text-xs font-bold text-slate-400 tracking-widest">進站先看這個</p><h2 class="text-2xl font-black" style="color:#0f2a3d">先看這五點，再往下看細節</h2></div>
       <style>
         .sail-lane{position:relative;height:56px;overflow:hidden;max-width:48rem;margin:0 auto}
-        .sail-ship{position:absolute;bottom:12px;left:0;font-size:28px;color:#2563eb;animation:sail 9s linear infinite}
+        .sail-ship{position:absolute;bottom:10px;left:0;color:#2563eb;animation:sail 9s linear infinite}
         .sail-wave{position:absolute;left:0;right:0;bottom:0;height:14px;background:
           radial-gradient(circle at 10px 0,transparent 9px,#2563eb55 10px,#2563eb55 11px,transparent 12px) 0 0/20px 14px repeat-x}
         .sail-wave.w2{bottom:-5px;opacity:.6;animation:swell 3s linear infinite}
@@ -75,7 +75,7 @@
         @keyframes swell{to{background-position-x:20px}}
         @media (prefers-reduced-motion:reduce){.sail-ship,.sail-wave{animation:none}.sail-ship{left:45%}}
       </style>
-      <div class="sail-lane" aria-hidden="true"><i class="fa-solid fa-ship sail-ship"></i><div class="sail-wave"></div><div class="sail-wave w2"></div></div>
+      <div class="sail-lane" aria-hidden="true"><svg class="sail-ship" viewBox="0 0 120 52" width="84" height="36" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g transform="translate(120 0) scale(-1 1)"><path d="M0 30h116l-8 16H24z"/><rect x="10" y="20" width="14" height="9" opacity=".95"/><rect x="26" y="20" width="14" height="9" opacity=".7"/><rect x="42" y="20" width="14" height="9" opacity=".95"/><rect x="18" y="11" width="14" height="8" opacity=".7"/><rect x="34" y="11" width="14" height="8" opacity=".95"/><rect x="74" y="12" width="20" height="17"/><rect x="80" y="4" width="10" height="8"/><rect x="84" y="0" width="2" height="5"/><rect x="58" y="20" width="14" height="9" opacity=".7"/></g></svg><div class="sail-wave"></div><div class="sail-wave w2"></div></div>
       <div class="hero-ocean p-6 space-y-3 shadow-xl">
         <h3 class="text-xl font-black text-white" style="color:#ffffff !important;">五個判讀重點</h3>
         <ol class="space-y-2 text-sm text-slate-200 list-decimal pl-5">
