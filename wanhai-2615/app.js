@@ -25,6 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
   drawBars('bar-ocf', [['2022', 1351.3], ['2023', -44.4, '#c0392b'], ['2024', 692.9], ['2025', 399.4], ['2026 前三季', 527.9]], 1400, ' 億', '#7c3aed');
   drawBars('bar-gm-wh', [['2022', 49.2], ['2023', -1.5, '#c0392b'], ['2024', 34.9], ['2025', 28.2], ['2026 前三季', 36.1]], 50, '%', '#7c3aed');
   drawBars('bar-q', [['2026 Q1', 22.8], ['2026 Q2', 30.4], ['2026 Q3', 47.6]], 50, '%', '#7c3aed');
+  const whRev = document.getElementById('whRevenueChart');
+  if (whRev && window.Chart) {
+    new Chart(whRev, { type: 'doughnut',
+      data: { labels: ['美國、南美 42.9%', '中東／印度／紅海／東地中海 30.2%', '亞洲 26.9%'], datasets: [{ data: [584.2, 411.3, 366.0], backgroundColor: ['#7c3aed', '#10b981', '#f59e0b'], borderColor: '#ffffff', borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#334155', font: { size: 10 } } }, tooltip: { callbacks: { label: c => `${c.label.split(' ')[0]}：${c.parsed} 億元` } } } } });
+  }
   drawBars('bar-peers', [['萬海 (2615)', 27.0, '#7c3aed'], ['長榮 (2603)', 19.5, '#1f9d55'], ['陽明 (2609)', 12.9, '#d64933']], 30, '%', '#4e6e81');
   drawBars('bar-stress', [['現況（近四季）', 496, '#4e6e81'], ['營收 −20%，毛利率不變', 382, '#a86b00'], ['… 毛利率回 2025', 307, '#a86b00'], ['… 毛利率回 2023', -95, '#c0392b'], ['2023 年實績', -63, '#c0392b']], 500, ' 億', '#4e6e81');
 
