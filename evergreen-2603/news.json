@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 15:20",
+ "updated": "2026-12-17 02:16",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -37,25 +37,9 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "長榮海運11月營收507億 明年新船交付高峰",
-   "source": "Yahoo新聞",
-   "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQeDJvR25QQWZoMDE0MXpzWkRRa1hrRHk1a3c0UnRzcmdFOTFDVER3Ykx1eG5QaWZoQ3N4RUpWVkttbzlTWlI4NTFleGo0OXYxSzNqVng3MENMSmxsWlVmVzhJZDFTa2tmQzJ0WllfbnlqYTBnZlRUS1huV0RZeERvSE52dlRfb09GdVVPWlZwM2tFeGJSR1FFTmkxdTd3aTQzUVdVelRDSHctbHJTTzUxU0llN1ZFTF9kU3ZDNm10Q0VOMlRRUkxQRmZPWWppOG9ndHdXSzh3QWtzLVB3eFVNTm4xOGM0cTJuSktXWTk3Qjc2MUNjUk5UbFZ3bEdTYksySi1IRHVwdWI5aTJxYWJieWFab1A3My1vRFBV?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
    "title": "長榮海運11月營收跳高 大增83%達507億元 明年進入新船交付高峰",
    "source": "經濟日報",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZc2gyYmFYZFlKZVFDVVNsR2FRWVRIWE1IZEVCY0VmNzFvQnVaRVF6eEdFWWZ1MlB4VkFkUlRGVVFLd293dE9paTdFWHlReGpGYVFqZGwzMmRrZ9IBX0FVX3lxTE9nd2VQX3JQMzdocnJmUEFUZEpkYWZKWllCTi1GSDBsWWhPU0k2aGNaR0E5VUMwVER1ajZPQWpFSVJNS1podVAyMWJVdGVWd3NwOVo5eTZSQ1dfT0lxOXBj?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
-   "title": "長榮海運Q4營收有望扭轉近年同期季減格局股價逆勢上漲- 產業",
-   "source": "工商時報",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1EQm5FRTZlaEdNZHBTakRYU05yN2cyZDlFOEh5OWJaRmNkQjlsQjQtSEt2aGhJbmQyaWhQOGFuSUJuLWxZVFRSTXE3eGx0R1ljbGFaRmt3c0Y4Q2otUVJj?oc=5",
    "sent": "正面"
   },
   {
@@ -69,9 +53,25 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
+   "title": "《航運股》長榮海運Q4營收有望扭轉近年同期季減格局 股價逆勢上漲",
+   "source": "富聯網",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZF9wal9oN1JoYXVhdU9rMGhuOTZxd1FfVXp0a01MQ1Z1UHRfZXVwb1FuOGpSRUhBaktNdFRKV09yYlZNQTgwWVhUQlp6SV9MYUtPZzFIVkRvUUZCRHhOcHpONFZGbmpTN0FrRUd1WXVMSVFOTExld3FpMzBoQkpnTEE3RUN0OU9J?oc=5",
+   "sent": "正面"
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "12/09",
    "title": "長榮海運十一月份營收507.25億元 增幅83.57%",
    "source": "中華新聞雲／中華日報",
    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5BcEhQeE8wS1I5LWV1LUZaWGRaNDBKbkw2LXc3LTRyekk4bldEb280a2NYTjFiZXZmSWVNNnNWVzNQaE85bDhSeXRZTl84Z05VZ3c?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-08",
+   "date": "12/08",
+   "title": "長榮海運11月營收507億 明年新船交付高峰",
+   "source": "Yahoo新聞",
+   "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQeDJvR25QQWZoMDE0MXpzWkRRa1hrRHk1a3c0UnRzcmdFOTFDVER3Ykx1eG5QaWZoQ3N4RUpWVkttbzlTWlI4NTFleGo0OXYxSzNqVng3MENMSmxsWlVmVzhJZDFTa2tmQzJ0WllfbnlqYTBnZlRUS1huV0RZeERvSE52dlRfb09GdVVPWlZwM2tFeGJSR1FFTmkxdTd3aTQzUVdVelRDSHctbHJTTzUxU0llN1ZFTF9kU3ZDNm10Q0VOMlRRUkxQRmZPWWppOG9ndHdXSzh3QWtzLVB3eFVNTm4xOGM0cTJuSktXWTk3Qjc2MUNjUk5UbFZ3bEdTYksySi1IRHVwdWI5aTJxYWJieWFab1A3My1vRFBV?oc=5",
    "sent": "中性"
   },
   {

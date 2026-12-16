@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 15:20",
+ "updated": "2026-12-17 02:16",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -13,10 +13,42 @@
   {
    "iso": "2026-12-16",
    "date": "12/16",
+   "title": "萬海航運全新 CI8 航線啟動",
+   "source": "Yahoo新聞",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSk9aTzFWaFg5MDFDSEtPSXRZMmtFNGQxbUJ0SEZndXQxNEJDY0ROc3lPUll2a1ZqUjRWdVZVVHN1Y1NoSFdxenFOb3JNTFFuWGZmZ1J0RmJRSURDQXBKM3E0YmJmX2IwRUxGcXRFMjN3S1IzWl9RV3A1MVVJdkZhaUd6amI3Vlp0NnVLRmloTVhsTDUwb1ZxRkdCSWc3T213WTdwS19ESFFJejFxU1MyVzg1N0N1UUJnb0xOUVFRazN4MVhQSFVVdHFUblhFY1lBeGc?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "12/16",
    "title": "油價跌至4個月新低！航運股綠海一片 萬海重挫逾6%",
    "source": "三立新聞",
    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9SV2p3Z1lmQzM0bldqU0U1SkVwSEVpWkJNdjhLVmNPY2xheE4tT1JQVmxiU2FlRzJjQXUyei1kLVZLLUpRRGRyV2hzdw?oc=5",
    "sent": "負面"
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "12/16",
+   "title": "深化印度市場布局！萬海航運CI8新航線啟動 蒙德拉港盛大舉辦首航慶祝",
+   "source": "Yahoo新聞",
+   "url": "https://news.google.com/rss/articles/CBMitgNBVV95cUxQcnpvZ2R6eTgxZGhCRFExTmV3aV9tZVZiRFNZRTBQUGdyNVQtbmNOUnAxVzREOVFKX2ROT1FwdDFYUnEzbVpoWE5zcUF5YUZfU0ttRVVyVG56Y1pHdldqNWxhVFdMMEIwN1FuZGt4bm9McTlXN3RzTGhadU4zZUk3XzIxS1dJSlVma2xUQWp1Yi1Yc2NwYVlMZkgyWDdreFhHeUF5dnBSM1poWldjalVwaUZCazk0Q29XSS1XWjZEWkJibTRNYlBPOWJ0a2E3RFRvcFhseVNMUm1yNjZNbk96dTM1aTFfSTIwT1l6QnU0NGN0dEcxblVTTmduaTdZNlgtWEVNQjhLSUpuZjJxc0FYUi05cnloUEtraVpsTFRUNEtYYzlpbDU4VlRXM0ZjNGRVZG5pV2xBQnRFcHNaZG1MNTRZTmRFb29waFJydGh1SGhQT19JUlN1Y0lYNmRpcTFfOHBJRmxQZW9ZeEJ1Y3RBUm1uSTJ2bnVJV2N4T09JQ1pRdzVPeFVwdnozeHBRSXFIY29iTTVKWmFUZmMtWE82QU1UMWpRaWZNbmpqWHA5MURZb0NBckE?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "12/16",
+   "title": "遠東－印度線密集度躍航商之最！萬海今啟動印度CI8新航線- 產業",
+   "source": "工商時報",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9HWjFlR1JJZXdKSGlIRkxxejAyZGROaTlUV1hGNzJkc2lBOFAtb2x3dHFQZDBTbnpyQ25xNFdreVdRaUJBS2NWT2JKODBxc3JBM2drZWh5Q1NXa1AyYTln?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "12/16",
+   "title": "萬海第12條印度航線開航　在蒙德拉港盛大舉辦CI8航線開航典禮",
+   "source": "ETtoday財經雲",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE95OVZ6a1ktUzJIWGlEalBSTmZ4ZG1OaWx4MjR4YkgwQU5XaHFFTW9XZ2xmQ0FldHd4RGlBd25ZNlVQSVVadXJQaFZHTVlaR2Zx0gFQQVVfeXFMT3k5VnprWS1TMkhYaURqUFJOZnhkbU5pbHgyNHhiSDBBTldocUVNb1dnbGZDQWV0d3hEaUF3blk2VVBJVVp1clBoVkdNWVpHZnE?oc=5",
+   "sent": "中性"
   },
   {
    "iso": "2026-12-14",
@@ -69,6 +101,14 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
+   "title": "萬海航運深耕印度物流市場 海鐵聯運再添新動能",
+   "source": "中華新聞雲／中華日報",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBReGVydFNDQ3NNZTB4eUVZdmhYSTNMY0sxWGgwbWxqUmFDRFhKU05rMFRiUFU3Z3YzbTN6bzhwZjlWZGdwdGdpbkd2Yldvakl1cFE?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "12/09",
    "title": "萬海營收／11月231億元、年增 113.09%",
    "source": "經濟日報",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1UZXh6Q1p5SlpTRWZUTXMxWWRtOHY1NDJ2ZHpINkhOTVNNenlrd1FHU1pPbVhTeXBINkhpNndoVzFITmpoUko0REVaWUkxQlNYNTZGYnFUVEtKZ9IBX0FVX3lxTE5odnZraEhMYldsdTk3WV94cjY0MWlzS1pKalhYVEsyclYxYzdTVnhJeTR2MGJXZ1cxaHM3ZVZzWXNCVGxFNHVTNWdNeVdYUmdzZVBCT1NNWFlsQXZMaFV3?oc=5",
@@ -85,14 +125,6 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "萬海航運深耕印度物流市場 海鐵聯運再添新動能",
-   "source": "中華新聞雲／中華日報",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBReGVydFNDQ3NNZTB4eUVZdmhYSTNMY0sxWGgwbWxqUmFDRFhKU05rMFRiUFU3Z3YzbTN6bzhwZjlWZGdwdGdpbkd2Yldvakl1cFE?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
    "title": "【即時新聞】萬海11月營收達231億元翻倍成長，高雄港新碼頭投入營運助攻！",
    "source": "CMoney投資網誌",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTFhmX3hDS2JBSmdDVE9iY2dyN0NWMzlFZTY4djQ1MG1xUkpwMW5rZ2JVLW5uWGJ6bTNBQWFjTGlUWUxmRll1alFVdDI4Wi12Q0gtRklnMHVGMXpuQUFnNVh5amdoMGxFdXgtMlBqTDJqbDBucTd6bWh4WGhDRlNjYThzSHpoeHV3SlhtejVXakQ?oc=5",
@@ -101,17 +133,25 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "營收速報 - 萬海(2615)11月營收231.32億元年增率高達113.09％",
-   "source": "TradingView",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBfOVZ4Z0czSWRZd2RKX25Wcmx4cW1NUmpaQ2FWRGFwRnZGZWY2QkZpcnlPMnJ4M2RfR2o0cHQ5TmphYmFka1VaWFUwNW94cXdfaWlrR0hGd0ZWMldjT3ozS3g0SEs?oc=5",
+   "title": "《業績-航運》萬海11月營收為231.32億元，年增113.09%",
+   "source": "富聯網",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNkR5Z1pjVzQwSlZlODk2WTRaalJoQWF2ZG1jWXdGcU04R2dRLVdRNF9mUWloSzZNS2NfenA5Q1J4dmlnZjZ2NG1tNW5hTlJyT2RpcVhaRWFIUmxsd2JTdlRVOVdnTXozcVNUanVpWlFEMGlBXzFDSnRFLWx4VHhhMDZpU1NYVXMz?oc=5",
    "sent": "正面"
   },
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "《業績-航運》萬海11月營收為231.32億元，年增113.09%",
+   "title": "營收速報 - 萬海(2615)11月營收231.32億元年增率高達113.09％",
+   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5wVTZyZHdoWGRzVnByNEcyV3lWdHBtcHY2endoVXR5dUR1ckFFUTB2cHlQeE1HODJyX0RGc1QwTnBvLXhGYTJkcTA3a2JDYXFXOUU1Y0Y1bzNIZmoyNTZhbXlBZk4?oc=5",
+   "sent": "正面"
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "12/09",
+   "title": "營收：萬海(2615)11月營收231億3158萬元，月增率-1.32%，年增率113.09%",
    "source": "富聯網",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNkR5Z1pjVzQwSlZlODk2WTRaalJoQWF2ZG1jWXdGcU04R2dRLVdRNF9mUWloSzZNS2NfenA5Q1J4dmlnZjZ2NG1tNW5hTlJyT2RpcVhaRWFIUmxsd2JTdlRVOVdnTXozcVNUanVpWlFEMGlBXzFDSnRFLWx4VHhhMDZpU1NYVXMz?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTlcxMTVQMXA5eW94RF95X3lYTW1vcDZDdmlYeVFiS19MZHFoSGhpU3k3UHBrMWg4aldkWTlRdWRwY1doamZHYk9LdUpaRlVmTXZJbml4c0Ftd0VUYjhDX3pUTUI4clBIRHVMQnBhMGJZSnE5OWpndGtYUnNNNzkta1dvNHA2TEFG?oc=5",
    "sent": "正面"
   },
   {
@@ -131,14 +171,6 @@
    "sent": "中性"
   },
   {
-   "iso": "2026-12-08",
-   "date": "12/08",
-   "title": "萬海攜手印度物流業推大米專列　拓展海鐵聯運服務網路",
-   "source": "ETtoday財經雲",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE15eHF2dUtiXzd1YzZCdmJPbU5yM3JkRzd4NGRDb1Fpb2pibG1lTkZISHZEV3JjemowSkdHMGpGbl9BM1BvNFlSSFZFQzVERGhRN0HSAVBBVV95cUxNNUpwclVOdGl0M3JWRmd2X1Q0cElCUzRSTVpWTDNqRXBKMlI2TUlQSzFGVGY5dnA0dDZGYWQ2aVk2UlVQUnNGU3F4UjQ0aVRzQQ?oc=5",
-   "sent": "中性"
-  },
-  {
    "iso": "2026-12-06",
    "date": "12/06",
    "title": "斥資約150億元打造新碼頭！萬海貨櫃作業能力翻倍、未來迎42艘新船 三大法人卻大賣逾2萬張",
@@ -152,22 +184,6 @@
    "title": "貨櫃三雄前3季海賺逾1376億！非主管員工領多少？長榮、萬海、陽明最新年薪一次看",
    "source": "經理人",
    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1EN2hIWnhRaTczZnFvaTNVWmxrNUdVRWFOWXAyVzAtTlBxMGRGbkhZX010REN3ZFFuQUhtN05HVVNYbnlLNzVwUWgwdjl3YnA4Wi1SVGtTMnI5Y2xaRHFEbg?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-02",
-   "date": "12/02",
-   "title": "斥資150億 萬海高雄79-81號碼頭全面啟動",
-   "source": "航貿週刊",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9FMlpROW5uZkJGNzRFTmxtNkxDa0ZlQUdja0JQeHpyaU1jNFlaUjBqU0t0TGg1R0NhZGxuN2lydTROS2NNQy0xQ2dDRGpQTFZHWEI1dQ?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-02",
-   "date": "12/02",
-   "title": "【12:41 即時新聞】萬海(2615)小幅走強，資金持續聚焦貨櫃航運族群",
-   "source": "CMoney投資網誌",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcS1yUU9pSkJEc1loSkxlclozZFN1b2hZNFRCQXlfOGJQMTBXYUZzR0FXUFF6dXlOOFRLdFFIdl9xY3N3Yl9NR1VWdHczNjRuM1ludFUyalJKZldBTXFpMk5sdGgtaVVPbmRwWjU0Y0NHOG81QTdCdkxheUJtSnhNMldmdW55Z29QZndWVl9R?oc=5",
    "sent": "中性"
   }
  ]
