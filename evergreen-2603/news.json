@@ -1,7 +1,15 @@
 {
- "updated": "2026-12-16 00:54",
+ "updated": "2026-12-16 15:20",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
+  {
+   "iso": "2026-12-15",
+   "date": "12/15",
+   "title": "長榮海運、鋼鐵連爆內線交易疑雲金管會回應了| 金融",
+   "source": "太報 TaiSounds",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5KSUoweDRmWmtiY3IwNmpvVmVONTlIZ0JISGt3UVVjaEkyTjhVbXpvN0RWTEhfT2dUMGFQbHpoOWg4RlNSQVJPOFY3YklWZWM4cWo5RFFiRHNsS0dF?oc=5",
+   "sent": "負面"
+  },
   {
    "iso": "2026-12-15",
    "date": "12/15",
@@ -16,14 +24,6 @@
    "title": "張國華疑涉長榮海運、鋼鐵內線交易 金管會今天這樣說",
    "source": "知新聞",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9nbVQwc3lUUmN6djVERUMzTW9xRWotd2d3aWRIZkVnR292Q1I0dTdEclBBS0JFTDB5UHZpRWI3SU5YZjRKSWFJVVdjYno3YW1VWDZKelR3NWdKMXEzRm9sLVl6dms2TU5maTZkenlOUQ?oc=5",
-   "sent": "負面"
-  },
-  {
-   "iso": "2026-12-15",
-   "date": "12/15",
-   "title": "長榮海運、鋼鐵連爆內線交易疑雲金管會回應了| 金融",
-   "source": "太報 TaiSounds",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5KSUoweDRmWmtiY3IwNmpvVmVONTlIZ0JISGt3UVVjaEkyTjhVbXpvN0RWTEhfT2dUMGFQbHpoOWg4RlNSQVJPOFY3YklWZWM4cWo5RFFiRHNsS0dF?oc=5",
    "sent": "負面"
   },
   {

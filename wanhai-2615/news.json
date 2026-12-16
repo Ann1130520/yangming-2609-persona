@@ -1,7 +1,23 @@
 {
- "updated": "2026-12-16 00:54",
+ "updated": "2026-12-16 15:20",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
+  {
+   "iso": "2026-12-16",
+   "date": "12/16",
+   "title": "【即時新聞】萬海(2615)跌逾6%引爆賣壓，這「3檔航運概念股」大戶籌碼急撤！",
+   "source": "CMoney投資網誌",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNnZHcXVSdW9EZWZLSnNWOVNHeTZ2S3loakxSY2pLclhVWmc0WXdfLURLRWVQRHRFZGFNN2gzVVRpRmVyRmhJLTdUVEFvd2xmMFVLRGwwR3FRVnlXUHlraGhOMjcwMXlLTEpHbW0zeTZXX28zNjZlSW5KbVFmT0FoNTh1eWI2aDhlS1QzMkcyNnc?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-16",
+   "date": "12/16",
+   "title": "油價跌至4個月新低！航運股綠海一片 萬海重挫逾6%",
+   "source": "三立新聞",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9SV2p3Z1lmQzM0bldqU0U1SkVwSEVpWkJNdjhLVmNPY2xheE4tT1JQVmxiU2FlRzJjQXUyei1kLVZLLUpRRGRyV2hzdw?oc=5",
+   "sent": "負面"
+  },
   {
    "iso": "2026-12-14",
    "date": "12/14",
@@ -22,9 +38,17 @@
    "iso": "2026-12-10",
    "date": "12/10",
    "title": "萬海11月營收強彈113%、陽明勁揚66% 顯示訂艙需求穩健",
-   "source": "UDN",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE83ajhTVkZZVU5RRmRBZ1RPQmFTRkRSMEZiUHJmSHY4dUowVVVZR0F3Mzg3X0F6QW9CMGo3R2hYcndjLU1ZV2g5RTBIS2pUallI0gFWQVVfeXFMTzZ2cTFWNXFnbTR5elNHRkdrbzMxV3J4VURycjliaUUzb04wSjNvUzhVbldRMFU1MldBbUlXYV9lWkZ1TVdkZk95RDZlNW04UXRiOTBucUE?oc=5",
+   "source": "經濟日報",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfV1ZoRzliU3hNZUJ2d1RRYmNGeVZBelVFNVk2RWUxczRaTGtYbUtqbTFkRzliVF9RaGN2cWNCMGlCTkRsX0o1d091MUdwSk1zR1k0LU95dXlqYTjSAWBBVV95cUxNOWIwejBRZ19XOV9kcmV4cnlIRlR5WjFPWmFvTk5rWE9ZWko3OUJDUGZpWl9kTkU1dnZuVDB6bWNLNUFZcjFvN1NwZGY2eGZnRGtLaHJiMzZEVEJkOU1tbnY?oc=5",
    "sent": "中性"
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "12/09",
+   "title": "萬海11月營收年增1.13倍、全年挑戰第三高砸150億投資碼頭- 產業",
+   "source": "工商時報",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5DRWV3X082TDZSeThXOGhqTmtuenZ4VzZpci1ub3VRT0U5UzJadDJEYUJndFcyX2NONzRDX0hPa2VXYlZXSmVWUWJIY3JUSnVwWkxSQ3l5N3lFdHVZTGZN?oc=5",
+   "sent": "正面"
   },
   {
    "iso": "2026-12-09",
@@ -77,14 +101,6 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "萬海11月營收年增1.13倍、全年挑戰第三高砸150億投資碼頭- 產業",
-   "source": "工商時報",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5DRWV3X082TDZSeThXOGhqTmtuenZ4VzZpci1ub3VRT0U5UzJadDJEYUJndFcyX2NONzRDX0hPa2VXYlZXSmVWUWJIY3JUSnVwWkxSQ3l5N3lFdHVZTGZN?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
    "title": "營收速報 - 萬海(2615)11月營收231.32億元年增率高達113.09％",
    "source": "TradingView",
    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBfOVZ4Z0czSWRZd2RKX25Wcmx4cW1NUmpaQ2FWRGFwRnZGZWY2QkZpcnlPMnJ4M2RfR2o0cHQ5TmphYmFka1VaWFUwNW94cXdfaWlrR0hGd0ZWMldjT3ozS3g0SEs?oc=5",
@@ -101,9 +117,9 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "營收：萬海(2615)11月營收231億3158萬元，月增率-1.32%，年增率113.09%",
-   "source": "富聯網",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdGVONHlSMmZBcF96Ump2Z1lTYXlYbzNNcVM5T2FsYXM0MlhWTlluNzVJRWlLZXIyblhXcnlrY3BWOTl0VlJmbXJ2Q3J1QkVyNDFqYVpyMXQwM2ZqbXBxcEgyRjNEOTdNMXY1QVZIcDJPdEkxYkFVcmdIVzR2OG5NQlp4cWI3UjFu?oc=5",
+   "title": "萬海11月營收231.32億元年增113.09% 1—11月達1827.29億元",
+   "source": "鉅亨網",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9ycy00SHh2cVBIQnU5QUY2QUc0TWI2bUpNekJvYXhOckhJZUZvM2U4ZkZ0aDFLRlByWXpKSzRHcTJrcTk4TjVFeXc3N3lGYTQ?oc=5",
    "sent": "正面"
   },
   {
@@ -136,14 +152,6 @@
    "title": "貨櫃三雄前3季海賺逾1376億！非主管員工領多少？長榮、萬海、陽明最新年薪一次看",
    "source": "經理人",
    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1EN2hIWnhRaTczZnFvaTNVWmxrNUdVRWFOWXAyVzAtTlBxMGRGbkhZX010REN3ZFFuQUhtN05HVVNYbnlLNzVwUWgwdjl3YnA4Wi1SVGtTMnI5Y2xaRHFEbg?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-02",
-   "date": "12/02",
-   "title": "不只買船還要搶碼頭 萬海150億投資背後盤算",
-   "source": "民報",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBfcVJndGp2TVJxN0haLWJ4VVRiX1lXNTlGQmMwVHBmRUR0TEhZa0xSSXJMQlVoRGxwYldXN2tabmgzZ2htcjNqa1BlcFhMOW5PbHV5dllpMTVGN05jNVY4NV9KYlg?oc=5",
    "sent": "中性"
   },
   {
