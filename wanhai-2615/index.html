@@ -401,6 +401,7 @@
 
     <!-- TAB 3 -->
     <section id="tab-moat" class="tab-panel hidden space-y-6 text-xs">
+      <div id="shipcomp-card" style="background:rgba(255,255,255,.78);border:1px solid #bae6fd;border-radius:16px;padding:16px"></div>
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="border-b border-slate-800 pb-3">
           <h3 class="text-base font-black text-white flex items-center gap-2">⑤ 近年毛利率高於同業，但起伏最大 <span id="badge-p5" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold">中偏弱</span></h3>
@@ -659,6 +660,12 @@
 <script>
 (function(){var run=function(){if(window.ShipVol)ShipVol.render("ship10y-card","2615")};
 run();document.querySelectorAll('.nav-tab[data-tab="health"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(run,60)})});
+window.addEventListener("load",run);})();
+</script>
+<script src="shipcomp.js?v=20261216"></script>
+<script>
+(function(){var run=function(){if(window.ShipComp)ShipComp.render("shipcomp-card","2615")};
+run();document.querySelectorAll('.nav-tab[data-tab="moat"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(run,60)})});
 window.addEventListener("load",run);})();
 </script>
 </body>

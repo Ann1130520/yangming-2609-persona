@@ -469,6 +469,7 @@
 
     <!-- TAB 3: 護城河與同業比較 -->
     <section id="tab-moat" class="tab-panel hidden space-y-6 text-xs">
+      <div id="shipcomp-card" style="background:rgba(255,255,255,.78);border:1px solid #bae6fd;border-radius:16px;padding:16px"></div>
       <!-- ⑤ 護城河 -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -756,6 +757,12 @@
 <script>
 (function(){var run=function(){if(window.ShipVol)ShipVol.render("ship10y-card","2609")};
 run();document.querySelectorAll('.nav-tab[data-tab="health"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(run,60)})});
+window.addEventListener("load",run);})();
+</script>
+<script src="shipcomp.js?v=20261216"></script>
+<script>
+(function(){var run=function(){if(window.ShipComp)ShipComp.render("shipcomp-card","2609")};
+run();document.querySelectorAll('.nav-tab[data-tab="moat"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(run,60)})});
 window.addEventListener("load",run);})();
 </script>
 </body>
