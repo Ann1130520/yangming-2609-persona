@@ -258,10 +258,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <h3 class="text-sm font-black text-white border-b border-slate-800 pb-2">進場三道門 & 出場三條紅線（依目前風險屬性調整）</h3>
         <p class="text-emerald-400 font-bold">${gatesMap[type].inGate}</p>
         <p class="text-rose-400 font-bold">${gatesMap[type].outGate}</p>
-        <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 space-y-1">
-          <p class="text-amber-300 font-bold">⚠️ AI 使用三戒：</p>
-          <p class="text-slate-300">一戒「問明牌」（只問明天會不會漲）；二戒「不查證」（未核對財報原始數字）；三戒「讓 AI 決定」（盈虧自負，AI 僅負責整理與壓力測試）。</p>
-        </div>
         <div class="p-3.5 rounded-xl border border-dashed border-teal-600/50 bg-teal-500/5 text-xs space-y-1">
           <h4 class="font-bold text-cyan-400">本題依據（依目前風險屬性顯示）</h4>
           <p class="text-slate-400"><b class="text-white">數據：</b>HiStock 近四年淨值比分位數（P25=56元、中位=63.4元、P75=71.3元、最低=46.6元）與 2026Q3 財報。</p>
