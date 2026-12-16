@@ -340,11 +340,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!q || !q['6']) return;
       const price = parseFloat(q['6']);
       latestPrice = price;
-      const prev = parseFloat(q['21'] || price);
-      const chg = prev ? (((price - prev) / prev) * 100).toFixed(2) : '0.00';
-      const up = price >= prev;
+      // cnyes 欄位：11＝漲跌（元）、56＝漲跌幅（%）；舊版誤用不存在的 21 欄，導致永遠顯示 0.00%
+      const chgAbs = parseFloat(q['11']);
+      const prev = Number.isFinite(chgAbs) ? price - chgAbs : price;
+      const pctRaw = parseFloat(q['56']);
+      const chg = Number.isFinite(pctRaw) ? pctRaw.toFixed(2) : (prev ? (((price - prev) / prev) * 100).toFixed(2) : '0.00');
+      const dir = Math.abs(price - prev) < 1e-9 ? 0 : (price > prev ? 1 : -1);
+      const up = dir > 0;
+      const colorCls = dir > 0 ? 'text-rose-600' : (dir < 0 ? 'text-emerald-600' : 'text-slate-900');
       const pe = document.getElementById('ym-live-price'), te = document.getElementById('ym-live-time');
-      if (pe) { pe.className = `text-base font-black font-mono ${up ? 'text-rose-400' : 'text-emerald-400'}`; pe.innerHTML = `NT$ ${price.toFixed(1)} <span class="text-[11px] font-normal">(${up ? '+' : ''}${chg}%)</span>`; }
+      if (pe) { pe.className = `text-base font-black font-mono ${colorCls}`; pe.innerHTML = `NT$ ${price.toFixed(1)} <span class="text-[11px] font-normal">(${up ? '+' : ''}${chg}%)</span>`; }
       if (te) te.textContent = `(${new Date().toTimeString().slice(0, 5)} 連線)`;
       const hd = document.getElementById('hero-data-date');
       if (hd) { const n = new Date(); hd.textContent = `${n.getFullYear()}/${String(n.getMonth() + 1).padStart(2, '0')}/${String(n.getDate()).padStart(2, '0')} ${n.toTimeString().slice(0, 5)}`; }

@@ -390,15 +390,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const price = parseFloat(q['6']);
       latestPrice = price;
-      const prevClose = parseFloat(q['21'] || price);
-      const changePct = prevClose ? (((price - prevClose) / prevClose) * 100).toFixed(2) : '0.00';
-      const isUp = price >= prevClose;
-      const sign = isUp ? '+' : '';
+      // cnyes 欄位：11＝漲跌（元）、56＝漲跌幅（%）；舊版誤用不存在的 21 欄，導致永遠顯示 0.00%
+      const chgAbs = parseFloat(q['11']);
+      const prevClose = Number.isFinite(chgAbs) ? price - chgAbs : price;
+      const pctRaw = parseFloat(q['56']);
+      const changePct = Number.isFinite(pctRaw) ? pctRaw.toFixed(2) : (prevClose ? (((price - prevClose) / prevClose) * 100).toFixed(2) : '0.00');
+      const dir = Math.abs(price - prevClose) < 1e-9 ? 0 : (price > prevClose ? 1 : -1);
+      const sign = dir > 0 ? '+' : '';
+      const colorCls = dir > 0 ? 'text-rose-600' : (dir < 0 ? 'text-emerald-600' : 'text-slate-900');
 
       const priceEl = document.getElementById('ym-live-price');
       const timeEl = document.getElementById('ym-live-time');
       if (priceEl) {
-        priceEl.className = `text-base font-black font-mono ${isUp ? 'text-rose-400' : 'text-emerald-400'}`;
+        priceEl.className = `text-base font-black font-mono ${colorCls}`;
         priceEl.innerHTML = `NT$ ${price.toFixed(1)} <span class="text-[11px] font-normal">(${sign}${changePct}%)</span>`;
       }
       if (timeEl) {
@@ -417,6 +421,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.ym-inline-price').forEach(el => {
         el.textContent = price.toFixed(1);
       });
+      document.querySelectorAll('.pe-now').forEach(el => { el.textContent = (price / 8.03).toFixed(1); });
       renderPersona(currentPersona);
       updateJudge();
     } catch (e) {
