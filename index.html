@@ -623,15 +623,15 @@
         </div>
         <div id="patrol-box" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-            <h3 class="text-sm font-black text-white">⑨⑩ 本週無動作，本季通過</h3>
-            <span class="pill-ok px-2.5 py-0.5 rounded-full text-[10px] font-bold">通過，留意 Q4</span>
+            <h3 id="patrol-title" class="text-sm font-black text-white">⑨⑩ 本週無動作，本季通過</h3>
+            <span id="patrol-badge" class="pill-ok px-2.5 py-0.5 rounded-full text-[10px] font-bold">通過，留意 Q4</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead><tr class="bg-slate-950 text-slate-400 border-b border-slate-800"><th class="py-1.5 px-2">規則 / 項目</th><th class="py-1.5 px-2">觸發價 / Q1→Q3</th><th class="py-1.5 px-2">判定</th></tr></thead>
               <tbody class="divide-y divide-slate-800/80 font-mono text-[11px]">
-                <tr><td class="py-1.5 px-2 font-sans font-bold">進場第一批</td><td class="py-1.5 px-2">≤ P25 0.565 倍 (約 56 元)</td><td class="py-1.5 px-2 font-sans">否 (高 1 元)</td></tr>
-                <tr><td class="py-1.5 px-2 font-sans font-bold">減碼</td><td class="py-1.5 px-2">≥ 71 元減碼</td><td class="py-1.5 px-2 font-sans">否</td></tr>
+                <tr id="patrol-entry"><td class="py-1.5 px-2 font-sans font-bold">進場第一批</td><td class="py-1.5 px-2">≤ P25 0.565 倍 (約 56 元)</td><td class="py-1.5 px-2 font-sans" id="patrol-entry-v">否 (高 1 元)</td></tr>
+                <tr><td class="py-1.5 px-2 font-sans font-bold">減碼</td><td class="py-1.5 px-2">≥ 71 元減碼</td><td class="py-1.5 px-2 font-sans" id="patrol-trim-v">否</td></tr>
                 <tr><td class="py-1.5 px-2 font-sans font-bold">2026Q3 毛利率</td><td class="py-1.5 px-2">7.3% → 17.5% → 37.2%</td><td class="py-1.5 px-2"><span class="pill-ok px-2 py-0.5 rounded-full text-[10px]">通過</span></td></tr>
                 <tr><td class="py-1.5 px-2 font-sans font-bold">2026Q3 營業利益率</td><td class="py-1.5 px-2">1.9% → 12.4% → 32.9%</td><td class="py-1.5 px-2"><span class="pill-ok px-2 py-0.5 rounded-full text-[10px]">通過</span></td></tr>
                 <tr><td class="py-1.5 px-2 font-sans font-bold">2026Q3 自由現金流</td><td class="py-1.5 px-2">82.3 → 76.9 → 226.9 億</td><td class="py-1.5 px-2"><span class="pill-ok px-2 py-0.5 rounded-full text-[10px]">通過</span></td></tr>
@@ -727,7 +727,7 @@
     陽明海運 (2609.TW) AI 投資戰情室｜僅供研究參考，不構成任何投資買賣建議。
   </footer>
 
-  <script src="app.js?v=20261216_r23"></script>
+  <script src="app.js?v=20261216_r24"></script>
   <script src="hero.js?v=20261215_r11"></script>
 </body>
 </html>

@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
       verdictColor: 'text-emerald-400',
       targetRange: '63 元以下進場（中位數），71 元以上停利（P75）',
       position: '單一持股 ≤ 總資金 10%；停損 −20%',
-      summary: '著眼於市場偏悲觀的定價：陽明帳上現金與金融資產逾 2,260 億（淨現金每股約 46 元），現價等同市場只給本業約 11 元估值。且 2026Q3 單季 EPS 達 5.32 元，顯示旺季時獲利回升幅度大，但運價下跌時也會同樣快速縮水。',
+      summary: '著眼於市場偏悲觀的定價：陽明帳上現金與金融資產逾 2,260 億（淨現金每股約 46 元），現價等同市場只給本業約 {NC} 元估值。且 2026Q3 單季 EPS 達 5.32 元，顯示旺季時獲利回升幅度大，但運價下跌時也會同樣快速縮水。',
       actions: [
         '• <b>波段操作</b>：<b>63 元（0.64x PB）以下</b>分批承接，觸及 <b>71 元（P75）</b>以上分批獲利了結。'
       ]
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       balanced: [
         ['批判觀點（致命質疑）', 'text-rose-400', 'border-rose-500/30', '7 倍本益比建立在 Q3 高峰，2027 年新船供給增幅（約 9%）高於需求（6.3%），運價一跌 EPS 可能只剩 1 元多。'],
-        ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', '淨現金每股約 46 元，市場等於只給本業約 11 元估值，且負債比僅 27.2%，不會倒閉。'],
+        ['創意觀點（過度擔心）', 'text-emerald-400', 'border-emerald-500/30', '淨現金每股約 46 元，市場等於只給本業約 ' + Math.max(0, latestPrice - 46).toFixed(0) + ' 元估值（現價 ' + latestPrice.toFixed(1) + ' − 46），且負債比僅 27.2%，不會倒閉。'],
         ['溝通觀點（穩健型結論）', 'text-cyan-400', 'border-cyan-500/30', '「公司很有錢，但賺多賺少自己決定不了」— 不適合重壓，只適合按 56 元以下區間紀律分批。'],
         ['互動觀點（驗證節點）', 'text-purple-400', 'border-purple-500/30', '緊盯 2027 年 3–4 月歐美線長約談判結果，以及蘇伊士運河全面復航後的運價走勢。']
       ],
@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="lg:col-span-7 bg-slate-950/80 p-4 rounded-xl border border-slate-800 space-y-2.5">
           <h4 class="font-bold text-white text-xs">📊 專屬評估依據（綜合三版財報數據）</h4>
-          <p class="text-slate-300 leading-relaxed">${p.summary.replace('{PB}', (latestPrice / 99.05).toFixed(2))}</p>
+          <p class="text-slate-300 leading-relaxed">${p.summary.replace('{PB}', (latestPrice / 99.05).toFixed(2)).replace('{NC}', (latestPrice - 46).toFixed(0))}</p>
           <div class="pt-2 border-t border-slate-800/80 space-y-1 text-slate-300 leading-relaxed">
             ${p.actions.map(a => `<p>${a}</p>`).join('')}
           </div>
@@ -424,9 +424,22 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.pe-now').forEach(el => { el.textContent = (price / 8.03).toFixed(1); });
       renderPersona(currentPersona);
       updateJudge();
+      updatePatrol();
     } catch (e) {
       console.warn('Live quote fetch failed:', e);
     }
+  }
+  // 週巡檢表：隨即時現價連動
+  function updatePatrol() {
+    const ev = document.getElementById('patrol-entry-v'), tv = document.getElementById('patrol-trim-v');
+    if (!ev || !tv) return;
+    const hitE = latestPrice <= 56, hitT = latestPrice >= 71;
+    ev.textContent = hitE ? '是（已進入進場區）' : '否 (高 ' + (latestPrice - 56).toFixed(1) + ' 元)';
+    tv.textContent = hitT ? '是（已觸及）' : '否';
+    const t = document.getElementById('patrol-title'), b = document.getElementById('patrol-badge');
+    const msg = hitT ? '已觸及減碼線' : (hitE ? '可進場第一批' : '本週無動作');
+    if (t) t.textContent = '⑨⑩ ' + msg + '，本季通過';
+    if (b) { b.textContent = msg + '；本季體檢通過'; b.className = (hitT ? 'pill-warn' : 'pill-ok') + ' px-2.5 py-0.5 rounded-full text-[10px] font-bold'; }
   }
   // 頁籤 5：直接回答「現價該不該買」，依所選屬性與即時現價判定
   function renderBuyAnswer() {
