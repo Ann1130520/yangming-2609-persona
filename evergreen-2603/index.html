@@ -282,6 +282,7 @@
 
     <!-- TAB 2 -->
     <section id="tab-health" class="tab-panel hidden space-y-6">
+      <div id="ship10y-card" style="background:rgba(255,255,255,.78);border:1px solid #bae6fd;border-radius:16px;padding:16px"></div>
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4 text-xs">
         <div class="border-b border-slate-800 pb-3">
           <h3 class="text-base font-black text-white flex items-center gap-2">① 獲利跟著運價大起大落，但最差的一年仍賺錢 <span id="badge-p1" class="pill-warn px-2.5 py-0.5 rounded-full text-[11px] font-bold">不穩定</span></h3>
@@ -651,5 +652,11 @@
   </footer>
   <script src="app.js?v=eg4kx"></script>
   <script src="hero.js?v=eg2"></script>
+<script src="ship10y.js?v=20261216"></script>
+<script>
+(function(){var run=function(){if(window.ShipVol)ShipVol.render("ship10y-card","2603")};
+run();document.querySelectorAll('.nav-tab[data-tab="health"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(run,60)})});
+window.addEventListener("load",run);})();
+</script>
 </body>
 </html>
