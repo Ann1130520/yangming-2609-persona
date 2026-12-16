@@ -7,6 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
     tabs.forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
     panels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+    window.scrollTo(0, 0);
+  }));
+  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+    const t = document.querySelector(`.nav-tab[data-tab="${b.dataset.goto}"]`); if (t) t.click();
   }));
 
   function drawBars(id, rows, max, unit, defaultColor) {

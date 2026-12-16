@@ -40,7 +40,8 @@
       </div>
     </div>
     <nav class="max-w-7xl mx-auto px-4 flex items-center gap-1.5 overflow-x-auto pb-2.5 text-xs">
-      <button data-tab="persona" class="nav-tab active px-3 py-1.5 rounded-lg font-bold whitespace-nowrap">0. 投資屬性專屬建議</button>
+      <button data-tab="keypoints" class="nav-tab active px-3 py-1.5 rounded-lg font-bold whitespace-nowrap">★ 判讀重點</button>
+      <button data-tab="persona" class="nav-tab px-3 py-1.5 rounded-lg font-bold whitespace-nowrap">0. 投資屬性專屬建議</button>
       <button data-tab="overview" class="nav-tab px-3 py-1.5 rounded-lg font-bold whitespace-nowrap">1. 研究定位與公司摘要</button>
       <button data-tab="health" class="nav-tab px-3 py-1.5 rounded-lg font-bold whitespace-nowrap">2. 體質/現金/負債/五指標</button>
       <button data-tab="moat" class="nav-tab px-3 py-1.5 rounded-lg font-bold whitespace-nowrap">3. 護城河與同業比較</button>
@@ -53,7 +54,23 @@
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
     <!-- TAB 0 -->
-    <section id="tab-persona" class="tab-panel space-y-6">
+    <!-- 首頁：五個判讀重點 -->
+    <section id="tab-keypoints" class="tab-panel space-y-6">
+      <div class="text-center space-y-1 pt-2"><p class="text-xs font-bold text-slate-400 tracking-widest">進站先看這個</p><h2 class="text-2xl font-black" style="color:#0f2a3d">先看這五點，再往下看細節</h2></div>
+      <div class="hero-ocean p-6 space-y-3 shadow-xl">
+        <h3 class="text-xl font-black text-white" style="color:#ffffff !important;">五個判讀重點</h3>
+        <ol class="space-y-2 text-sm text-slate-200 list-decimal pl-5">
+          <li><b>循環股要倒過來看本益比：</b>EPS 87.07 → 16.70 → 64.87 → 31.68 元，本益比會跟著劇烈變動。改看股價淨值比與完整循環的平均 ROE。</li>
+          <li><b>財務安全不等於值得買：</b>體質比陽明厚、壓力測試不轉虧，但現價淨值比 <span class="ym-pb">0.88</span> 倍已高於自己歷史的 P75。</li>
+          <li><b>看懂業外：</b>2023 年稅前淨利 46% 來自業外；2025 年年報顯示利息收支淨額為正（約 35 億元，占稅前淨利 4.19%）。</li>
+          <li><b>不便宜要問為什麼：</b>淨值比只隱含約 <span class="ym-roe">5.6</span>% 的長期 ROE，近四季實際約 13%，代表市場把這波高獲利當成暫時的。</li>
+          <li><b>公司自己的展望最值得讀：</b>年報預估 2026 年運力成長 3.8%、需求 2.5%，並說有效運力仍受繞航與壅塞壓縮，「有助於供需失衡緩解」。</li>
+        </ol>
+      </div>
+      <div class="text-center"><button type="button" data-goto="persona" class="px-5 py-2 rounded-lg font-bold text-sm bg-slate-900 text-white border border-slate-700">下一步：看依投資屬性的建議 →</button></div>
+    </section>
+
+    <section id="tab-persona" class="tab-panel hidden space-y-6">
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
           <div>
@@ -550,16 +567,6 @@
         </div>
       </div>
 
-      <div class="hero-ocean p-6 space-y-3 shadow-xl">
-        <h3 class="text-xl font-black text-white" style="color:#ffffff !important;">五個判讀重點</h3>
-        <ol class="space-y-2 text-sm text-slate-200 list-decimal pl-5">
-          <li><b>循環股要倒過來看本益比：</b>EPS 87.07 → 16.70 → 64.87 → 31.68 元，本益比會跟著劇烈變動。改看股價淨值比與完整循環的平均 ROE。</li>
-          <li><b>財務安全不等於值得買：</b>體質比陽明厚、壓力測試不轉虧，但現價淨值比 <span class="ym-pb">0.88</span> 倍已高於自己歷史的 P75。</li>
-          <li><b>看懂業外：</b>2023 年稅前淨利 46% 來自業外；2025 年年報顯示利息收支淨額為正（約 35 億元，占稅前淨利 4.19%）。</li>
-          <li><b>不便宜要問為什麼：</b>淨值比只隱含約 <span class="ym-roe">5.6</span>% 的長期 ROE，近四季實際約 13%，代表市場把這波高獲利當成暫時的。</li>
-          <li><b>公司自己的展望最值得讀：</b>年報預估 2026 年運力成長 3.8%、需求 2.5%，並說有效運力仍受繞航與壅塞壓縮，「有助於供需失衡緩解」。</li>
-        </ol>
-      </div>
     </section>
 
     <!-- TAB 6 -->
@@ -621,7 +628,7 @@
   <footer class="max-w-7xl mx-auto px-4 py-6 border-t border-slate-800/80 text-center text-[11px] text-slate-500">
     長榮海運 (2603.TW) AI 投資戰情室｜僅供研究參考，不構成任何投資買賣建議。
   </footer>
-  <script src="app.js?v=eg4"></script>
+  <script src="app.js?v=eg4k"></script>
   <script src="hero.js?v=eg2"></script>
 </body>
 </html>
