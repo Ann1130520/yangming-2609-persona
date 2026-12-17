@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 08:32",
+ "updated": "2026-12-17 15:01",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -89,14 +89,6 @@
    "source": "中時新聞網",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wS1plRUVIcDMxZnBKYjZrZDd5a0JZSFJUOGJJTnpPUG9tbFdVY25za1gweTdjTDJSZG1oVkw0MnRPZDlrWDJHU3Y4VlJJUlpkMTlJVzdGQ2o5cjNrVmRyb1N1TkJSVnNfc3RhMjFn?oc=5",
    "sent": "中性"
-  },
-  {
-   "iso": "2026-12-08",
-   "date": "12/08",
-   "title": "【即時新聞】長榮(2603)獲利看旺估殖利率逾8%，巴拿馬運河降水醞釀運價調漲",
-   "source": "CMoney投資網誌",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOempad0JKbmgxRnlLQWY0eEhmdnBfWjdOVFh4aEpqSGJidXUxam53T05YX2NoRFB2aFQyYkdwTHFKZDdzeWE1WDJXaUUtX1hSUEVBblQzMjZ2eGFMbW5hT1JGUGlsWGVvaTNXUzRWbWNvdXpJbTlfS1JZYUNTRVFrRzZudU1SSjRyRk5CWDM0QWk?oc=5",
-   "sent": "正面"
   },
   {
    "iso": "2026-12-05",
