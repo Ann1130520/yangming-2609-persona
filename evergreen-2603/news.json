@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 10:41",
+ "updated": "2026-12-18 17:23",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -9,6 +9,14 @@
    "source": "墨新聞-MORE News",
    "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBOZVl6b3FuNmVVTnQwNzVVbnh4SXd6V0U2Zi1UdnZ1OUhKNkI1T1B0QXhsUmQ1WnRjbk1mQ0d1TkY4QQ?oc=5",
    "sent": "負面"
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "12/15",
+   "title": "長榮海運（2603）做什麼？跑全球貨櫃航線收運費，獲利隨運價大起大落",
+   "source": "口袋證券",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EZ05PZzFNbGxPTTIwUUhGME9YYVFEWTlDaEpObmFxNDdubkYtSVBObUZqUGM1WDBsUVlIZ2RlVHVyUjA0SUhRX1RVVW9vSF9xbHpUaG53?oc=5",
+   "sent": "中性"
   },
   {
    "iso": "2026-12-15",

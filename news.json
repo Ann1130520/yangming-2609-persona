@@ -1,7 +1,15 @@
 {
- "updated": "2026-12-18 10:41",
+ "updated": "2026-12-18 17:23",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
+  {
+   "iso": "2026-12-18",
+   "date": "12/18",
+   "title": "陽明:本公司董事會通過2027年捐贈財團法人陽明海運文化基金會新臺幣25,000,000元",
+   "source": "鉅亨網",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05VEF4WFE4VGpvUENZV0tIbHRGVHBqSFptTFZSSmdVeF92MnZzNnYxSGRyVnFQMHRxQ0FYQk9SMUZOLU55QXJSX0o1UGhmWWc?oc=5",
+   "sent": "中性"
+  },
   {
    "iso": "2026-12-16",
    "date": "12/16",
@@ -72,14 +80,6 @@
    "title": "個股：陽明(2609)11月營收211.7億元、月年雙增，前11月營收年增26.86%",
    "source": "富聯網",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZ1doci1wdFlhVXRWWXRuSUNIYnFiTjhvWUpITE42R2pVekJEXzNQY2R3Y0l1bm9Yb0lJX1c0cHF0Q2FRRzltVktsc0RfSERtTkpKZ2l0WHllVUc4RFM2MDJEaFRIYk1EVUNXQ21hOU9EWVdYYWRoREN4eld1emFGTF84bnAyOEFr?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-10",
-   "date": "12/10",
-   "title": "營收：陽明(2609)11月營收211億7029萬元，月增率0.59%，年增率66.51%",
-   "source": "富聯網",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSWtKNERQT1VwMjdBQi1rM3lkNDEzMVZ6R1RsRkpSbHFSRWM2dnpDckptU3UtLUFvaXlYcU1SWWNQclg3aVhSWllHR0lfaVE3bFhYT2RQOVFPOGpPOFZxZUo4TThUeWp1M21WV2cxSXZFV2U4RjR0LXg0QnczWVppbEhsVnhON19I?oc=5",
    "sent": "正面"
   },
   {
