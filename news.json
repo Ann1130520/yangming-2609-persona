@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-20 09:46",
+ "updated": "2026-12-20 15:52",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
+  {
+   "iso": "2026-12-20",
+   "date": "12/20",
+   "title": "陽明(2609) 個股概覽 | 個股 - 股市",
+   "source": "CMoney",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9PM0hGWlFLMzZjTU1mb1BPeUMxYWEzYlFnYWMwOWM4TEwzLTRYS2I0b2F2SkpsMDlHMlNDMFg2V0VQZVRUV3NialJ5R2o5SlJpZjZ3?oc=5",
+   "sent": "中性"
+  },
   {
    "iso": "2026-12-18",
    "date": "12/18",
    "title": "陽明:本公司董事會通過2027年捐贈財團法人陽明海運文化基金會新臺幣25,000,000元",
    "source": "鉅亨網",
    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05VEF4WFE4VGpvUENZV0tIbHRGVHBqSFptTFZSSmdVeF92MnZzNnYxSGRyVnFQMHRxQ0FYQk9SMUZOLU55QXJSX0o1UGhmWWc?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-16",
-   "date": "12/16",
-   "title": "陽明海運公布2027年東西向航線服務網絡以經蘇伊士運河航行為規劃基礎",
-   "source": "航貿週刊",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5aSHBKTVl1NzBlOWZuazJXSXg5a3pDcFVUMVRDZG9sZEhuY1hGbW9BM3hLMDdHT0hxeW96ODRHSWZ6WjZNWFJfcUQ4WmdMTHhFNTN2Yg?oc=5",
    "sent": "中性"
   },
   {
