@@ -1,15 +1,7 @@
 {
- "updated": "2026-12-21 06:14",
+ "updated": "2026-12-21 16:42",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
-  {
-   "iso": "2026-12-21",
-   "date": "12/21",
-   "title": "陽明(2609) 個股概覽 | 個股 - 股市",
-   "source": "CMoney",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9PM0hGWlFLMzZjTU1mb1BPeUMxYWEzYlFnYWMwOWM4TEwzLTRYS2I0b2F2SkpsMDlHMlNDMFg2V0VQZVRUV3NialJ5R2o5SlJpZjZ3?oc=5",
-   "sent": "中性"
-  },
   {
    "iso": "2026-12-18",
    "date": "12/18",
@@ -109,18 +101,18 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "「推廣視障按摩服務 陽明海運支持企業友善就業」",
-   "source": "基隆市政府",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0xOXVPaWNjVDdZRmRHS0lWeW9ycWFJa0g1VzJGa2hFSmVadHdxdjFTMURWdTJDSFpUbDdwMTczVkxCUmhNdHljM28zMWpHZjRWM0IwbkxTUkFsanhlS1p5VVRNMm4?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
    "title": "陽明海運11月營收211.7億元 較去年同期增66.51％",
    "source": "Yahoo新聞",
    "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNTFI4Umh5Z1cwc1RnS0MxN2JhbFBySXV2dlhBTTA2dFZCRlpMWVJMbmtxWHcxSGxBTnIzMjM1bU1Fc3VCY0JhSFZaUGdkSkJna1JPb2dHdU9MaUg2cVNOZ2lQdjA3LTQzOFJzOHEtZFZxQXFwa3ZDeGdkUV9UOWRJZ3RoQU1Bc3U3WVVobmZORjVSQ2ExakMxZ0dNQkxoVTRfclE5bHJ5NlA1Z0o2cERydk5Xc25kVEd1VU1zMHAtdEJocnpJWWtyM0RkQ1pXN0dyenY2YVlLbGE1Z3lyZGYzd1FMTzlNZk1hcU9fSVFBdm9TaHVMMEkxNFAwU1loQlF1d0RacWdlS3I3QUtqRzVjalBjZHYtVW8y?oc=5",
    "sent": "正面"
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "12/09",
+   "title": "「推廣視障按摩服務 陽明海運支持企業友善就業」",
+   "source": "基隆市政府",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0xOXVPaWNjVDdZRmRHS0lWeW9ycWFJa0g1VzJGa2hFSmVadHdxdjFTMURWdTJDSFpUbDdwMTczVkxCUmhNdHljM28zMWpHZjRWM0IwbkxTUkFsanhlS1p5VVRNMm4?oc=5",
+   "sent": "中性"
   },
   {
    "iso": "2026-12-09",

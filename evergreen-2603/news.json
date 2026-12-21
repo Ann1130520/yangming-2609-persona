@@ -1,13 +1,21 @@
 {
- "updated": "2026-12-21 06:14",
+ "updated": "2026-12-21 16:42",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
    "iso": "2026-12-21",
    "date": "12/21",
    "title": "長榮海運年終獎金估逾十個月",
-   "source": "udn",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1iSnY3N2NsZ25iRWd3M05IbG5JYU4zYjlxU3B0M2IyLUstZHdNSXhWNVVQTUxNX3c4X2kzbjhjSzR2eTZqclVxZ09HNmFOeXVyMlYwSFZB0gFWQVVfeXFMTWJKdjc3Y2xnbmJFZ3czTkhsbklhTjNiOXFTcHQzYjItSy1kd01JeFY1VVBNTE1fdzhfaTNuOGNLNHZ5NmpyVXFnT0c2YU55dXIyVjBIVkE?oc=5",
+   "source": "經濟日報",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ZcDlxRTRrOTh0YnItbVEwTHlhYVhpV2l6UTYzYktiV0d0ZHh5Xzg4WjlCR2JqSldsOGQzNVNpV18ybWtJdGJib0xGaDZXODQ2dWN2ZEZWR1BUcEnSAWBBVV95cUxNZ3pFY2pPSzVJZUlDSW91MzVXNVpIZFJ5TnJhMGw3LWdzVFAxeTc1c181dC1Rb01QUGNXYTh3SEpWcXVKRnU1U2VoNWlXU08zcDROQ2dSTTJBTURtdXhXNWw?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-21",
+   "date": "12/21",
+   "title": "長榮海運年終獎金估逾十個月 [經濟日報]",
+   "source": "富聯網",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPN1NJTVVLYXd3MmZpSGNFOUJyelVvdVVRbTFvWGgtMkwxbVprd3lpWGJ2Y2J4a2FKWUIzeUFGa01WOHZMWXNQb1k0WGZfUXJCQnhjem9LTEdwWGhSRVJfUXliWWpQdHNkemYyQmF3ZVNwNUF0amx6X3J4bkh5TDgxZ3pUZ3lXZw?oc=5",
    "sent": "中性"
   },
   {
@@ -61,14 +69,6 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "長榮海運11月營收跳高 大增83%達507億元 明年進入新船交付高峰",
-   "source": "經濟日報",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZc2gyYmFYZFlKZVFDVVNsR2FRWVRIWE1IZEVCY0VmNzFvQnVaRVF6eEdFWWZ1MlB4VkFkUlRGVVFLd293dE9paTdFWHlReGpGYVFqZGwzMmRrZ9IBX0FVX3lxTE9nd2VQX3JQMzdocnJmUEFUZEpkYWZKWllCTi1GSDBsWWhPU0k2aGNaR0E5VUMwVER1ajZPQWpFSVJNS1podVAyMWJVdGVWd3NwOVo5eTZSQ1dfT0lxOXBj?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
    "title": "長榮海運十一月份營收507.25億元 增幅83.57%",
    "source": "航貿週刊",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1xVHZZeHF2eTItNXNhTWNRakFkZl9QaXJBakswc2tuNEpkNHFyMjZhbE13aHlRZXpFVlhwYVo5azN3aTBnX1F2cGZKVW5YekFGUDBkRg?oc=5",
@@ -80,6 +80,14 @@
    "title": "長榮海運11月營收年增83.57% 明年雙燃料新船交付進入高峰",
    "source": "BigGo 財經",
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5tNTlrQ0toaC0xeVpLMFhNOVNxNHBqYkJuMEdPMkdxU1d4Y21fcDZLVTVsaXUwcFdjT3BuWHVnanJ5UWpTYmZheGU2cnZSaTU5U0FvRFNMbzhqYlhNcy1xZmtBcUJ6NEExMW02cEs5Z0UtcWI5Nm1ubi1R?oc=5",
+   "sent": "正面"
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "12/09",
+   "title": "長榮海運11月營收跳高 大增83%達507億元 明年進入新船交付高峰",
+   "source": "經濟日報",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZc2gyYmFYZFlKZVFDVVNsR2FRWVRIWE1IZEVCY0VmNzFvQnVaRVF6eEdFWWZ1MlB4VkFkUlRGVVFLd293dE9paTdFWHlReGpGYVFqZGwzMmRrZ9IBX0FVX3lxTE9nd2VQX3JQMzdocnJmUEFUZEpkYWZKWllCTi1GSDBsWWhPU0k2aGNaR0E5VUMwVER1ajZPQWpFSVJNS1podVAyMWJVdGVWd3NwOVo5eTZSQ1dfT0lxOXBj?oc=5",
    "sent": "正面"
   },
   {
