@@ -1,23 +1,7 @@
 {
- "updated": "2026-12-22 09:16",
+ "updated": "2026-12-22 15:53",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
-  {
-   "iso": "2026-12-22",
-   "date": "12/22",
-   "title": "陽明(2609) 個股概覽 | 個股 - 股市",
-   "source": "CMoney",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9PM0hGWlFLMzZjTU1mb1BPeUMxYWEzYlFnYWMwOWM4TEwzLTRYS2I0b2F2SkpsMDlHMlNDMFg2V0VQZVRUV3NialJ5R2o5SlJpZjZ3?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-18",
-   "date": "12/18",
-   "title": "陽明:本公司董事會通過2027年捐贈財團法人陽明海運文化基金會新臺幣25,000,000元",
-   "source": "鉅亨網",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05VEF4WFE4VGpvUENZV0tIbHRGVHBqSFptTFZSSmdVeF92MnZzNnYxSGRyVnFQMHRxQ0FYQk9SMUZOLU55QXJSX0o1UGhmWWc?oc=5",
-   "sent": "中性"
-  },
   {
    "iso": "2026-12-15",
    "date": "12/15",
@@ -27,51 +11,11 @@
    "sent": "中性"
   },
   {
-   "iso": "2026-12-14",
-   "date": "12/14",
-   "title": "陽明海運展望明年第一季農曆年前出貨需求可望支撐貨量及運價表現",
-   "source": "中華新聞雲／中華日報",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBXZmVGWHNYNWN3bU9nZG4zMkNQbUFUclNDb2lpNC0wVmh1ZXpRc090eDA5Q21BX09DaUx3djcwY2pUSHdDUWpMV2ZkME1ZbWNybkE?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-11",
-   "date": "12/11",
-   "title": "陽明海運12月下旬歐美運價喊漲 明年長約價將優於今年",
-   "source": "自由財經",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1JSjFiRk9haGRTWVN3Xy1KM2dNZ1AybU43blliX240b01HVWhRM2wyNWhTZmVudU5FM2ZyZFQtLVJUeVlpSHg1aGw1UWE3akhjRzM2N20yNHdGZW9zNXpJ0gFkQVVfeXFMUFEweUQ1enZBMGJOSFBwRWtfUGxmSHZWc0diZlhDbi1wSXozS29ybGNybGZDMHBtTDVVb0duZDF1Mk5SSlI0eGxTQjJPM0x1eE9QSmFUbGd5S0V0WmplRXVGcTBLSQ?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-11",
-   "date": "12/11",
-   "title": "陽明海運看旺年前拉貨潮 12月下旬歐美線運價啟動新一波漲勢",
-   "source": "BigGo 財經",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9rVHJWeHp1OFRnb0tnb2pra1UzblRBTlE0UGs1Ui1pazVfNDdrOWdJWFRQcWFIcWhCRTAxdU9UT24tbGM0aW9VRmp5Z00wRDNzMXA2dDN4M18xbzIwVGRsdzE2MVpMeUJPV2hvOWx5S2VHcmlJS2d5cXhR?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-11",
-   "date": "12/11",
-   "title": "【陽明海運FY2026 Q3 法說會】前三季EPS衝7.37元、年增3.13元，Q3純益率37%寫全年高峰；2027年運力供給增幅上看9.6%，蘇伊士復航成最大變數",
-   "source": "BigGo 財經",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1QRTZJa25CZ3RpdGhoUHdlN0otdEtpb2xPTHdsdnlGWUx6MS1oeWNZeWNZQkVCUkQzZzk1MWNFZHEwUW45RWM5WnN2TFdxUmUyYXRjRXlsTDJRQjlNeFA5R3B4NF9Vdw?oc=5",
-   "sent": "正面"
-  },
-  {
    "iso": "2026-12-11",
    "date": "12/11",
    "title": "△個股：陽明(2609)看好12月下旬運價回升，明年歐美長約價格可望優於今年",
    "source": "富聯網",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNOVQ2Wll4aWJzZTJTb05XQnVpQ0ZJRXlRMmJIeHUyZDU5SFJ6X3JpR2tIMW9Cal83ZDFGUURlN3pxb1dibUM5c2lGUnNQR0xqR2ZHcFZXZlVXVTRGeHI0VkdpLUhRTnRyaUdoR1lhZnN2aXlPSUdQTlZIR3FndUVVNjBvOEVENEVu?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-10",
-   "date": "12/10",
-   "title": "陽明海運11月營收增66.51%主要經濟體受惠新訂單及AI需求增加",
-   "source": "中華新聞雲／中華日報",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA5Rk9ab3BiM0xqSDNCelcwRWdiNGdueXQybUVDNk90Nm9XWG9RMXNRN1BRNFlaX2l1MF9hd3JGMWVTZFR0UmxvbDJBcHI3TC1Gcnc?oc=5",
    "sent": "正面"
   },
   {
@@ -85,42 +29,10 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "陽明海運11月營收211億元、年增66%",
-   "source": "Yahoo股市",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNR3FqZnhsdnRNU2VDTUVpc05tY0gtNVE1ZnJDRDJ3QVJ4NHRiS0cwY3ZGcmxFWW1nU1kwMVhyMDlINzJLX0tUZWowbldrYjZXczNHYTdObzNaNS15UnkzRzZ4LVlLbmlER0dJYnljRk5OOXdrcmp1X29hUERDZnBvUUFOSjhqWGZpXzJnVFJVSWxwanZBRUtTQ0lRa2h2ckNpZElGZnItNElNU3J4UFFQb0J3MHJZX0UyZWhHMDQzLWN5c3FaQzRhZWxQVDN1RUdzSW14V3dZYnN1S1k3UHNDbG9SbXBzZ3VNMkhKdUUwVkVXb0dp?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
-   "title": "陽明海運營收／11月211億元、年增66.51%",
-   "source": "經濟日報",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1UTW5lNHdzQ1J2UmZxOTZVelNNVkhLVjI2SGRfVkpDWkhDWWk0V1ExcmtBclVSM1ZXandqczBtMDlQNE1GUm1feWJDbWxlREcxRzlqLUFRUEdWZ9IBX0FVX3lxTFB6LVljbkhjOWVRcDNjQWMyVDVpNlM1S2hWMTBseVh5VW95WXJManczZEgzek1HMmtXdUFEbGFWWTluRGhyR3Q2ZmxuVU44anFORGc4cElvdXdvemEtWWhJ?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
    "title": "陽明海運11月營收月增0.6％ 年增66.51％",
    "source": "自由財經",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE83RklfRUpxQ0VVM1JDQVZWZk16clJ1ZU9ZV1Jwc2lIVUFpTGUySk1zWkE2M0dLTWl0cW9Dd0x2NmtsUlZMRWFZTnBwejZuM3B5MUVlVGxWN204OTZKSUE40gFkQVVfeXFMTzhnN0RCWGd1VERuTnZfcjNkVW9zRHhrVE5Jb2NJUVRmQ0hwOW9ZREFSZU1FS2ttSm5tLXNBcXhtSXlzRl9iR1BLUkUtYm1tTklDeGNKZml5SUhMVEN6VmxjNnNHYw?oc=5",
    "sent": "正面"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
-   "title": "陽明海運11月營收211.7億元 較去年同期增66.51％",
-   "source": "Yahoo新聞",
-   "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNTFI4Umh5Z1cwc1RnS0MxN2JhbFBySXV2dlhBTTA2dFZCRlpMWVJMbmtxWHcxSGxBTnIzMjM1bU1Fc3VCY0JhSFZaUGdkSkJna1JPb2dHdU9MaUg2cVNOZ2lQdjA3LTQzOFJzOHEtZFZxQXFwa3ZDeGdkUV9UOWRJZ3RoQU1Bc3U3WVVobmZORjVSQ2ExakMxZ0dNQkxoVTRfclE5bHJ5NlA1Z0o2cERydk5Xc25kVEd1VU1zMHAtdEJocnpJWWtyM0RkQ1pXN0dyenY2YVlLbGE1Z3lyZGYzd1FMTzlNZk1hcU9fSVFBdm9TaHVMMEkxNFAwU1loQlF1d0RacWdlS3I3QUtqRzVjalBjZHYtVW8y?oc=5",
-   "sent": "正面"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
-   "title": "「推廣視障按摩服務 陽明海運支持企業友善就業」",
-   "source": "基隆市政府",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0xOXVPaWNjVDdZRmRHS0lWeW9ycWFJa0g1VzJGa2hFSmVadHdxdjFTMURWdTJDSFpUbDdwMTczVkxCUmhNdHljM28zMWpHZjRWM0IwbkxTUkFsanhlS1p5VVRNMm4?oc=5",
-   "sent": "中性"
   }
  ]
 }
