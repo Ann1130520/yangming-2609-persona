@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 15:53",
+ "updated": "2026-12-22 23:44",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -67,8 +67,8 @@
    "sent": "負面"
   },
   {
-   "iso": "2026-12-13",
-   "date": "12/13",
+   "iso": "2026-12-14",
+   "date": "12/14",
    "title": "長榮再爆內線2》長榮海運百億交易惹議 張國華1.2億交保始末",
    "source": "Yahoo新聞",
    "url": "https://news.google.com/rss/articles/CBMi-wJBVV95cUxOTmhQUDVBT1JZak94YXZhRDZaUEhRMVZIMmRZUFQ4aGx2UDg3aHpJNW5YYTlRZ09FUHJVRm1hekFhWVUxWU9LdDlJUTZTdHpiZ1ZOekxFRDVqd1Rua1A3bk5EbHlUVjZaN0dlZW1WcmpTVE9TeGh1THd1aVI3bVRKSk9Ka3NrbDUxZ1NyMnlWQVktWlhfcGFnb2Y0eWpSSjA3WERKZTJ4cFdTWXJSRUF4dlJZV2dCSEtHUXhIcllyLWVQOGRqRGVkcC1VY19HZFZoVER4M0xmZkRZTlByOEo1dF9GYm9jMG1XX1BzUVpsSHNWMzY4dUhLbVJneDBoQmZ0MHQ5MU40TmdnR1c2d2pGLUpEUUdnQVNmaGlBSWJzckcxLWE0dEM4cFNWMVctZ3BzN1NPMmxneWlqbmYwSGdWY1FpLXRpblM0SjZYaGhaTjQyaGMyZ1ZSZUF4U1otaG5qRjFRdDJLNUs1ODVPazltaEM3d2puaVQyUUlV?oc=5",
@@ -93,10 +93,10 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "長榮海運11月營收年增83.57% 明年雙燃料新船交付進入高峰",
-   "source": "BigGo 財經",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5tNTlrQ0toaC0xeVpLMFhNOVNxNHBqYkJuMEdPMkdxU1d4Y21fcDZLVTVsaXUwcFdjT3BuWHVnanJ5UWpTYmZheGU2cnZSaTU5U0FvRFNMbzhqYlhNcy1xZmtBcUJ6NEExMW02cEs5Z0UtcWI5Nm1ubi1R?oc=5",
-   "sent": "正面"
+   "title": "長榮海運11月營收507億 明年新船交付高峰",
+   "source": "PChome Online 新聞",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdDdBMXN5MnVGRVlsYUkxbnl0b1QxZnRiWVJ2NGt6M1FQaFY0bE5pMlVEaDdTVm93dTRMbmpZZTFUaHNMOXBJVUc3RHdZZzdTX2ZfN1lYSkxvYUtGdFU0bUFPYlNFQXZHOVlfZnMza1UxQ1pEX2psWWUtR0NTSmVwSm16dlN3Y3k0RGo4?oc=5",
+   "sent": "中性"
   },
   {
    "iso": "2026-12-09",
@@ -107,35 +107,11 @@
    "sent": "正面"
   },
   {
-   "iso": "2026-12-08",
-   "date": "12/08",
-   "title": "長榮海運11月營收507億 明年新船交付高峰",
-   "source": "Yahoo新聞",
-   "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQeDJvR25QQWZoMDE0MXpzWkRRa1hrRHk1a3c0UnRzcmdFOTFDVER3Ykx1eG5QaWZoQ3N4RUpWVkttbzlTWlI4NTFleGo0OXYxSzNqVng3MENMSmxsWlVmVzhJZDFTa2tmQzJ0WllfbnlqYTBnZlRUS1huV0RZeERvSE52dlRfb09GdVVPWlZwM2tFeGJSR1FFTmkxdTd3aTQzUVdVelRDSHctbHJTTzUxU0llN1ZFTF9kU3ZDNm10Q0VOMlRRUkxQRmZPWWppOG9ndHdXSzh3QWtzLVB3eFVNTm4xOGM0cTJuSktXWTk3Qjc2MUNjUk5UbFZ3bEdTYksySi1IRHVwdWI5aTJxYWJieWFab1A3My1vRFBV?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-08",
-   "date": "12/08",
-   "title": "貨量微幅下滑 長榮海運11月營收月減5.37％",
-   "source": "自由財經",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5lelJJNWluXzZYT1VNdW5WVHI5aVJPenlhbHFnYkZZX2Z4dlJtQjVGbUttOTRJZUVFTTJNRHM5aWxzQmNkX1FQQUFQOFlLUFZkQXRGNjlnNXd3QVFQMXU40gFkQVVfeXFMTkdtWHJSLUJHZ25RYXB6eXBPTXphOEN4dFNEaVRIMG5hakdDakZoc2FpcjlMNE4zekRsR1RRVjREWUdCWEpVaXdiUnVmS3VVM0tnZzlGMm5JbWh1dDhNSzNCRzdZYQ?oc=5",
-   "sent": "負面"
-  },
-  {
-   "iso": "2026-12-08",
-   "date": "12/08",
-   "title": "長榮海運11月營收507.25億元 創同期次高 12月迎春節前旺季可期",
-   "source": "中時新聞網",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wS1plRUVIcDMxZnBKYjZrZDd5a0JZSFJUOGJJTnpPUG9tbFdVY25za1gweTdjTDJSZG1oVkw0MnRPZDlrWDJHU3Y4VlJJUlpkMTlJVzdGQ2o5cjNrVmRyb1N1TkJSVnNfc3RhMjFn?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-08",
-   "date": "12/08",
-   "title": "【即時新聞】長榮(2603)獲利看旺估殖利率逾8%，巴拿馬運河降水醞釀運價調漲",
-   "source": "CMoney投資網誌",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOempad0JKbmgxRnlLQWY0eEhmdnBfWjdOVFh4aEpqSGJidXUxam53T05YX2NoRFB2aFQyYkdwTHFKZDdzeWE1WDJXaUUtX1hSUEVBblQzMjZ2eGFMbW5hT1JGUGlsWGVvaTNXUzRWbWNvdXpJbTlfS1JZYUNTRVFrRzZudU1SSjRyRk5CWDM0QWk?oc=5",
+   "iso": "2026-12-09",
+   "date": "12/09",
+   "title": "長榮海運11月營收年增83.57% 明年雙燃料新船交付進入高峰",
+   "source": "BigGo 財經",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5tNTlrQ0toaC0xeVpLMFhNOVNxNHBqYkJuMEdPMkdxU1d4Y21fcDZLVTVsaXUwcFdjT3BuWHVnanJ5UWpTYmZheGU2cnZSaTU5U0FvRFNMbzhqYlhNcy1xZmtBcUJ6NEExMW02cEs5Z0UtcWI5Nm1ubi1R?oc=5",
    "sent": "正面"
   }
  ]
