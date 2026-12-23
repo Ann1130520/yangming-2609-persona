@@ -1,7 +1,15 @@
 {
- "updated": "2026-12-23 05:22",
+ "updated": "2026-12-23 09:39",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
+  {
+   "iso": "2026-12-22",
+   "date": "12/22",
+   "title": "萬海航運 | 2615.TW 股價走勢與即時報價",
+   "source": "BigGo 財經",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aV3NNMTRRNW81X3REV0h6aUU4bFd1RmxDYk9wV2kzN3B0MXR1c29YOHhwM0xDaG95UFQ5S3d0UDZSWVJwT3djM0VwSkdHX2lOV3hOZQ?oc=5",
+   "sent": "中性"
+  },
   {
    "iso": "2026-12-21",
    "date": "12/21",
@@ -149,18 +157,18 @@
   {
    "iso": "2026-12-09",
    "date": "12/09",
-   "title": "「航海王」今年賺飽後風雲變色？明年全球貨櫃船隊增9.6% 長榮、萬海獲利恐有壓",
-   "source": "鉅亨網",
-   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE4zMWpqMS1yWTIzMUhtV1NwTlRJQTczZ3BMN09peGhNR3JGRWJGbGhTOGlmNGNfSGZfc1FmYmlHWEExOFJMYXlMUndvSHNYMWM?oc=5",
-   "sent": "負面"
-  },
-  {
-   "iso": "2026-12-09",
-   "date": "12/09",
    "title": "萬海營收／11月231億元、年增 113.09%",
    "source": "經濟日報",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1UZXh6Q1p5SlpTRWZUTXMxWWRtOHY1NDJ2ZHpINkhOTVNNenlrd1FHU1pPbVhTeXBINkhpNndoVzFITmpoUko0REVaWUkxQlNYNTZGYnFUVEtKZ9IBX0FVX3lxTE5odnZraEhMYldsdTk3WV94cjY0MWlzS1pKalhYVEsyclYxYzdTVnhJeTR2MGJXZ1cxaHM3ZVZzWXNCVGxFNHVTNWdNeVdYUmdzZVBCT1NNWFlsQXZMaFV3?oc=5",
    "sent": "正面"
+  },
+  {
+   "iso": "2026-12-09",
+   "date": "12/09",
+   "title": "「航海王」今年賺飽後風雲變色？明年全球貨櫃船隊增9.6% 長榮、萬海獲利恐有壓",
+   "source": "鉅亨網",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE4zMWpqMS1yWTIzMUhtV1NwTlRJQTczZ3BMN09peGhNR3JGRWJGbGhTOGlmNGNfSGZfc1FmYmlHWEExOFJMYXlMUndvSHNYMWM?oc=5",
+   "sent": "負面"
   },
   {
    "iso": "2026-12-09",
