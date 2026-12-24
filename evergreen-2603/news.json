@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-25 00:19",
+ "updated": "2026-12-25 05:25",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
-  {
-   "iso": "2026-12-21",
-   "date": "12/21",
-   "title": "影音／市場估「長榮海運」年終10個月以上 民眾：羨慕",
-   "source": "TVBS新聞",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9WYlB1Q0NUbXlhcHY5Z01zUEhEazRPRldhV3JiUENlRGxkbXplLXZqQVlGNHM0VHQ4RFYyVHV1RGdERU85d1I4RjFFMll0Zw?oc=5",
-   "sent": "中性"
-  },
   {
    "iso": "2026-12-21",
    "date": "12/21",
    "title": "長榮海運年終獎金估逾十個月",
    "source": "udn",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1iSnY3N2NsZ25iRWd3M05IbG5JYU4zYjlxU3B0M2IyLUstZHdNSXhWNVVQTUxNX3c4X2kzbjhjSzR2eTZqclVxZ09HNmFOeXVyMlYwSFZB0gFWQVVfeXFMTWJKdjc3Y2xnbmJFZ3czTkhsbklhTjNiOXFTcHQzYjItSy1kd01JeFY1VVBNTE1fdzhfaTNuOGNLNHZ5NmpyVXFnT0c2YU55dXIyVjBIVkE?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-21",
+   "date": "12/21",
+   "title": "影音／市場估「長榮海運」年終10個月以上 民眾：羨慕",
+   "source": "TVBS新聞",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9WYlB1Q0NUbXlhcHY5Z01zUEhEazRPRldhV3JiUENlRGxkbXplLXZqQVlGNHM0VHQ4RFYyVHV1RGdERU85d1I4RjFFMll0Zw?oc=5",
    "sent": "中性"
   },
   {
@@ -37,6 +37,14 @@
   {
    "iso": "2026-12-15",
    "date": "12/15",
+   "title": "長榮海運（2603）做什麼？跑全球貨櫃航線收運費，獲利隨運價大起大落",
+   "source": "口袋證券",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EZ05PZzFNbGxPTTIwUUhGME9YYVFEWTlDaEpObmFxNDdubkYtSVBObUZqUGM1WDBsUVlIZ2RlVHVyUjA0SUhRX1RVVW9vSF9xbHpUaG53?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-15",
+   "date": "12/15",
    "title": "長榮海運、鋼鐵連爆內線疑雲 律師投書質疑張國華精準布局內幕 | 何長澤 | 地方新聞",
    "source": "風傳媒",
    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBJdF9tdkM2N0xrT1MwaWZKT1JaS19WXzN6cXdyZlNjRExOeUxPMEdJQkRVekE1NjVYNUhpT0hUZGQ3RExPRFZPX2hsbWNkdw?oc=5",
@@ -49,14 +57,6 @@
    "source": "太報 TaiSounds",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5KSUoweDRmWmtiY3IwNmpvVmVONTlIZ0JISGt3UVVjaEkyTjhVbXpvN0RWTEhfT2dUMGFQbHpoOWg4RlNSQVJPOFY3YklWZWM4cWo5RFFiRHNsS0dF?oc=5",
    "sent": "負面"
-  },
-  {
-   "iso": "2026-12-15",
-   "date": "12/15",
-   "title": "長榮海運（2603）做什麼？跑全球貨櫃航線收運費，獲利隨運價大起大落",
-   "source": "口袋證券",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EZ05PZzFNbGxPTTIwUUhGME9YYVFEWTlDaEpObmFxNDdubkYtSVBObUZqUGM1WDBsUVlIZ2RlVHVyUjA0SUhRX1RVVW9vSF9xbHpUaG53?oc=5",
-   "sent": "中性"
   },
   {
    "iso": "2026-12-13",
