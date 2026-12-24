@@ -1,7 +1,15 @@
 {
- "updated": "2026-12-24 09:50",
+ "updated": "2026-12-25 00:19",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
+  {
+   "iso": "2026-12-21",
+   "date": "12/21",
+   "title": "影音／市場估「長榮海運」年終10個月以上 民眾：羨慕",
+   "source": "TVBS新聞",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9WYlB1Q0NUbXlhcHY5Z01zUEhEazRPRldhV3JiUENlRGxkbXplLXZqQVlGNHM0VHQ4RFYyVHV1RGdERU85d1I4RjFFMll0Zw?oc=5",
+   "sent": "中性"
+  },
   {
    "iso": "2026-12-21",
    "date": "12/21",
@@ -19,28 +27,12 @@
    "sent": "中性"
   },
   {
-   "iso": "2026-12-21",
-   "date": "12/21",
-   "title": "影音／市場估「長榮海運」年終10個月以上 民眾：羨慕",
-   "source": "TVBS新聞",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9WYlB1Q0NUbXlhcHY5Z01zUEhEazRPRldhV3JiUENlRGxkbXplLXZqQVlGNHM0VHQ4RFYyVHV1RGdERU85d1I4RjFFMll0Zw?oc=5",
-   "sent": "中性"
-  },
-  {
    "iso": "2026-12-18",
    "date": "12/18",
    "title": "長榮海運、鋼鐵連爆內線疑雲 憲哥諷神準 律師批證交所慢半拍",
    "source": "墨新聞-MORE News",
    "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBOZVl6b3FuNmVVTnQwNzVVbnh4SXd6V0U2Zi1UdnZ1OUhKNkI1T1B0QXhsUmQ1WnRjbk1mQ0d1TkY4QQ?oc=5",
    "sent": "負面"
-  },
-  {
-   "iso": "2026-12-15",
-   "date": "12/15",
-   "title": "長榮海運（2603）做什麼？跑全球貨櫃航線收運費，獲利隨運價大起大落",
-   "source": "口袋證券",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EZ05PZzFNbGxPTTIwUUhGME9YYVFEWTlDaEpObmFxNDdubkYtSVBObUZqUGM1WDBsUVlIZ2RlVHVyUjA0SUhRX1RVVW9vSF9xbHpUaG53?oc=5",
-   "sent": "中性"
   },
   {
    "iso": "2026-12-15",
@@ -61,10 +53,10 @@
   {
    "iso": "2026-12-15",
    "date": "12/15",
-   "title": "張國華疑涉長榮海運、鋼鐵內線交易 金管會今天這樣說",
-   "source": "知新聞",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9nbVQwc3lUUmN6djVERUMzTW9xRWotd2d3aWRIZkVnR292Q1I0dTdEclBBS0JFTDB5UHZpRWI3SU5YZjRKSWFJVVdjYno3YW1VWDZKelR3NWdKMXEzRm9sLVl6dms2TU5maTZkenlOUQ?oc=5",
-   "sent": "負面"
+   "title": "長榮海運（2603）做什麼？跑全球貨櫃航線收運費，獲利隨運價大起大落",
+   "source": "口袋證券",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EZ05PZzFNbGxPTTIwUUhGME9YYVFEWTlDaEpObmFxNDdubkYtSVBObUZqUGM1WDBsUVlIZ2RlVHVyUjA0SUhRX1RVVW9vSF9xbHpUaG53?oc=5",
+   "sent": "中性"
   },
   {
    "iso": "2026-12-13",
