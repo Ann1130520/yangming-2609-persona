@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 05:25",
+ "updated": "2026-12-25 09:41",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -91,19 +91,19 @@
    "sent": "負面"
   },
   {
+   "iso": "2026-12-16",
+   "date": "12/16",
+   "title": "萬海深化印度市場布局，全新CI8航線啟動",
+   "source": "Yahoo股市",
+   "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxOUWUxeHpveFQ4TVNTSy0wNnBNSzctTkwzdG5HcU9VbXFZUFJVRXkzVlBUcm5pazJYMFZnYVl3MW1lUUxLczZiVTNEUnotYzZwUzZSMjNzNDRZdXYwRXp6ZE1CQ0JseURxNjk4TERLaXRSMXE4Y1Iyd09CTmNndGNLTXB0N0tMRjlzeGlPNUlDOWF6RVNLQ2kwTmFLcTB5M281MnRwcmFkTE1OM0pSbXM0bGNQWGs0c2dRUzUtQ3J5MG8wUnQxMWN6cWpWQnplMnNINDEzOTBEa3pkclhzakIwWklVUUdwTDNVN2lJSlRaYUJXR2h5NnVxd0hyc3F1UVdLZzdES2VPVXRHWWs0RWJibkVyR1FPRXhWWHZMZnFaMEo?oc=5",
+   "sent": "中性"
+  },
+  {
    "iso": "2026-12-14",
    "date": "12/14",
    "title": "目標種回60萬棵原生樹，萬海航運推動全台生態復育",
    "source": "CSR@天下",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1wT3A0ZzVfRnNfUmtuYkFmaFU3VFBLOHlWWTloX0hvc0hoVm11Zzc1QkROMUZoMmFhVmQ5ZXd3MHMyb2NKRFg4ZnJUUjhLd1JQRklrZnN3?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-11",
-   "date": "12/11",
-   "title": "萬海 11 月營收強彈113%、陽明勁揚66% 顯示訂艙需求穩健 [經濟日報]",
-   "source": "富聯網",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNc2JLM1Z5R1Q1eUZITjJJRUI5NmlMV3Q3ZzVIRGVsb2N3V3FXTGVYbGlHa1RXQkJWSzNsMENpVGt4b3BSem1JSlJ4MHBGVHFTWXIzc0llUWZDZGRIYWt3UXpScVJJQ2R4d3BfclZreUhlTGRBVFE3YWNYYWZiN2N0TmxzT3gzYXRsUzVCbw?oc=5",
    "sent": "中性"
   }
  ]
