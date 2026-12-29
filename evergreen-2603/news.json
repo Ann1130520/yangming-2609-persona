@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 20:18",
+ "updated": "2026-12-30 04:22",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -16,6 +16,14 @@
    "title": "長榮海運總座林文貴2027年2月1日接任- 日報",
    "source": "工商時報",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE14Nk15NUFwRVdhdXo3SHYxXzJUQTExX09qYktKT1ZaVVRRUWd1RFV1NUxVWUNRRG1zVHNIalhpS2E3c2MweTlKU3kzTW1CUjNkdy1GRk1XZndUWnB2WTdv?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-29",
+   "date": "12/29",
+   "title": "長榮海運擬斥資承租7.9萬只貨櫃 林文貴接總座",
+   "source": "Yahoo新聞",
+   "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxNY0FGX3BEcGFsNDhDakVWWXktTV8xeXJNTVNadDZYcjVVUDl5a0JoR1BYN05ORWl4NWdYQ3o2ejRNOTlGdlJxbS1WaFk0azV1cjhaLVhmZ1dDZVAyNE9iMWxlYXpCMVVkMzE3WlRjRW0xR3h1UjhWVVFQNVdrRnZPVWxiRjlBUlZ6V2prYVRQWlcySEhvU1JkeGFTdkJFaWNmdnM5a05td1Rac2FyQ1BuZnU3bmNoMHFIQkZxY1VyT1R1bGZHOUlMTC1TY3BCcEFNaXJsRTAydjBUdTk3RFNqRzdfc1Z3blBId3ZxTWFuRDF4V1NWNnhWaldNMTBSMWlfN1BBNXdua3YzOENHSV8tajZXbEswOUdCNkx1aFJZNmxzcE8xdzRMWFQtVXBFS2tTTEZmQlpIdVRkVUlh?oc=5",
    "sent": "中性"
   },
   {
@@ -110,16 +118,8 @@
    "iso": "2026-12-25",
    "date": "12/25",
    "title": "走進長榮海運的財報城市：一座單季營收 1,468 億元的海上帝國",
-   "source": "vocus.cc",
+   "source": "vocus",
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB1WmlFOE1PTDZMdjBpYk9VdXdDeUQ1eDJ1ZHlkT3FxMWRFNnFETDhoNlkycjNZeEx6UnZ5R3F0MHJnZDV5SkRkcFJvd1N6RmZNMU9QdEZFeHViOFlRcXfSAWNBVV95cUxNSHlMOEdlVTlPWk01SVVNdVF5RFJtaGFQNlNYRy16b1A4bTFOMzBEY29VTl9XcDhWdVA1QTFxckVWaUo4b3F3Z1VIS2tnNTlOM0lJN2VQZ013UkNRYmJneklaaDA?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-21",
-   "date": "12/21",
-   "title": "影音／市場估「長榮海運」年終10個月以上 民眾：羨慕",
-   "source": "TVBS新聞",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9WYlB1Q0NUbXlhcHY5Z01zUEhEazRPRldhV3JiUENlRGxkbXplLXZqQVlGNHM0VHQ4RFYyVHV1RGdERU85d1I4RjFFMll0Zw?oc=5",
    "sent": "中性"
   },
   {
@@ -128,6 +128,14 @@
    "title": "長榮海運年終獎金估逾十個月",
    "source": "UDN",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBuRGZWTjJSWnhtYUZHV2lDX3hKRlZHUUpNdkdhaGVWR2hQVFQwaWFTcTB5QVRnRjgyUGhPSUFwTWREZ19pbFRhS0lMTmVWRFJU0gFWQVVfeXFMTWJKdjc3Y2xnbmJFZ3czTkhsbklhTjNiOXFTcHQzYjItSy1kd01JeFY1VVBNTE1fdzhfaTNuOGNLNHZ5NmpyVXFnT0c2YU55dXIyVjBIVkE?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-21",
+   "date": "12/21",
+   "title": "影音／市場估「長榮海運」年終10個月以上 民眾：羨慕",
+   "source": "TVBS新聞",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9WYlB1Q0NUbXlhcHY5Z01zUEhEazRPRldhV3JiUENlRGxkbXplLXZqQVlGNHM0VHQ4RFYyVHV1RGdERU85d1I4RjFFMll0Zw?oc=5",
    "sent": "中性"
   },
   {
