@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 00:55",
+ "updated": "2026-12-31 06:43",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -64,14 +64,6 @@
    "title": "△個股：長榮(2603)斥資約67億元租購貨櫃，現任總座吳光輝明年2月交棒林文貴",
    "source": "富聯網",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOUc1N1pQNGxlLWlsRDViR0NJd3A2MlNwakwwRllkSVE4cDkxYUVwYnJhTHZUdlpzWU9hODJWNXZrVlVPaHFxZlV4Vl9ETjM1bExCcC1LU3BQRDZWbVZxRG1lbWxpN3p3aG50Q3JJd3g5MXRqZ1J6WVRwcU9XOW5aazZ5YS14YnVf?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "長榮海運（台灣）有限公司任命林文貴為總裁，自 2027 年 2 月 1 日起生效|加拿大・The Globe and Mail怎麼報導台灣",
-   "source": "The Taiwan Times",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxORVp2YVJtTkwtemNNSGpLR2ZGQU9lTjBMcnBMTG9TYnRjaXljdFBWNTR2U0cwb0F2VEJGODY5QjZDaDJ3Sk8wRVZUbGdSX0dhU3NHM0hGNnFTX0YzZXI1R3Y5Wl90WmUzbVB2WmZfdnpiRk9fZTFUYzEwc3k2cDZEalVMcjlnWkZJX3ZpZ0FwLTFFcVlEOFV4NkZwY3JPV0lNSFdqWFE0YzhnMjJrMW5v?oc=5",
    "sent": "中性"
   },
   {
@@ -149,25 +141,25 @@
   {
    "iso": "2026-12-21",
    "date": "12/21",
-   "title": "長榮海運年終獎金估逾十個月",
-   "source": "UDN",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBuRGZWTjJSWnhtYUZHV2lDX3hKRlZHUUpNdkdhaGVWR2hQVFQwaWFTcTB5QVRnRjgyUGhPSUFwTWREZ19pbFRhS0lMTmVWRFJU0gFWQVVfeXFMTWJKdjc3Y2xnbmJFZ3czTkhsbklhTjNiOXFTcHQzYjItSy1kd01JeFY1VVBNTE1fdzhfaTNuOGNLNHZ5NmpyVXFnT0c2YU55dXIyVjBIVkE?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-21",
-   "date": "12/21",
    "title": "影音／市場估「長榮海運」年終10個月以上 民眾：羨慕",
    "source": "TVBS新聞",
    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9WYlB1Q0NUbXlhcHY5Z01zUEhEazRPRldhV3JiUENlRGxkbXplLXZqQVlGNHM0VHQ4RFYyVHV1RGdERU85d1I4RjFFMll0Zw?oc=5",
    "sent": "中性"
   },
   {
+   "iso": "2026-12-21",
+   "date": "12/21",
+   "title": "長榮海運年終獎金估逾十個月",
+   "source": "UDN",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBuRGZWTjJSWnhtYUZHV2lDX3hKRlZHUUpNdkdhaGVWR2hQVFQwaWFTcTB5QVRnRjgyUGhPSUFwTWREZ19pbFRhS0lMTmVWRFJU0gFWQVVfeXFMTWJKdjc3Y2xnbmJFZ3czTkhsbklhTjNiOXFTcHQzYjItSy1kd01JeFY1VVBNTE1fdzhfaTNuOGNLNHZ5NmpyVXFnT0c2YU55dXIyVjBIVkE?oc=5",
+   "sent": "中性"
+  },
+  {
    "iso": "2026-12-18",
    "date": "12/18",
    "title": "長榮海運、鋼鐵連爆內線疑雲 憲哥諷神準 律師批證交所慢半拍",
-   "source": "匯流新聞網",
-   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5tNlJ4N0Z1bjRyMFphbmt6NHNySmJ3cGpuX19pTUxFaEphVXktdHlQUDY2dDNlb21RWDRQTWRYZm9lN2RFRURkTlVB?oc=5",
+   "source": "PChome Online 新聞",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNGJVMWZBV19GSFM5R0VzVk50dlNXMS0zeXVvVGRhZXFad1VncThnMWQ5dnhNTWtDenpwaUMtTkdVTl8tdHE0RHhWRFYwYkhDckV4WUx0c0VKVFFnRDJCSEs2TXYxcFBzcDRjaFN2MmpXbGR1WkhWS0pnU2gxVEZGMXBQZ0F2Z19ZcnZz?oc=5",
    "sent": "負面"
   }
  ]
