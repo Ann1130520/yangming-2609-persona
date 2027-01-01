@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 04:07",
+ "updated": "2027-01-01 09:35",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -16,6 +16,14 @@
    "title": "長榮海運年終開獎！傳發15個月、業界估平均約20個月，前3季狂賺709.53億元！",
    "source": "JUKSY 街星",
    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBQSUpvU1I2RkNhUkZWdWZnR0JrbmFQcElDRDZiQ0lsTkNtSEFOWVg5alNQTFVCWDNyeS1DRnRmVTE4UDV4VFFMUHBxdkI?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2027-01-01",
+   "date": "01/01",
+   "title": "長榮海運年終開獎 爽發15個月",
+   "source": "中時新聞網",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9BSkpEM1Z2eW12T0k1QXh1dFVkNWg5Z005UjZVRTBiQWR0ZXN5ZE1kb2VwQVMzak0xS3VfVWpEYnFZNUVJRTdidS1HQnp6Y3JlcFY5U29UN002bjlSd2t4ZUEzUnRsVU1NRjdn?oc=5",
    "sent": "中性"
   },
   {
@@ -165,6 +173,14 @@
   {
    "iso": "2026-12-31",
    "date": "12/31",
+   "title": "被「百萬紅包」砸醒！長榮海運發年終15個月 前三季大賺3384億",
+   "source": "太報 TaiSounds",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5EUncxTk13YnM4a19oNmFWMUlwcVZDVkFybFc0b1ZyRzhxbkVCbjZCMjR3WXVDSkliREY3Tlk1bkpUNjlVTG02dG5sS2xEWDdKZHE4aldrMS1ZeE9x?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-31",
+   "date": "12/31",
    "title": "被錢砸醒！ 長榮海運年終發逾15個月 一包破百萬",
    "source": "東森新聞",
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rUW9sdms5b09lbGZCRDdqXy1Yc3V1bHNaTGdldE1DNVBhV2sxeEJCY0ZmT2dHbjVPYkNRSUdmOTkzZUNEaWprVHRWTDZySzZoSXlIeS13?oc=5",
@@ -189,25 +205,9 @@
   {
    "iso": "2026-12-31",
    "date": "12/31",
-   "title": "被「百萬紅包」砸醒！長榮海運發年終15個月 前三季大賺3384億",
-   "source": "太報 TaiSounds",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5EUncxTk13YnM4a19oNmFWMUlwcVZDVkFybFc0b1ZyRzhxbkVCbjZCMjR3WXVDSkliREY3Tlk1bkpUNjlVTG02dG5sS2xEWDdKZHE4aldrMS1ZeE9x?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-31",
-   "date": "12/31",
    "title": "「被錢叫醒」不是夢！長榮海運豪發15個月年終 百萬紅包今早入帳",
    "source": "民視新聞網",
    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBYNlhURzdPOWtqeUVDN1IxS3VRRnUxQUxwcXBMYlZkNnJ5aTNyUHNwMDFaQlNjbEUtM3dNZUI5N1F4d19WYUstSndEalM0eVA0dURtWGVsTXNoTmZNS3lYcg?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-30",
-   "date": "12/30",
-   "title": "長榮海運吳光輝將交棒！曾用3組數字算清紅海危機，他如何讓投資人看懂航運業？",
-   "source": "數位時代",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTW83WFlEV1lPMi1yNTU5TnVaemV2MmNoZW9aSmVLN3BFbVRJRklORGt0a2JDbWZnVmoyUzlOWVk3MDFaU3Q1c0NlMDlwTmp3bWR4Um9DSGZGMzI4VEw2cFh2bzRrY1NBWTFNQ0lsMGNrR1NyVHdrNHhCQnBFTE9ZUldDMVBMWFF2eFlNUw?oc=5",
    "sent": "中性"
   },
   {
