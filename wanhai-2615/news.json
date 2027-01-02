@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 14:58",
+ "updated": "2027-01-02 22:23",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -11,18 +11,10 @@
    "sent": "中性"
   },
   {
-   "iso": "2027-01-02",
-   "date": "01/02",
-   "title": "貨櫃三雄還能追嗎？元旦運價喊漲 1,500 美元、美東線重返 1 萬美元的關鍵，長榮、陽明、萬海誰最有撐？｜產業熱話",
-   "source": "永豐金證券",
-   "url": "https://news.google.com/rss/articles/CBMi_wRBVV95cUxPZC1WQlhJaWhaZ1hoVTdsdnA4M0wtTTg3V000WUc4X1VkZlM4WUlBbzhqY3NoMmhPTmNRR1Z0bEc5TDRSeEY1azNfV1JwdTNIdHdGMzh4X3R5ZFMxZmZfZTNWZmhPM3dmckhjU0ZXVHg3T1lkOXFiWThhNHM1UDB6MUw1c0htYXAyX3RSOUEyOHRVdUg5M1oxTU1Gc3BUczJaOXA4S1A3eTJmeXVJX0FxNHZsYVpFd1dieEtvaXRPSDloc2dmY3AxOGQ4cWNSc2EzYTRseVhUYTZqZTlCU0RKRTJsdHNnNTI0TkJlcFVrcFFkNVQyN0lyMWxwZXIzLXVFX19FS1ZsOEZyLWJXNjZ3M0hZd2xhREE1V1lBMWFfUnhJRXBQanF3cnpuWlpQOENDUExoTGg2c0JiRmxERkZOd1VvaDFLTXpNWE5ha3hIa3RjZGliNGJsTERMYS1IWWdkaTZwTDBqWHdyYW5GTkFIdEZtTnA2NFEtTEJXanR3akV6bkowOGszRUJ5U01tNExyaW13SWxhWHIyMDhXLUlUalJLN2NHZkFMUC1ZbG5NLUhKaWdTRDZDS2dSOWtjRFRpaXpmSlhZZzRZcU5VdUQyRlJKb2NHX3lNa1BNR2R1Sm10QWxaclAxOVJXei1ZY005dHoyNlc2eWM4TGJTMERXRTZ6SGZxOUhBUXdlRi0yZjFhYWtaRHJpeU9qWXdlQU0yRmJBQjZtcF9aVURXOWJHNlVHSGFrVWtoSy1HalRjYmlna0pSbml4N3pabGhuZGpUUk0zY2ZVN1JZYV95NWc3ZG9OZ2h3RVlFZXpLVUR6YXVJLVU0MHpCTkdQM19JM0k?oc=5",
-   "sent": "正面"
-  },
-  {
    "iso": "2027-01-01",
    "date": "01/01",
    "title": "航運業年終比一比 陽明獎酬上看11個月 萬海發放時間曝光",
-   "source": "udn",
+   "source": "UDN",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1HX3hFU2lYQWprQ1l4dkxEbF9MVkNDeTYzT2luNkVYSl80Q2VwWS1uNXIwR1l1M2tydlQxTE5JQUFpLWM5aS1sTm8yTHVVczZK0gFWQVVfeXFMUERGRjNNbmxuMVBUN2E4bEx3X2VObXhLX3diYzRtekZzdk9pUDNwMjBPLXNLclNadkp0NUNuMWVvdW1SU2Q1MG5yOS00M25jLS1tbklSR3c?oc=5",
    "sent": "中性"
   },
@@ -33,6 +25,14 @@
    "source": "聚財網",
    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8tNk1Uc1J1NG5EMFhab0pPV2JMOEo0cnJBbnBCRld3NDI1S0pZbGJkSWhySnV6VmhhbEJlZ1IwTXJtaHNVanI1UkRhSEc?oc=5",
    "sent": "中性"
+  },
+  {
+   "iso": "2026-12-31",
+   "date": "12/31",
+   "title": "貨櫃三雄還能追嗎？元旦運價喊漲 1,500 美元、美東線重返 1 萬美元的關鍵，長榮、陽明、萬海誰最有撐？｜產業熱話",
+   "source": "永豐金證券",
+   "url": "https://news.google.com/rss/articles/CBMi_wRBVV95cUxPZC1WQlhJaWhaZ1hoVTdsdnA4M0wtTTg3V000WUc4X1VkZlM4WUlBbzhqY3NoMmhPTmNRR1Z0bEc5TDRSeEY1azNfV1JwdTNIdHdGMzh4X3R5ZFMxZmZfZTNWZmhPM3dmckhjU0ZXVHg3T1lkOXFiWThhNHM1UDB6MUw1c0htYXAyX3RSOUEyOHRVdUg5M1oxTU1Gc3BUczJaOXA4S1A3eTJmeXVJX0FxNHZsYVpFd1dieEtvaXRPSDloc2dmY3AxOGQ4cWNSc2EzYTRseVhUYTZqZTlCU0RKRTJsdHNnNTI0TkJlcFVrcFFkNVQyN0lyMWxwZXIzLXVFX19FS1ZsOEZyLWJXNjZ3M0hZd2xhREE1V1lBMWFfUnhJRXBQanF3cnpuWlpQOENDUExoTGg2c0JiRmxERkZOd1VvaDFLTXpNWE5ha3hIa3RjZGliNGJsTERMYS1IWWdkaTZwTDBqWHdyYW5GTkFIdEZtTnA2NFEtTEJXanR3akV6bkowOGszRUJ5U01tNExyaW13SWxhWHIyMDhXLUlUalJLN2NHZkFMUC1ZbG5NLUhKaWdTRDZDS2dSOWtjRFRpaXpmSlhZZzRZcU5VdUQyRlJKb2NHX3lNa1BNR2R1Sm10QWxaclAxOVJXei1ZY005dHoyNlc2eWM4TGJTMERXRTZ6SGZxOUhBUXdlRi0yZjFhYWtaRHJpeU9qWXdlQU0yRmJBQjZtcF9aVURXOWJHNlVHSGFrVWtoSy1HalRjYmlna0pSbml4N3pabGhuZGpUUk0zY2ZVN1JZYV95NWc3ZG9OZ2h3RVlFZXpLVUR6YXVJLVU0MHpCTkdQM19JM0k?oc=5",
+   "sent": "正面"
   },
   {
    "iso": "2026-12-21",

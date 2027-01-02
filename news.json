@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 14:58",
+ "updated": "2027-01-02 22:23",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -37,17 +37,17 @@
   {
    "iso": "2026-12-31",
    "date": "12/31",
-   "title": "陽明海運看2027年「保守中見樂觀」 蔡豐明：市佔率拚3%、物流跟著台積電走",
-   "source": "BigGo 財經",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9WclF5c2dWdG5JVThfVC1vNVJ3RkI5ZTFSQWt2QjNVZVNRTUpaMEhLeWE5UVhndk9ZOEVQZ0Z4MmZReUFLZUpxQk1FZEt6SmlhVXBoMVl3bnFmMDE2M0h6VU1Za2xod24wZ1J2bzkxWDB5LTlZODFURmtR?oc=5",
+   "title": "陽明海運七堵大樓將作為未來船員訓練/新能源研究重要基地",
+   "source": "中華新聞雲／中華日報",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBnTFFQbTB2dHJJYzkyR0otSTZZcTdCWlVoM0dSZmFubnFVVUgycUgxb1N5eDdycWEtcVJGT21icmZlSmpfc0MwZzBmVVRHT3MxbkE?oc=5",
    "sent": "中性"
   },
   {
    "iso": "2026-12-31",
    "date": "12/31",
-   "title": "陽明海運七堵大樓將作為未來船員訓練/新能源研究重要基地",
-   "source": "中華新聞雲／中華日報",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBnTFFQbTB2dHJJYzkyR0otSTZZcTdCWlVoM0dSZmFubnFVVUgycUgxb1N5eDdycWEtcVJGT21icmZlSmpfc0MwZzBmVVRHT3MxbkE?oc=5",
+   "title": "陽明海運看2027年「保守中見樂觀」 蔡豐明：市佔率拚3%、物流跟著台積電走",
+   "source": "BigGo 財經",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9WclF5c2dWdG5JVThfVC1vNVJ3RkI5ZTFSQWt2QjNVZVNRTUpaMEhLeWE5UVhndk9ZOEVQZ0Z4MmZReUFLZUpxQk1FZEt6SmlhVXBoMVl3bnFmMDE2M0h6VU1Za2xod24wZ1J2bzkxWDB5LTlZODFURmtR?oc=5",
    "sent": "中性"
   },
   {
@@ -133,14 +133,6 @@
   {
    "iso": "2026-12-29",
    "date": "12/29",
-   "title": "陽明海運搬進南港新厝舊七堵大樓未來用途曝光- 上市櫃",
-   "source": "旺得富理財網",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ma0VxYTNOc2JrR3cxd3VaWGg0TWtFQnpRZHF6TFd1SlMxdkhUck8tRUxvYzFyTXNWaGJjWDdvdktTbktSa3l0RnNsR0VaMmcwZjFKclhyLXhsZi1SVnB2LU9nUUQ0STlIVnc?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
    "title": "陽明海運捐1500萬 助高科大建操船模擬機育才",
    "source": "中華新聞雲／中華日報",
    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE14R3FScjh2YXJoaC1QV2Z5RTFDTkdXOHl1V1RuZkJYMEVLZ213OGExN0VXZDdCTTFoWGNycEFOYnQ4U1AxNlpBMnZFNGlQU2R5RFE?oc=5",
@@ -160,6 +152,22 @@
    "title": "陽明海運捐贈高科大1,500萬元 打造智慧航運人才培育基地",
    "source": "Newtalk新聞",
    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE80Z2kxd0h2S1NWMk1MSWdwMExiRExGQkZNaFlvMklvOHRSblRLLUVKcHRsWE92S0diWEJiRzFNSDd3MTNicHJHcHRvVi0?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-29",
+   "date": "12/29",
+   "title": "陽明海運搬進南港新厝 舊七堵大樓未來用途曝光",
+   "source": "中時新聞網",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE01dG92NTVTMjlESUFtZS1xSlA0emlqTjNtOVhDbjB2QmFCZU9UM000YmVJaEFtYjVoS0diWk1TQno1S0hhOVM3U3dFSWtHM2tqU2NWZy02czh3QWZ4TUdoRl9WdXhIek5zZktSdU5R?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-29",
+   "date": "12/29",
+   "title": "陽明海運54週年慶　揭幕啟用112億購入的南港辦公大樓",
+   "source": "ETtoday財經雲",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4xR1lPcEJjajJvTXdXUFBqakxhcTVaVFBWelNraExFeXBTNUZRY1k5c0NWWGNGb1VlbEFtNTdZQTA5N3o5OWx5aU9nYnZMWlZrWlHSAVBBVV95cUxNU2J5Y2dFcGVlQTU4aF9SakozOU9rOTAtVUlZVlJaRl9kX0gzOFdwcDJtblZ2SExWSDY2Q1lqNWdkNjJ2ZTJ4amxKMk01ZUdVSA?oc=5",
    "sent": "中性"
   },
   {
