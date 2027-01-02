@@ -1,7 +1,15 @@
 {
- "updated": "2027-01-02 08:00",
+ "updated": "2027-01-02 14:58",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
+  {
+   "iso": "2027-01-02",
+   "date": "01/02",
+   "title": "長榮海運年終 17 個月是真的嗎？陽明、萬海獎金比較，從前三季財報看 2027 航運景氣",
+   "source": "vocus",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBpekJRWHNQMHNNRUxkZkpocjg3Tkh6Y0RvNUxZOE1Ka2RwNTVYaFd6YVZPc2JxcHhOU2J0TUt6Qk05LUwyUGxNYWdfT182a2NtcW1aZl92WGlTOXpMSWfSAWNBVV95cUxNWkdLQS1CWW5URXpFVXVFa1k1cU1IR0lXVjFscTRoOS1fLTZUMnZtcjJ4LXoyVDh4Y1NxOW9VUVRmbUZGb2ROWDU1aG04M3lKdUFlT29UcHBiRGJwT2VwS2dFT0U?oc=5",
+   "sent": "中性"
+  },
   {
    "iso": "2027-01-01",
    "date": "01/01",
@@ -24,6 +32,14 @@
    "title": "長榮海運年終開獎 爽發15個月",
    "source": "中時新聞網",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9BSkpEM1Z2eW12T0k1QXh1dFVkNWg5Z005UjZVRTBiQWR0ZXN5ZE1kb2VwQVMzak0xS3VfVWpEYnFZNUVJRTdidS1HQnp6Y3JlcFY5U29UN002bjlSd2t4ZUEzUnRsVU1NRjdn?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2027-01-01",
+   "date": "01/01",
+   "title": "快新聞／「被錢叫醒」不是夢！長榮海運豪發15個月年終 百萬紅包今早入帳",
+   "source": "民視運動網",
+   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBzdk8xSi1jaTZmZFZlWFZrczlzOF91ckNKUW9McFhEYUE3SmQ1clNlZE9qdHZIcllRU05EVkZpQkxnQ3RBUFlLMDBkZGV3T09lSEFWOXQybkhyT2J4dUNxVGJEcw?oc=5",
    "sent": "中性"
   },
   {
@@ -157,14 +173,6 @@
   {
    "iso": "2026-12-31",
    "date": "12/31",
-   "title": "被錢砸醒！ 長榮海運年終發逾15個月 一包破百萬",
-   "source": "東森新聞",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rUW9sdms5b09lbGZCRDdqXy1Yc3V1bHNaTGdldE1DNVBhV2sxeEJCY0ZmT2dHbjVPYkNRSUdmOTkzZUNEaWprVHRWTDZySzZoSXlIeS13?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-31",
-   "date": "12/31",
    "title": "長榮海運年終至少15個月！較去年增加5個月 員工有望領百萬",
    "source": "PChome Online 新聞",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTHNtbUNtR24zWnBPTEs3LUxjdXBBYnpvNENQVUd2Q2ZCbndOWlpiQkwyU25ScDVLSHRKcXRxZTA0Zk1FUXpYRS1BTU9xeEJ2M1BSVVlyTGQwMmQ1XzQyeDFfRjItQkQ0X0FKU0lwVWlJakFEUzB3b0VWTXlST0VDQkhHVmNTb0pQQmhz?oc=5",
@@ -176,6 +184,14 @@
    "title": "被「百萬紅包」砸醒！長榮海運發年終15個月 前三季大賺3384億",
    "source": "太報 TaiSounds",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5EUncxTk13YnM4a19oNmFWMUlwcVZDVkFybFc0b1ZyRzhxbkVCbjZCMjR3WXVDSkliREY3Tlk1bkpUNjlVTG02dG5sS2xEWDdKZHE4aldrMS1ZeE9x?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-31",
+   "date": "12/31",
+   "title": "被錢砸醒！ 長榮海運年終發逾15個月 一包破百萬",
+   "source": "東森新聞",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rUW9sdms5b09lbGZCRDdqXy1Yc3V1bHNaTGdldE1DNVBhV2sxeEJCY0ZmT2dHbjVPYkNRSUdmOTkzZUNEaWprVHRWTDZySzZoSXlIeS13?oc=5",
    "sent": "中性"
   },
   {
@@ -259,14 +275,6 @@
    "sent": "中性"
   },
   {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "個股：長榮(2603)旗下因應營運需求，決議承租79,000只貨櫃，總額1.72億美元",
-   "source": "富聯網",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNY0ViblZITnJ4dTZNQnNqcERwOERTZGNZR0Uydi1VN0Z4bWQ5SEhHS3d2S00yNWttcUYxVWNXcWhhVWVneEowVVNvMXJ0TUttOER2ZDBPZ1pZSkk2bUl4VnpmSVN6MDNLVVB1V0pxMU5HUmpVdHFuWVVOZy1EYjIyYXpETmN6Z0VC?oc=5",
-   "sent": "中性"
-  },
-  {
    "iso": "2026-12-28",
    "date": "12/28",
    "title": "長榮海運總經理吳光輝退休 林文貴2月1日起接任",
@@ -312,14 +320,6 @@
    "title": "長榮海運9個月狂賺逾709億！年終還沒開獎總座先亮牌 吳光輝將退休換林文貴接棒",
    "source": "鏡報",
    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE4xQjdlTjFCV1N4Y2xIY0NuMVh2MDJWeWtSTURvWjBvUTlFaU1mVTlOVzlueU1ESlNqSWd2VUVkSDkzME9aRlAtVXNkdEU5akVZZE1B?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-25",
-   "date": "12/25",
-   "title": "走進長榮海運的財報城市：一座單季營收 1,468 億元的海上帝國",
-   "source": "vocus.cc",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB1WmlFOE1PTDZMdjBpYk9VdXdDeUQ1eDJ1ZHlkT3FxMWRFNnFETDhoNlkycjNZeEx6UnZ5R3F0MHJnZDV5SkRkcFJvd1N6RmZNMU9QdEZFeHViOFlRcXfSAWNBVV95cUxNSHlMOEdlVTlPWk01SVVNdVF5RFJtaGFQNlNYRy16b1A4bTFOMzBEY29VTl9XcDhWdVA1QTFxckVWaUo4b3F3Z1VIS2tnNTlOM0lJN2VQZ013UkNRYmJneklaaDA?oc=5",
    "sent": "中性"
   }
  ]
