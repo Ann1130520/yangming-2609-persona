@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 02:04",
+ "updated": "2027-01-02 08:00",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
   {
@@ -197,9 +197,9 @@
   {
    "iso": "2026-12-31",
    "date": "12/31",
-   "title": "快新聞／「被錢叫醒」不是夢！長榮海運豪發15個月年終 百萬紅包今早入帳",
-   "source": "民視財經網",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE53STdWeVpKMU1fZ3RZLVBnOXN2cmcyU0taWnk3aElnRjdSXzU3ZjdERWxQLW1Ba3hEcFJKSmZDa3ZHNGx6Tm1jQldvQkx3c01GWlRLM3lQYlBaQlgwTWVlTXZ2RXVEdw?oc=5",
+   "title": "「被錢叫醒」不是夢！長榮海運豪發15個月年終 百萬紅包今早入帳",
+   "source": "民視新聞網",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBYNlhURzdPOWtqeUVDN1IxS3VRRnUxQUxwcXBMYlZkNnJ5aTNyUHNwMDFaQlNjbEUtM3dNZUI5N1F4d19WYUstSndEalM0eVA0dURtWGVsTXNoTmZNS3lYcg?oc=5",
    "sent": "中性"
   },
   {
@@ -277,14 +277,6 @@
   {
    "iso": "2026-12-28",
    "date": "12/28",
-   "title": "長榮海運換將首席副總林文貴升任總經理- 上市櫃",
-   "source": "旺得富理財網",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1DU3pZZE81Uy0zbTR1bVp2LURLQ1BPR0RtVlExWElGWlJsZHRMdER1Ul9SRHd2NU5qQ2Rzb0VHNVJYS3Z2bjE4ZVdNMVNpbTNHcFNxNzZ6UWkza2pRYXpsNVhFU0gwQVBEX2c?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-28",
-   "date": "12/28",
    "title": "長榮海運重訊：近57億元台幣租79,000只貨櫃 | 產業動態 | 財經",
    "source": "NOWnews今日新聞",
    "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBKcm8wajV5a2xrbTU5aDRyY09OTENoWlpMUmswbTdEazhHRlp5UDFDVGxndTRibXBOMXIxYlVaX0FfVU5nZkV6aE52Vm0?oc=5",
@@ -304,6 +296,14 @@
    "title": "長榮海運總座交棒 林文貴明年2月1日接任、吳光輝退休",
    "source": "BigGo 財經",
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE00M2J4VnZfTG9SVFVkc2dvS1Q2eHJSeE8wM3NlSW9HME00cE1hMnBfNjhoTWtfYlZIQWgwYV92OGh5YzRfcFJjc09LQ1EzcFc3Zmtpakl2dHBCMkxQZjlUeTktN2xkSmU5QVN4YW1oNHQ5eDloNFQ2SGdn?oc=5",
+   "sent": "中性"
+  },
+  {
+   "iso": "2026-12-28",
+   "date": "12/28",
+   "title": "長榮海運換將 首席副總林文貴升任總經理",
+   "source": "中時新聞網",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1KWDFCS3YxUDNnVV9mQkVSR2hoUHNmeWpTV3NLUjRCQzdwclpCN2s2YWJ1RlpJc2JRZmtBczRtWG5uMGNuN2RrbGhDZEJLanFERE1KY1E0T0tHSXpNai1YSElMNkhsZW1rcXBKVUx3?oc=5",
    "sent": "中性"
   },
   {

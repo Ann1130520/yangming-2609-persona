@@ -1,47 +1,7 @@
 {
- "updated": "2027-01-02 02:04",
+ "updated": "2027-01-02 08:00",
  "method": "關鍵字規則自動判斷情緒",
  "items": [
-  {
-   "iso": "2027-01-01",
-   "date": "01/01",
-   "title": "陽明海運54周年南港新大樓啟用- 日報",
-   "source": "工商時報",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1CeFR2bzJ2aEdiOUxGa084WlZUNExZYm10YzJOeFdLUFdoSWZIVzMyR2JvanJCcFVIQmdnRE5reXFCZ3ZxNWl5R2k0RF9KV1laUlo0V25yMVpVaTZoLXd3?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-31",
-   "date": "12/31",
-   "title": "陽明海運展望2027年航運市場保守偏樂觀 持續推動船隊汰換與自有貨櫃提升計畫",
-   "source": "Yahoo新聞",
-   "url": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxQZXNJSVdPdGN3QXV4UzdQckM1eHQwWWdBekxSMlhPMHJKR0hKV3Fvc1FjeFBPWTN6WXRHb2g1V2xjTEpzVzhIRERXUmdIWXJFTmxEVk9UYUNXX3JvNVV2WXk5aDJaajBXODRuSFRlTk53TV9MaTN4WmVwemcxWlFwT0cxczVYVmpwU2F6OVg3bEgzbmxoNl84UXdEX21fWVFtZnNfNllWcGVDUk13aC1vMGZrYjdaQkRRTU9jZU54RllXOUx4SFhfOXk5YXBhc2NaQmRwS2F6YzFHWXA2ajhwTFVZN3p4WWVUZTJjOVZ5c3Z6X0VrNjRORURWajRJNktOZlA3aGJNRU5EN25xV3lpckFWNVgtRHVuSUJVU3I4QnJLTVNRWVlpbTNiSlJrOUFBTC12Nm5KZUFTRUdaMmRTQUdoMXVjSG9LM0NYV0g3ZXBJajNMaWMxQ1ZqdUM3X2YyS2pRc0dHb2lXeXlpcmNTcnZ5SUlfVU9aU3JQUElua3laZUVvLVhSazdsa1lxLWFKNkNPdUpXSWVwdmttLWdZWFFvaXhNOW42VDZ0UDFodjlkR1NRbml3Zm1OYzhnTUtOczFaYzlXSzJRc3BhNlNaLWNVTFd2QU1XVXYtOWJ5U0xYaTNkc1E?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-31",
-   "date": "12/31",
-   "title": "陽明海運購置南港新大樓 整合行政部門打造智慧綠色辦公新基地",
-   "source": "Yahoo新聞",
-   "url": "https://news.google.com/rss/articles/CBMipANBVV95cUxQN2liRXNPaHl6WWMzQ05rbmZiMi1XLUcyZG03eTFGUEtsaFFlNTVyTzZ0UjVnRGxsUXhHNlhkVE00anh2RkpRMlVlbFFEaGFfVEp6ZDJlTEM0Z2xzbHV1ZWRoeVV1N0xHNFBYR1FLX3cyOTFqV1BVNWpUalE3MUxETmFXVENIRVQyQ0YxcUFIZVF3bXJPSVRZTE5XX183OGVtcGN3X0NCTUY3TXhJd1p2eXIxS1k4UGlqRS1GeW5OOG1ScmU2SGxmT1NVTjJmeXVVMk1WRm5iZ1NMSzVKd3AwOWlVdDFaNkthcFVXenY2QW8ydUZNM2pxWTlqd0RhOU93Nl9BLV8xSXNmRkVGaVRQdDZGVWRWcVFaRjBUcWxDV3gwcnBuZ1NuY3VfNlNVYnlndFJxUDRXdkY4OE1qNmhDQjhVeGJ1enJXX3hSalVPN2RxdWx0elVuY3VINXlLb1hLNXQ2dS1IbDl2OE1XNzEwU3NoeVFBZUFXM0ZWd3hMTU5NWXFiYVE0Unh6U1dZLVFEMTVjVWtXM3NMY2VJOTdvOWcyVmU?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-31",
-   "date": "12/31",
-   "title": "陽明海運七堵大樓將作為未來船員訓練/新能源研究重要基地",
-   "source": "中華新聞雲／中華日報",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBnTFFQbTB2dHJJYzkyR0otSTZZcTdCWlVoM0dSZmFubnFVVUgycUgxb1N5eDdycWEtcVJGT21icmZlSmpfc0MwZzBmVVRHT3MxbkE?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-31",
-   "date": "12/31",
-   "title": "陽明海運看2027年「保守中見樂觀」 蔡豐明：市佔率拚3%、物流跟著台積電走",
-   "source": "BigGo 財經",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9WclF5c2dWdG5JVThfVC1vNVJ3RkI5ZTFSQWt2QjNVZVNRTUpaMEhLeWE5UVhndk9ZOEVQZ0Z4MmZReUFLZUpxQk1FZEt6SmlhVXBoMVl3bnFmMDE2M0h6VU1Za2xod24wZ1J2bzkxWDB5LTlZODFURmtR?oc=5",
-   "sent": "中性"
-  },
   {
    "iso": "2026-12-31",
    "date": "12/31",
@@ -61,14 +21,6 @@
   {
    "iso": "2026-12-30",
    "date": "12/30",
-   "title": "高科大深化產學合作 陽明海運捐贈1,500萬元助攻海事人才培育！",
-   "source": "今傳媒 JNEWS",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9raFl3Y3FaR2hsUmZ3bG9RNHY0c0E2Y2hqRmQ5VV8wcGJhUF95ODVGZDBpSTF6Rl9FclphaFZWVnBZM0NJaU95RmZ3dXV2RmtPTnfSAVJBVV95cUxPa2hZd2NxWkdobFJmd2xvUTR2NHNBNmNoakZkOVVfMHBiYVBfeTg1RmQwaUkxekZfRXJaYWhWVlZwWTNDSWlPeUZmd3V1dkZrT053?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-30",
-   "date": "12/30",
    "title": "個股：陽明海運(2609)慶祝成立54週年，南港辦公大樓揭幕啟用",
    "source": "富聯網",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVHZmd0xWN3VUaDF6SlR1SEE1cTl3djJLdDNFUjVPNmlMUDVxNHRMNmJ5WVJ0TFByR0ZteDNRY0o1a3NQckF5Z3M1T2NrbWZ4WEFCNnFYY3RzRXFNVlZjOHVjYW15RWc2WVhCOWJUMUV2ZDB6RTJDWjRVaXRYU2s3b0pLY256aDFTeGNhN21VMWh2QQ?oc=5",
@@ -80,86 +32,6 @@
    "title": "《航運股》陽明海運54周年慶 南港新總部揭幕啟用",
    "source": "富聯網",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTy1nUzE2SEtzNXAtRExyZ3d2RTQway1IbzBGUnVTV2ZUYW9LenZIRnVKY3V6OGJFQ09IUC12N081bmNZbERpeDlHWm0yeTFRQ1Jkb3hGTnpPQm8za2I3T1BrSzVpaHFfcnBUQ1QwVkpNQ2I5Rl9kXzhCSEdvdHpoZThZbXJvdzF4?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "陽明海運慶祝成立54周年 南港辦公大樓揭幕啟用 | 產業熱點 | 產業",
-   "source": "經濟日報",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVGZuOElFR2xwdHBMbEZnXy0zREtvMnUwUDlKanhXZnowSHNJX0dBRmlMa3g0SWNUTEZDTkxxRlhpOXF3RzA1a2Zfa2ZjZmdtNElyNE5tYV9PT1E0U2N4clR6VVpXYzk0bXJ6SHpfNGNQYzFDNVVqLWRwdDFpZzZzXw?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "產學合作！陽明海運捐1500萬元助攻高科大海事人才培育| 地方",
-   "source": "NOWnews今日新聞",
-   "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE81OExmS2dCdTZhcXZtUlUyOTBJT0RwQ3kxM2RTdVlrZU9sVzFNb2F4aDhqcmhuTDhiejVxRE5vaTBaSkRaMmJoVng1UEY?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "陽明海運南港新大樓啟用總部睽違近30年遷回台北| 產經",
-   "source": "中央社 CNA",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBCVkEtTmtLU0x3N196VGxDai1ZdDFBRzBrMDM3UEF2SS1aaU45RzRuc1h4bEJrN0RnSDJQWjZPNzNJWHJncHE3djNjLUJuM0VyTDNqTDdZTVFDX1RiYXc?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "陽明海運54週年慶 南港辦公大樓啟用",
-   "source": "Yahoo新聞",
-   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPTGNiNDh5ZWt4cWY1c2t0TW5vTWZhNE1ZM2RraTdoTkRQVkNNd2ZkUUF4UFpZVFYyVFIyZUZyVUhHaFlDazZmeXlNNTM1aVZaM1BVMUJOaDY2WGZBS0RkZ1dud3BUMUFpY2xIckEyOWVKbEJiRUVLUVd5a0lad202Z2xZdFpsWHY1QWszVE1zVnp2eXlfeUxfbG1MQ2h4ajhHZGdKSnNUeTREbXFnbFdHZV9LSDJidmg4N1BuQ2tvRUtEZDRneTQ1ZHpiZV9PTXVCRmFtSTlKV0F4TzVQcVcwREJhNzNJeVFlaDhISzJpRnlEYXJYaEF1Tld1aFVRdFBvT0V0X2ktUDBEa00?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "陽明海運進駐南港辦公大樓布局全球繳出連七年獲利成績- 產業",
-   "source": "工商時報",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBWVzBmaDZwOWJzazVfVHFCUUhJZjRwQWdtMXJPZHRPY0U3Sk5ZZlRZZDFDSWlQUXBNdHRBVWxwVm5kMXRYUlg3dnV6c1Z5Z1g1ZEJYX2pHYVdfMGNwMG00?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "陽明海運捐1500萬 助高科大建操船模擬機育才",
-   "source": "中華新聞雲／中華日報",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE14R3FScjh2YXJoaC1QV2Z5RTFDTkdXOHl1V1RuZkJYMEVLZ213OGExN0VXZDdCTTFoWGNycEFOYnQ4U1AxNlpBMnZFNGlQU2R5RFE?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "陽明海運搬進南港新厝舊七堵大樓未來用途曝光- 上市櫃",
-   "source": "旺得富理財網",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ma0VxYTNOc2JrR3cxd3VaWGg0TWtFQnpRZHF6TFd1SlMxdkhUck8tRUxvYzFyTXNWaGJjWDdvdktTbktSa3l0RnNsR0VaMmcwZjFKclhyLXhsZi1SVnB2LU9nUUQ0STlIVnc?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "陽明海運南港辦公大樓揭幕啟用 (圖)",
-   "source": "Yahoo新聞",
-   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOc1ZUX3NTeXg3ZnM0Z3duZzcwY1hyNGlmQkpQR2NxM1FLWnRKTFl0T2VnLWs3Ny1FaG05UDM0WHJaem1teHV3bTlYWlluMHo4QXNycjdzYnMtSmtIOVM4Uk1neGF1eXNFeEVmVFlrcTFaQWRnNjFFZVNCcHdvcmlYanJ5Uk5tNlVrWXNNMll1U3EteTJVYTJ0MG4tbWRwREtyblJFYjhMS1liQ2J1NUNEejBaNUU4N1gzZWtEcW5MNTk4NDVQV0d1T0pEbTVuM1BmQ3k2cHJBYl9Uc3plVHdEN0FhQTEtZnRVeVI2UkgzXzd3M2dSZVZFM3Y0RWROcWlsYldPb0xHaDA?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "陽明海運捐贈高科大1,500萬元 打造智慧航運人才培育基地",
-   "source": "Yahoo新聞",
-   "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNMG5ZaDVIRWE2aDBTYXBrcWtZYWRPZmFJRGg4cHhIcG1JVDgwbF9PT21tSU9mUS1fRXZuUWxlb2dMOU9NamVrWEd5NWJnRFpkMXUyXzc4X3VYSUlUb08yWVI4eGhweWl6c2dJSUwzRjNqdnhxb0pqdVZSWTF4eWp6d2ZMbi03eWVfcjN2Qy1nMmw1c1BXOUQ4QzQ2QmhzZlk2clNJdlFQRlBhVTNMVkZldmZCTlB4QkRncmRvMUpJaWtGTWp4NUc2WmM4Z2JBYU54dlZWXzJ6TjJuVzlVTVZpQTFTWnVvTHoxbVg1ZVh0RmpfMm9SWlkyZDB2UGdreFpIZFk4X2pUc0hEa2RHZTZBYndwOXYwUGhXcW41SXU1cThZWkIwOF95ekRtOFp5ZVNpUjRyWXhZOWl0ZlQtU1RycHphejZoRWhqZnA3LVJVSTIzNGw5ZkhwMkk0OU0tT2o3VWlraHZkMmFzc19UbGxF?oc=5",
-   "sent": "中性"
-  },
-  {
-   "iso": "2026-12-29",
-   "date": "12/29",
-   "title": "陽明海運54週年慶　揭幕啟用112億購入的南港辦公大樓",
-   "source": "ETtoday財經雲",
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4xR1lPcEJjajJvTXdXUFBqakxhcTVaVFBWelNraExFeXBTNUZRY1k5c0NWWGNGb1VlbEFtNTdZQTA5N3o5OWx5aU9nYnZMWlZrWlHSAVBBVV95cUxNU2J5Y2dFcGVlQTU4aF9SakozOU9rOTAtVUlZVlJaRl9kX0gzOFdwcDJtblZ2SExWSDY2Q1lqNWdkNjJ2ZTJ4amxKMk01ZUdVSA?oc=5",
    "sent": "中性"
   },
   {
